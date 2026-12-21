@@ -25,6 +25,7 @@ import {
   getLegacyPortfolioAssistantSystemPrompt,
   getPortfolioAssistantSystemPrompt,
 } from "@/lib/ai/prompts/portfolio-assistant";
+import { MAIN_CHAT_RELATED_QUESTIONS_ENABLED } from "@/features/ai-chat/related-questions";
 import { generateSuggestions } from "@/features/ai-chat/utils/generate-suggestions";
 import { buildFollowUpContext } from "@/features/ai-chat/utils/build-follow-up-context";
 import { selectAboutIntro } from "@/features/ai-chat/utils/select-about-intro";
@@ -54,6 +55,7 @@ type RunChatStreamParams = {
   knowledgeContext: LoadedKnowledgeContext;
   userText: string;
   useLegacyAboutStream: boolean;
+  relatedQuestionsEnabled?: boolean;
   dynamicSuggestionsEnabled?: boolean;
   aiFollowUpsEnabled?: boolean;
   messages?: readonly FollowUpMessage[];
@@ -62,7 +64,7 @@ type RunChatStreamParams = {
 };
 
 function stripStaticRelated(output: unknown): unknown {
-  if (!output || typeof output !== "object") {
+  if (!output || typeof output !== "object" || Array.isArray(output)) {
     return output;
   }
 
@@ -125,6 +127,7 @@ export async function runChatStream(params: RunChatStreamParams): Promise<void> 
     knowledgeContext,
     userText,
     useLegacyAboutStream,
+    relatedQuestionsEnabled = MAIN_CHAT_RELATED_QUESTIONS_ENABLED || Boolean(params.project),
     dynamicSuggestionsEnabled = false,
     aiFollowUpsEnabled = false,
   } = params;
@@ -144,19 +147,21 @@ export async function runChatStream(params: RunChatStreamParams): Promise<void> 
       toolCallId,
       output: stripStaticRelated(output),
     });
-    writer.write({
-      type: "data-related",
-      id: "projects-related",
-      data: {
-        suggestions: dynamicSuggestionsEnabled
-          ? generateSuggestions({
-              routingResult: routing,
-              loadedContext: knowledgeContext,
-              toolName: "show_projects",
-            })
-          : output.related,
-      },
-    });
+    if (relatedQuestionsEnabled) {
+      writer.write({
+        type: "data-related",
+        id: "projects-related",
+        data: {
+          suggestions: dynamicSuggestionsEnabled
+            ? generateSuggestions({
+                routingResult: routing,
+                loadedContext: knowledgeContext,
+                toolName: "show_projects",
+              })
+            : output.related,
+        },
+      });
+    }
     writer.write({ type: "finish" });
     return;
   }
@@ -244,7 +249,7 @@ export async function runChatStream(params: RunChatStreamParams): Promise<void> 
       await streamCopy(writeChunk, textIdAbout, aboutIntro.copy, params.abortSignal);
       assistantText += aboutIntro.copy;
 
-      if (!dynamicSuggestionsEnabled) {
+      if (relatedQuestionsEnabled && !dynamicSuggestionsEnabled) {
         writeChunk.write({
           type: "data-related",
           id: "about-related",
@@ -258,7 +263,7 @@ export async function runChatStream(params: RunChatStreamParams): Promise<void> 
     }
 
     if (
-      dynamicSuggestionsEnabled &&
+      (dynamicSuggestionsEnabled || !relatedQuestionsEnabled) &&
       c.type === "tool-output-available" &&
       c.output &&
       typeof c.output === "object"
@@ -304,7 +309,7 @@ export async function runChatStream(params: RunChatStreamParams): Promise<void> 
     }
   }
 
-  if (dynamicSuggestionsEnabled && !mainResponseFailed) {
+  if (relatedQuestionsEnabled && dynamicSuggestionsEnabled && !mainResponseFailed) {
     let suggestions = params.project ? getProjectQuestions(params.project, params.messages) : generateSuggestions({
       routingResult: routing,
       loadedContext: knowledgeContext,

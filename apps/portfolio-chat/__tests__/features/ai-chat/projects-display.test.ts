@@ -22,6 +22,7 @@ describe("direct project list", () => {
       knowledgeContext,
       userText: "Show projects",
       useLegacyAboutStream: !dynamicSuggestionsEnabled,
+      relatedQuestionsEnabled: true,
       dynamicSuggestionsEnabled,
       aiFollowUpsEnabled: true,
     });

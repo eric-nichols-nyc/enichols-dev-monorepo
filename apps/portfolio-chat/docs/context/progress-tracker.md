@@ -26,6 +26,8 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Completed
 
+- Related Questions — Paused generation and display in main chat via [one switch](../../features/ai-chat/related-questions.ts). Typed messages, footer pills and scoped project Q&A still work. Typecheck, production build, 195 unit tests and 27 Chrome checks passed. About used the mock stream.
+
 - Shell header — Aligned the sticky header, desktop brand and mobile drawer with a 36px content row and 14px vertical and 20px horizontal padding. Verified the 64px total height on desktop and phone.
 
 - App typography — Loaded Manrope for headings and Geist for body text and controls with `next/font/google`. Chrome confirmed both fonts render from local assets in development and production. Checked the landing layout at 320, 375, 640 and 1280px. Typecheck and production build passed.
@@ -138,7 +140,7 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## In Progress
 
-- AI follow-up release checks — Implementation verified locally; production checks are blocked by the existing shared dependency/font-fetch issues. Default flag remains off ([spec](../feature-specs/knowledge-assistant/09-ai-follow-up-questions.md#verification-and-release)).
+- AI follow-up release checks are paused while Related Questions is off in main chat.
 
 ## Next Up
 

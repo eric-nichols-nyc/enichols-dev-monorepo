@@ -50,7 +50,9 @@ The focused project Q&A uses the same endpoint with `projectId`. The server reso
 
 Project-list intents emit the existing `show_projects` tool stream directly from local portfolio data. Sidebar and chat project-list actions share this path; no OpenAI request is needed to browse cards or open their details. Other intents retain the model stream.
 
-When `AI_FOLLOW_UP_QUESTIONS_ENABLED=true` and the Knowledge Assistant is enabled, successful eligible responses get one supplementary structured call using bounded public evidence and recent chat. Questions are validated before one `data-related` part is emitted ahead of stream finish. The call has a three-second deadline, no retries, and template fallback. Request abort signals reach both calls; reset/new sends stop the old transport. The feature defaults off and never adds model calls to project-list browsing.
+The [Related Questions switch](../../features/ai-chat/related-questions.ts) pauses generation and display in the main conversation. It leaves the separate project Q&A and footer prompts intact.
+
+For conversations with suggestions enabled, when `AI_FOLLOW_UP_QUESTIONS_ENABLED=true` and the Knowledge Assistant is enabled, successful eligible responses get one supplementary structured call using bounded public evidence and recent chat. Questions are validated before one `data-related` part is emitted ahead of stream finish. The call has a three-second deadline, no retries, and template fallback. Request abort signals reach both calls; reset/new sends stop the old transport. The feature defaults off and never adds model calls to project-list browsing.
 
 ### Tools (registered in route)
 

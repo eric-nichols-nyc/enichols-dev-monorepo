@@ -15,6 +15,7 @@ import { Projects } from "@/components/projects";
 import type { Project } from "@/data/projects";
 import { Related } from "@/components/related";
 import { TechStack, TechStackSkeleton } from "@/components/tech-stack";
+import { MAIN_CHAT_RELATED_QUESTIONS_ENABLED } from "@/features/ai-chat/related-questions";
 import { ThinkingMessage } from "@/features/chat-ui/components/thinking-message";
 import { getAssistantThinkingVariant } from "@/features/chat-ui/lib/assistant-thinking";
 
@@ -58,7 +59,7 @@ function MessagePartRenderer({
     return <MessageResponse key={`${msgId}-${i}`}>{part.text}</MessageResponse>;
   }
 
-  if (part.type === "data-related") {
+  if (MAIN_CHAT_RELATED_QUESTIONS_ENABLED && part.type === "data-related") {
     const suggestions =
       part.data &&
       typeof part.data === "object" &&
@@ -125,7 +126,7 @@ function MessagePartRenderer({
           {copy ? (
             <p className="text-muted-foreground text-sm">{copy}</p>
           ) : null}
-          {(related?.length ?? 0) > 0 ? (
+          {MAIN_CHAT_RELATED_QUESTIONS_ENABLED && (related?.length ?? 0) > 0 ? (
             <Related
               onSuggestionClick={onSuggestionClick}
               suggestions={related ?? []}
@@ -160,7 +161,7 @@ function MessagePartRenderer({
           {part.preliminary ? (
             <p className="text-muted-foreground text-xs">Streaming about...</p>
           ) : null}
-          {(output.related?.length ?? 0) > 0 ? (
+          {MAIN_CHAT_RELATED_QUESTIONS_ENABLED && (output.related?.length ?? 0) > 0 ? (
             <Related
               onSuggestionClick={onSuggestionClick}
               suggestions={output.related ?? []}
@@ -264,7 +265,7 @@ export function ChatMessage({
   onProjectSelect,
   onSuggestionClick,
 }: ChatMessageProps) {
-  const related = getRelatedForMessage(msg);
+  const related = MAIN_CHAT_RELATED_QUESTIONS_ENABLED ? getRelatedForMessage(msg) : null;
   const thinkingVariant =
     msg.role === "assistant"
       ? getAssistantThinkingVariant({

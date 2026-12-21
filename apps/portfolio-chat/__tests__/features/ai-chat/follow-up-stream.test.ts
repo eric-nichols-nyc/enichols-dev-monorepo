@@ -21,7 +21,7 @@ function params(question = "What's your tech stack?") {
   return {
     writer: { write: vi.fn() }, modelMessages: [{ role: "user" as const, content: question }],
     routing: routeIntent(question), userText: question, useLegacyAboutStream: false,
-    dynamicSuggestionsEnabled: true, aiFollowUpsEnabled: true,
+    relatedQuestionsEnabled: true, dynamicSuggestionsEnabled: true, aiFollowUpsEnabled: true,
     knowledgeContext: { files: [{ path: "candidate/tech-stack.md", title: "Tech Stack",
       sections: [{ name: "Frontend", content: "React powers my typed interfaces." }],
       rawContent: "## Frontend\nReact powers my typed interfaces.",
@@ -31,6 +31,20 @@ function params(question = "What's your tech stack?") {
 
 describe("follow-up stream integration", () => {
   beforeEach(() => { vi.mocked(streamText).mockReset(); vi.mocked(generateObject).mockReset(); });
+
+  it.each([true, false])("omits static and generated questions when paused (dynamic: %s)", async (dynamicSuggestionsEnabled) => {
+    mockStream([
+      { type: "start" },
+      { type: "tool-output-available", toolCallId: "tech", output: { tech: {}, related: ["Static question?"] } },
+      { type: "finish" },
+    ]);
+    const input = { ...params(), relatedQuestionsEnabled: false, dynamicSuggestionsEnabled };
+    await runChatStream(input);
+    const chunks = input.writer.write.mock.calls.map(([chunk]) => chunk);
+    expect(chunks.map((chunk) => chunk.type)).toEqual(["start", "tool-output-available", "finish"]);
+    expect(chunks[1].output).toEqual({ tech: {} });
+    expect(generateObject).not.toHaveBeenCalled();
+  });
 
   it("streams card content immediately, captures its facts, and emits one suggestion set before finish", async () => {
     const input = params();

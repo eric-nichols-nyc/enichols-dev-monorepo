@@ -4,11 +4,11 @@
 
 ## Goal
 
-Present the chat column: persistent welcome, turn-grouped messages, streaming loaders, per-part rendering (text, tools, related suggestions), scroll UX, and input—all driven by `usePortfolioChat`.
+Present the chat column: persistent welcome, turn-grouped messages, streaming loaders, per-part rendering (text and tools), scroll UX, and input—all driven by `usePortfolioChat`.
 
 ## User story
 
-As a visitor, I want streamed replies and portfolio sections embedded in the thread, with clear loading states and follow-up suggestions, without layout jumpiness while the assistant responds.
+As a visitor, I want streamed replies and portfolio sections embedded in the thread, with clear loading states and a persistent composer, without layout jumpiness while the assistant responds.
 
 ## Requirements
 
@@ -32,12 +32,12 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 | Part type | States | UI |
 |-----------|--------|-----|
 | `text` | — | `MessageResponse` |
-| `data-related` | — | `Related` suggestions from `data.suggestions` |
+| `data-related` | — | Hidden while Related Questions is paused |
 | `tool-show_projects` / `tool-showProjects` | input-* | (loader at top of message only) |
 | | output-available | `<Projects />` |
 | | output-error | Error text |
 | `tool-show_experience` / `tool-showExperience` | input-* | (loader at top of message only) |
-| | output-available | `<Experience />` + optional `copy` + `Related` |
+| | output-available | `<Experience />` + optional `copy` |
 | `tool-show_about` / `tool-showAbout` | input-* | (loader at top of message only) |
 | | output-available | `<About />` (+ preliminary hint if `preliminary`) |
 | | output-error | Error text |
@@ -45,9 +45,9 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 | | output-available | `<TechStack />` — scrollable card (400px) with per-category tables |
 
 - [x] **R10** — Support **both** snake_case and camelCase tool part type strings (SDK/version tolerance)
-- [x] **R11** — After text exists in message, show `related` from projects/tech tool output at message bottom via `getRelatedForMessage` (experience/about related render inline in part handler)
+- [x] **R11** — Keep Related Questions off in the main chat, including legacy tool output and streamed suggestions. The [shared switch](../../features/ai-chat/related-questions.ts) controls both rendering and generation.
 - [x] **R12** — `onExperienceExpand` passed through for artifact panel integration
-- [x] **R13** — `onSuggestionClick` sends preset user messages (sidebar + inline `Related`)
+- [x] **R13** — `onSuggestionClick` sends preset user messages from the footer pills
 
 ### About UX (pairs with 06-ai-chat R9)
 
@@ -95,7 +95,7 @@ ChatMessage
 
 - [x] Text and all four tool types render without hydration errors
 - [x] Turn min-height behavior preserved during streaming (see reference message-layout)
-- [x] Related suggestions clickable and send new messages
+- [x] Typed follow-ups and footer pills work while Related Questions stays hidden
 - [x] Top-right reset verified with keyboard, a populated conversation/draft, and an active request on mobile (2026-10-16). Typecheck/build retain the existing shared Label `radix-ui` dependency blocker.
 - [ ] R18–R19 when scheduled in tracker
 

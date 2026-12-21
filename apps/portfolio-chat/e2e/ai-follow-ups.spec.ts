@@ -54,7 +54,7 @@ for (const scenario of [
   { topic: "Experience", question: "What did you build at IBM?", answer: "At IBM, I built React interfaces for content marketers." },
   { topic: "Tech", question: "How have you used React?", answer: "React powers my production interfaces." },
 ]) {
-  test(`${scenario.topic} shows one contextual question set and clicking submits the exact question`, async ({ page }) => {
+  test(`${scenario.topic} hides related questions and still accepts a typed follow-up`, async ({ page }) => {
     const fixture = await streamServer((response, question) => {
       if (question === scenario.question) text(response, scenario.answer);
       else if (scenario.topic === "About") text(response, "I build accessible React interfaces and collaborate with product and design.");
@@ -62,7 +62,7 @@ for (const scenario of [
         const toolName = scenario.topic === "Experience" ? "show_experience" : "show_tech_stack";
         response.write(event({ type: "tool-input-available", toolCallId: "cards", toolName, input: {} }));
         response.write(event({ type: "tool-output-available", toolCallId: "cards", output:
-          scenario.topic === "Experience" ? { experience } : { tech },
+          scenario.topic === "Experience" ? { experience, related: [scenario.question] } : { tech, related: [scenario.question] },
         }));
       }
       if (question !== scenario.question) questions(response, [scenario.question]);
@@ -70,10 +70,24 @@ for (const scenario of [
     });
     try {
       await page.route("**/api/chat", (route) => route.continue({ url: fixture.url }));
+      await page.clock.install();
       await page.goto("/");
       await page.locator("nav[aria-label=Navigation]:visible").getByRole("button", { name: scenario.topic, exact: true }).click();
-      await expect(page.getByRole("heading", { name: "Related Questions", exact: true })).toHaveCount(1);
-      await page.getByRole("button", { name: scenario.question, exact: true }).click();
+      const turn = page.getByTestId("chat-turn").last();
+      if (scenario.topic === "About") {
+        await expect(turn.getByText(/I build accessible React interfaces/)).toBeVisible();
+      } else {
+        const name = scenario.topic === "Experience" ? "EXPERIENCE" : "TECH STACK";
+        await expect(turn.getByRole("heading", { name, exact: true })).toBeVisible();
+      }
+      await expect(page.getByRole("button", { name: "Explore my work" })).toBeEnabled();
+      // Advance past the delayed reveal used by the Related component.
+      await page.clock.fastForward(1500);
+      await expect(page.getByRole("heading", { name: "Related Questions" })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: scenario.question, exact: true })).toHaveCount(0);
+      const input = page.getByPlaceholder(/type a message/i);
+      await input.fill(scenario.question);
+      await input.press("Enter");
       await expect(page.getByText(scenario.answer, { exact: true })).toBeVisible();
       expect(fixture.requests.at(-1)).toBe(scenario.question);
     } finally { await fixture.close(); }
