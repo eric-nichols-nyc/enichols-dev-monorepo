@@ -10,7 +10,6 @@ import type { UIMessage } from "ai";
 import { About } from "@/components/about";
 import type { ExperienceBoundingBox } from "@/components/experience";
 import { Experience } from "@/components/experience";
-import type { BoundingBox } from "@/components/projects";
 import { Projects } from "@/components/projects";
 import type { ExperienceEntry } from "@/data/experience";
 import type { Project } from "@/data/projects";
@@ -19,6 +18,10 @@ import { TechStack, TechStackSkeleton } from "@/components/tech-stack";
 import { MAIN_CHAT_RELATED_QUESTIONS_ENABLED } from "@/features/ai-chat/related-questions";
 import { ThinkingMessage } from "@/features/chat-ui/components/thinking-message";
 import { getAssistantThinkingVariant } from "@/features/chat-ui/lib/assistant-thinking";
+
+function isProjectsPart(type: string) {
+  return type === "tool-show_projects" || type === "tool-showProjects";
+}
 
 function isExperiencePart(type: string) {
   return type === "tool-show_experience" || type === "tool-showExperience";
@@ -48,7 +51,7 @@ function MessagePartRenderer({
     experience: ExperienceEntry[],
     boundingBox?: ExperienceBoundingBox
   ) => void;
-  onProjectSelect?: (project: Project, boundingBox?: BoundingBox) => void;
+  onProjectSelect: (project: Project) => void;
   onSuggestionClick: (s: string) => void;
 }) {
   if (part.type === "text") {
@@ -76,21 +79,13 @@ function MessagePartRenderer({
     }
   }
 
-  if (part.type === "tool-show_projects" || part.type === "tool-showProjects") {
+  if (isProjectsPart(part.type)) {
     if (part.state === "input-available" || part.state === "input-streaming") {
       return null;
     }
     if (part.state === "output-available") {
-      const output = part.output as {
-        projectCount: number;
-        projects: import("@/data/projects").Project[];
-        related?: string[];
-      };
-      return (
-        <div className="w-full" key={`${msgId}-${i}`}>
-          <Projects {...output} onProjectSelect={onProjectSelect} />
-        </div>
-      );
+      const { projects } = part.output as { projects: Project[] };
+      return <Projects projects={projects} onProjectSelect={onProjectSelect} />;
     }
     if (part.state === "output-error") {
       return <div key={`${msgId}-${i}`}>Error: {part.errorText}</div>;
@@ -216,7 +211,7 @@ function getRelatedForMessage(msg: {
 
   const projectsPart = msg.parts.find(
     (p) =>
-      (p.type === "tool-show_projects" || p.type === "tool-showProjects") &&
+      isProjectsPart(p.type) &&
       p.state === "output-available" &&
       p.output &&
       typeof p.output === "object" &&
@@ -246,7 +241,7 @@ export type ChatMessageProps = {
     experience: ExperienceEntry[],
     boundingBox?: ExperienceBoundingBox
   ) => void;
-  onProjectSelect?: (project: Project, boundingBox?: BoundingBox) => void;
+  onProjectSelect: (project: Project) => void;
   onSuggestionClick: (suggestion: string) => void;
 };
 
@@ -258,7 +253,9 @@ export function ChatMessage({
   onProjectSelect,
   onSuggestionClick,
 }: ChatMessageProps) {
-  const hasExperience = msg.parts.some((part) => isExperiencePart(part.type));
+  const fullWidth = msg.parts.some(
+    (part) => isExperiencePart(part.type) || isProjectsPart(part.type)
+  );
   const related = MAIN_CHAT_RELATED_QUESTIONS_ENABLED ? getRelatedForMessage(msg) : null;
   const thinkingVariant =
     msg.role === "assistant"
@@ -272,10 +269,10 @@ export function ChatMessage({
   return (
     <div className="min-w-0 flex-1">
       <Message
-        className={cn("min-w-0 flex-1", hasExperience && "max-w-full")}
+        className={cn("min-w-0 flex-1", fullWidth && "max-w-full")}
         from={msg.role}
       >
-        <MessageContent className={cn("text-base", hasExperience && "w-full")}>
+        <MessageContent className={cn("text-base", fullWidth && "w-full")}>
           {thinkingVariant ? (
             <ThinkingMessage variant={thinkingVariant} />
           ) : null}

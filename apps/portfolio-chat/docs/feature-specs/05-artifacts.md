@@ -39,7 +39,7 @@ As a visitor, I want to read project details, ask about that project in place, a
 
 | Component | Used when |
 |-----------|-----------|
-| `Projects` / `ProjectCard` | `tool-show_projects` in message |
+| `Projects` | Landing page and `tool-show_projects` in chat |
 | `Experience` | `tool-show_experience` — `onExpand` → artifact |
 | `About` | `tool-show_about` (when card mode) |
 | `TechStack` | `tool-show_tech_stack` |
@@ -51,7 +51,7 @@ As a visitor, I want to read project details, ask about that project in place, a
 ### Props note
 
 - [x] **R16** — Project cards call `onProjectSelect` → `Chat` selects the project and opens the focused overlay. Selectable cards show a persistent top-right expand icon over the preview, using the card's existing click/keyboard action.
-- [x] **R21** — Project cards use one vertical column at every viewport width: full-width 16:9 preview, readable details underneath, then a horizontal link footer with a top divider. Loading skeletons match this layout.
+- [x] **R21** — Use the [landing grid](./14-landing-page.md#2-projects) for all project lists. Keep live and GitHub links in project details.
 
 ### Project questions
 

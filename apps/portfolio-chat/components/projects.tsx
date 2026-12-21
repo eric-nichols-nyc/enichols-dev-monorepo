@@ -1,194 +1,97 @@
 "use client";
 
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
-import { cn } from "@repo/design-system/lib/utils";
-import { ExternalLink, Github, Maximize2 } from "lucide-react";
+import { Badge } from "@repo/design-system/components/ui/badge";
+import { Layers, Maximize2, Orbit } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { useCallback, useRef } from "react";
+import { useId } from "react";
+import { projectSummaries } from "@/data/landing-page";
 import type { Project } from "@/data/projects";
-import { projectPreviewSentence } from "@/lib/project-preview-sentence";
-
-export type BoundingBox = {
-  top: number;
-  left: number;
-  width: number;
-  height: number;
-};
-
-export function getElementBoundingBox(element: HTMLElement): BoundingBox {
-  const rect = element.getBoundingClientRect();
-  return {
-    top: rect.top,
-    left: rect.left,
-    width: rect.width,
-    height: rect.height,
-  };
-}
 
 type ProjectsProps = {
-  copy?: string;
-  onProjectSelect?: (project: Project, boundingBox?: BoundingBox) => void;
-  projectCount: number;
   projects: Project[];
+  onProjectSelect: (project: Project) => void;
 };
 
-type ProjectCardProps = {
-  onSelect?: (project: Project, boundingBox?: BoundingBox) => void;
-  project: Project;
-};
+// Preview slots stay out of the published portfolio and chat knowledge.
+const placeholders = [
+  { title: "Project 03", icon: Layers },
+  { title: "Project 04", icon: Orbit },
+];
 
-const PROJECT_SKELETON_COUNT = 3;
+const cardClass = "relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card";
 
-export function ProjectsSkeleton() {
+export function Projects({ projects, onProjectSelect }: ProjectsProps) {
+  const headingId = useId();
+
   return (
-    <div className="w-full space-y-4">
-      <Skeleton className="h-4 w-full" />
-      <div className="-mx-4 flex w-full flex-col gap-4 px-4 pb-2">
-        {Array.from(
-          { length: PROJECT_SKELETON_COUNT },
-          (_, i) => `skeleton-${i}`
-        ).map((id) => (
-          <div
-            className="flex w-full flex-col overflow-hidden border border-border/70 bg-muted/10"
-            key={id}
-          >
-            <Skeleton className="aspect-video w-full shrink-0" />
-            <div className="flex min-w-0 flex-1 flex-col px-3 py-3 sm:px-4 sm:py-4">
-              <div className="space-y-2">
-                <Skeleton className="h-5 w-3/4" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-3 w-full" />
+    <section aria-labelledby={headingId} className="w-full">
+      <h2 className="mb-4 text-xl font-semibold tracking-tight" id={headingId}>
+        Projects
+      </h2>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {projects.map((project) => {
+          const summary = projectSummaries[project.id];
+          const skills = summary?.skills ?? project.tech ?? project.tags;
+          return (
+            <article
+              className={`${cardClass} transition-colors hover:border-primary/60 focus-within:border-primary motion-reduce:transition-none`}
+              key={project.id}
+            >
+              <div className="relative aspect-video bg-muted">
+                <Image
+                  alt=""
+                  className="object-cover object-top"
+                  fill
+                  sizes="(min-width: 640px) 334px, calc(100vw - 36px)"
+                  src={project.image}
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-3 right-3 grid size-8 place-items-center rounded-lg border border-border/70 bg-background/90 text-foreground shadow-sm"
+                >
+                  <Maximize2 className="size-4" />
+                </span>
               </div>
+              <div className="flex flex-1 flex-col p-4">
+                <h3 className="text-xl font-semibold">
+                  <button
+                    aria-haspopup="dialog"
+                    className="cursor-pointer text-left after:absolute after:inset-0 after:rounded-2xl hover:text-primary focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+                    onClick={() => onProjectSelect(project)}
+                    type="button"
+                  >
+                    {project.title}
+                  </button>
+                </h3>
+                <p className="mt-1.5 line-clamp-2 text-pretty text-[13px] leading-5 text-secondary-foreground">
+                  {summary?.contribution ?? project.description}
+                </p>
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
+                  {skills.map((skill) => (
+                    <Badge className="rounded-full font-normal" key={skill} variant="secondary">
+                      {skill}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+        {placeholders.map(({ title, icon: Icon }) => (
+          <article className={cardClass} key={title}>
+            <div
+              aria-hidden="true"
+              className="grid aspect-video place-items-center bg-secondary bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px] bg-center"
+            >
+              <Icon className="size-14 text-primary/70" strokeWidth={1.25} />
             </div>
-            <div className="flex shrink-0 items-center justify-end gap-2 border-border/40 border-t px-3 py-2 sm:px-4 dark:border-white/10">
-              <Skeleton className="size-9 rounded-none" />
-              <Skeleton className="size-9 rounded-none" />
+            <div className="p-4">
+              <h3 className="text-xl font-semibold">{title}</h3>
+              <p className="mt-1.5 text-[13px] leading-5 text-muted-foreground">Coming soon</p>
             </div>
-          </div>
+          </article>
         ))}
       </div>
-    </div>
-  );
-}
-
-export function Projects({ copy, onProjectSelect, projects }: ProjectsProps) {
-  return (
-    <div className="space-y-4">
-      <div className="-mx-4 flex flex-col gap-4 px-4 pb-2">
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            onSelect={onProjectSelect}
-            project={project}
-          />
-        ))}
-      </div>
-      {copy ? <p className="text-foreground text-sm">{copy}</p> : null}
-    </div>
-  );
-}
-
-export function ProjectCard({ onSelect, project }: ProjectCardProps) {
-  const cardRef = useRef<HTMLElement>(null);
-  const sentence = projectPreviewSentence(project.description);
-  const imageSrc =
-    project.image ||
-    `https://placehold.co/800x450/1a1a1a/ffffff?text=${encodeURIComponent(project.title)}`;
-
-  const handleOpenDetail = useCallback(() => {
-    if (!onSelect) {
-      return;
-    }
-    const element = cardRef.current;
-    const boundingBox = element ? getElementBoundingBox(element) : undefined;
-    onSelect(project, boundingBox);
-  }, [onSelect, project]);
-
-  return (
-    <article
-      className={cn(
-        "flex w-full flex-col overflow-hidden border border-border/70 bg-muted/10",
-        onSelect &&
-          "cursor-pointer transition-colors hover:border-border hover:bg-muted/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-      )}
-      onClick={onSelect ? handleOpenDetail : undefined}
-      onKeyDown={
-        onSelect
-          ? (event) => {
-              if (event.target !== event.currentTarget) return;
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                handleOpenDetail();
-              }
-            }
-          : undefined
-      }
-      ref={cardRef}
-      role={onSelect ? "button" : undefined}
-      tabIndex={onSelect ? 0 : undefined}
-    >
-      {/* Preview */}
-      <div className="relative aspect-video w-full shrink-0 bg-muted">
-        <Image
-          alt={`${project.title} preview`}
-          className="object-cover"
-          fill
-          sizes="(max-width: 767px) 100vw, 720px"
-          src={imageSrc}
-        />
-        {onSelect ? (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-3 right-3 inline-flex size-10 items-center justify-center rounded-lg border border-border/70 bg-background/90 text-foreground shadow-sm"
-          >
-            <Maximize2 className="size-4" />
-          </span>
-        ) : null}
-      </div>
-
-      {/* Details */}
-      <div className="flex min-w-0 flex-1 flex-col justify-center px-3 py-3 sm:px-4 sm:py-4">
-        <div className="min-w-0 space-y-1">
-          <h3 className="font-semibold text-foreground text-sm leading-snug tracking-tight sm:text-base">
-            {project.title}
-          </h3>
-          <p className="text-muted-foreground text-xs leading-snug sm:text-[13px]">
-            {project.shortDescription}
-          </p>
-          {sentence ? (
-            <p className="pt-0.5 text-[11px] text-muted-foreground/85 leading-relaxed sm:text-xs">
-              {sentence}
-            </p>
-          ) : null}
-        </div>
-      </div>
-
-      {/* Links */}
-      <div className="flex shrink-0 items-center justify-end gap-2 border-border/40 border-t px-3 py-2 sm:px-4 dark:border-white/10">
-        {project.githubUrl ? (
-          <Link
-            aria-label={`View ${project.title} on GitHub (new tab)`}
-            className="inline-flex size-9 items-center justify-center text-muted-foreground"
-            href={project.githubUrl}
-            onClick={(event) => event.stopPropagation()}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <Github aria-hidden className="size-4 opacity-80" />
-          </Link>
-        ) : null}
-        <Link
-          aria-label={`Open ${project.title} live site (new tab)`}
-          className="inline-flex size-9 shrink-0 items-center justify-center text-muted-foreground"
-          href={project.url}
-          onClick={(event) => event.stopPropagation()}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <ExternalLink aria-hidden className="size-4 opacity-80" />
-        </Link>
-      </div>
-    </article>
+    </section>
   );
 }

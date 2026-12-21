@@ -32,7 +32,7 @@ As a visitor, I want quick section prompts from the sidebar and social links in 
 | experience | Experience | "Show my work experience" |
 | tech | Tech | "Tech stack" |
 
-- [x] **R8** — Projects uses the same direct project-list response as the chat suggestion, including clickable detail cards and external links; API billing failures do not block this local content.
+- [x] **R8** — Projects shows the same cards as the landing page and “Explore my work”. The list uses local data and each card opens details with project links.
 
 - [x] **R9** — `nav` with `aria-label="Navigation"`
 

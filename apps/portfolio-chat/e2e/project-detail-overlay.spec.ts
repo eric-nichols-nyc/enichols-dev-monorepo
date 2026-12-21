@@ -1,10 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
 import projects from "../data/projects";
 
+function projectButtons(page: Page) {
+  return page.getByTestId("chat-turn").last()
+    .getByRole("region", { name: "Projects", exact: true })
+    .getByRole("button");
+}
+
 async function showProjects(page: Page) {
   await page.goto("/");
   await page.getByRole("button", { name: "Explore my work", exact: true }).click();
-  await expect(page.getByTestId("chat-turn").last().locator("article[role=button]")).toHaveCount(projects.length);
+  await expect(projectButtons(page)).toHaveCount(projects.length);
 }
 
 async function mockProjectAnswers(page: Page) {
@@ -34,7 +40,7 @@ test("project details preserve the main conversation and draft, with an isolated
   await showProjects(page);
   const mainInput = page.getByPlaceholder(/type a message/i);
   await mainInput.fill("Unsent main chat draft");
-  const card = page.getByTestId("chat-turn").last().locator("article[role=button]").first();
+  const card = projectButtons(page).first();
   await card.scrollIntoViewIfNeeded();
   const mainViewport = page.locator("[data-testid=chat-messages-container] [role=log]");
   const scrollBefore = await mainViewport.evaluate((node) => node.scrollTop);
@@ -105,7 +111,7 @@ test("closing the detail view aborts an outstanding project request", async ({ p
   });
   try {
     await showProjects(page);
-    await page.getByTestId("chat-turn").last().locator("article[role=button]").first().click();
+    await projectButtons(page).first().click();
     await page.getByRole("button", { name: `Ask about ${projects[0]!.title}`, exact: true }).click();
     await page.getByRole("button", { name: `How was ${projects[0]!.title} built?`, exact: true }).click();
     await expect.poll(() => started).toBe(true);
@@ -125,7 +131,7 @@ test("project request failures show generic copy and allow another question", as
     return route.fallback();
   });
   await showProjects(page);
-  await page.getByTestId("chat-turn").last().locator("article[role=button]").first().click();
+  await projectButtons(page).first().click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: `Ask about ${projects[0]!.title}`, exact: true }).click();
   await dialog.getByRole("button", { name: `How was ${projects[0]!.title} built?`, exact: true }).click();

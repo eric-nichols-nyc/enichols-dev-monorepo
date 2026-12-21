@@ -27,7 +27,9 @@ Show Eric’s name in bold above the main heading. Follow the heading with the t
 
 ### 2. Projects
 
-Show the published projects in portfolio order. Each preview should answer three questions before anyone opens it. What does the product do? What did Eric build? Which technologies did he use? Use a full-bleed 16:9 thumbnail flush with the top and sides of the card. Overlay the expand icon in the top right. Use 16px between cards and 16px padding around the text only. Set the title in 20px semibold, the description in 15px with a two-line limit, and the technologies in muted 13px type. The whole card opens project details. Omit live and GitHub links from these previews.
+Temporarily follow the published projects with two noninteractive “Coming soon” cards in both the landing page and chat. Keep them outside the project catalog and AI responses.
+
+Show the published projects in portfolio order. Each preview should answer three questions before anyone opens it. What does the product do? What did Eric build? Which technologies did he use? Use a full-bleed 16:9 thumbnail flush with the top and sides of the card. Overlay the expand icon in the top right. Use 16px between cards and 16px padding around the text only. Set the title in 20px semibold, the description in 13px with a 20px line height and a two-line limit, and each technology in a pill matching Work experience. Let the description use the available width before wrapping. The whole card opens project details. Omit live and GitHub links from these previews.
 
 | Project | Example of visible copy | Selected technologies |
 | --- | --- | --- |
@@ -72,7 +74,7 @@ Keep `app/page.tsx` as the entry point for `/`. Compose the landing page in the 
 | --- | --- | --- |
 | `LandingPage` | Arrange the three sections and connect project selection to the existing overlay. | Existing chat layout and selection handler |
 | `Introduction` | Show Eric’s name, headline, focus areas and summary. | [Resume name](../../data/resume.ts) and [landing page copy](../../data/landing-page.ts) |
-| `ProjectList` | Show published work, individual contributions and technologies. | [Projects](../../data/projects.ts), including the existing publication filter and sort |
+| `Projects` | Show the same grid for the landing page, “Explore my work”, sidebar and typed project requests. | [Published projects](../../data/projects.ts) and [card summaries](../../data/landing-page.ts) |
 | `Experience` | Render the same connected timeline in the welcome and chat. | [Shared entries](../../data/experience.ts) with [resume roles and dates](../../data/resume.ts) |
 
 Use the existing theme and shared primitives. Keep approved copy in app data. If a new entry lacks a summary, use the project description or first resume highlight and existing technologies.

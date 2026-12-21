@@ -39,7 +39,7 @@ Existing `GreetingButton` and `SidebarLogo` wrappers reuse this mark. No lightni
 `features/chat-ui/components/welcome-message.tsx` keeps the portfolio above the conversation and outside message history. The welcome appears immediately and remains mounted across turns.
 
 - `features/landing-page/components/introduction.tsx` uses a 16px semibold name and a 24px role heading that grows to 26px on wider screens. Only the focus areas use the blue accent in the introduction. The summary uses 16px type with 26px line height. Section headings use 20px.
-- `project-list.tsx` uses one column on phones and two from the small breakpoint. The 16:9 image fills the top of the card. Place the expand icon in its upper right and use one native button for the whole card. Use 16px gaps and 16px padding around text only. Pair the 20px semibold title with a two-line 15px description and muted 13px technologies. Omit link footers on the landing page.
+- `components/projects.tsx` renders the same grid on the landing page and in chat. Use one column on phones and two from the small breakpoint. The 16:9 image fills the top of the card. Place the expand icon in its upper right and use one native button for the whole card. Use 16px gaps and 16px padding around text only. Pair the 20px semibold title with a 13px description with 20px line height and a two-line limit. Use wrapping secondary badges for technologies, matching Work experience. Give each Projects heading a unique ID. Keep live and GitHub links in project details.
 - `components/experience.tsx` renders the same full-width timeline on the landing page and in chat. Connected dots mark the date ranges. Each role and company share a heading, followed by a one-sentence contribution in 13px type with 20px line height, then technology badges. The timeline scrolls with the conversation.
 
 ## Sidebar navigation
@@ -92,23 +92,6 @@ Last updated: 2026-10-16.
 | Motion | Color-only 150ms transition; reduced-motion transitions off |
 
 **Pattern notes:** Always visible at the right of the main chat's transparent top action row, outside message scrolling, with no divider beneath the row. On large screens this button sits in the right margin to leave more room for reading. Preserve its 44px minimum touch target. Clearing also stops the shared request and clears the local draft/detail selection. Project Q&A has its own local Clear questions action.
-
-## Chat result project cards
-
-File: `components/projects.tsx` (`ProjectCard` and `ProjectsSkeleton`).
-
-| Property | Class / pattern |
-| --- | --- |
-| Surface / border | `bg-muted/10`, `border border-border/70`, clipped preview |
-| Title | `font-semibold text-foreground leading-snug tracking-tight`; `text-sm sm:text-base` |
-| Summary | Muted text with `leading-snug`; supporting sentence uses `leading-relaxed` |
-| Details spacing | `px-3 py-3 sm:px-4 sm:py-4` |
-| Link footer | Horizontal icon links; `border-t border-border/40`, `gap-2`, matching horizontal padding |
-| Focus / hover | Existing visible outline; color feedback on selectable cards |
-| Icons | Decorative GitHub/external-link icons; each link has a descriptive accessible name |
-| Expand affordance | Selectable previews show a decorative `Maximize2` at `top-3 right-3`, inside `size-10 rounded-lg border border-border/70 bg-background/90 text-foreground shadow-sm`; always visible, with the existing card as its action target |
-
-Use one vertical composition on desktop and mobile: full-width preview, details, then links. The skeleton follows the same composition. Keep project selection and external-link behavior, including independent keyboard activation of links. Browser visual checks are deferred; this pattern records the implemented layout.
 
 ## Focused detail overlay and project questions
 

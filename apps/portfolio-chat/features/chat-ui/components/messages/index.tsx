@@ -6,7 +6,6 @@ import type { UIMessage } from "ai";
 import { ArrowDownIcon } from "lucide-react";
 import type { MutableRefObject } from "react";
 import type { ExperienceBoundingBox } from "@/components/experience";
-import type { BoundingBox } from "@/components/projects";
 import type { Project } from "@/data/projects";
 import { ChatMessage } from "@/features/chat-ui/components/message";
 import { ThinkingMessage } from "@/features/chat-ui/components/thinking-message";
@@ -20,7 +19,7 @@ export type MessagesProps = {
     experience: import("@/data/experience").ExperienceEntry[],
     boundingBox?: ExperienceBoundingBox
   ) => void;
-  onProjectSelect: (project: Project, boundingBox?: BoundingBox) => void;
+  onProjectSelect: (project: Project) => void;
   onSuggestionClick: (suggestion: string) => void;
   status: "streaming" | "submitted" | "ready" | "error";
   showWelcome?: boolean;

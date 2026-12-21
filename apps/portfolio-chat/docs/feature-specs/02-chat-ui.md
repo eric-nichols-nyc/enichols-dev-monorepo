@@ -34,7 +34,7 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 | `text` | — | `MessageResponse` |
 | `data-related` | — | Hidden while Related Questions is paused |
 | `tool-show_projects` / `tool-showProjects` | input-* | (loader at top of message only) |
-| | output-available | `<Projects />` |
+| | output-available | `<Projects />` at the same width as the landing grid, with the same summaries and detail buttons |
 | | output-error | Error text |
 | `tool-show_experience` / `tool-showExperience` | input-* | (loader at top of message only) |
 | | output-available | `<Experience />` at the same width as the landing timeline, with no nested scrolling |

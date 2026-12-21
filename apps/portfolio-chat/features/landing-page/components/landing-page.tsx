@@ -1,8 +1,8 @@
 import { Experience } from "@/components/experience";
+import { Projects } from "@/components/projects";
 import { experience } from "@/data/experience";
-import type { Project } from "@/data/projects";
+import projects, { type Project } from "@/data/projects";
 import { Introduction } from "./introduction";
-import { ProjectList } from "./project-list";
 
 export function LandingPage({ onProjectSelect }: {
   onProjectSelect: (project: Project) => void;
@@ -10,7 +10,7 @@ export function LandingPage({ onProjectSelect }: {
   return (
     <div className="space-y-8 pt-2 sm:pt-4">
       <Introduction />
-      <ProjectList onProjectSelect={onProjectSelect} />
+      <Projects projects={projects} onProjectSelect={onProjectSelect} />
       <Experience experience={experience} />
     </div>
   );

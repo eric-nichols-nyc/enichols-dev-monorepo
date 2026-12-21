@@ -36,13 +36,14 @@ for (const [width, height] of [[1280, 900], [375, 812], [640, 450]] as const) {
     await expect(welcome.getByRole("heading", { level: 3 })).toHaveText([
       introduction.focus.join(" · "),
       ...projects.map((project) => project.title),
+      "Project 03", "Project 04",
       ...resume.experience.map((role) => `${role.title} • ${role.company}`),
     ]);
     const tutor = welcome.getByText(/I integrated an AI tutor/);
     await tutor.scrollIntoViewIfNeeded();
     await expect(tutor).toBeInViewport();
-    await expect(welcome.getByRole("article").filter({ hasText: "CodeDrill" }))
-      .toContainText("Next.js · TypeScript · NestJS");
+    const codeDrill = welcome.getByRole("article").filter({ hasText: "CodeDrill" });
+    await expect(codeDrill.locator('[data-slot="badge"]')).toHaveText(["Next.js", "TypeScript", "NestJS"]);
     const timeline = welcome.getByRole("region", { name: "Work experience" });
     await expect(timeline.getByRole("list")).toHaveCount(1);
     expect(await timeline.evaluate((section) =>

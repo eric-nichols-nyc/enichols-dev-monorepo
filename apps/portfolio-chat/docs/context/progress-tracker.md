@@ -16,7 +16,7 @@ Review the [landing page](../feature-specs/14-landing-page.md) reading order bef
 | --- | --- | --- |
 | Landing page | Implemented | Review the copy with a recruiter and an engineering manager |
 | Sidebar | Queued | Agree on shared labels and secondary destinations |
-| Project discovery | Queued | Compare stacked and wider previews |
+| Project discovery | Shared grid implemented | Compare stacked and wider previews |
 | Project details | Queued | Review Q&A placement after the passing overlay checks |
 | Work experience | Timeline implemented | Verify role descriptions and outcomes |
 | Chat interactions | Queued | Review feedback, interruption and reset |
@@ -25,6 +25,12 @@ Review the [landing page](../feature-specs/14-landing-page.md) reading order bef
 These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- Project typography — Switched technologies to the same pills as Work experience. Replaced balanced wrapping with 13px descriptions that fit one line at 1280px and 375px and wrap at narrower card widths.
+
+- Project placeholders — Added two temporary “Coming soon” cards after Trellix and CodeDrill in both grids. They have no links or detail actions and stay out of the published project data.
+
+- Project cards — The landing page, “Explore my work”, sidebar and typed project requests share one grid and detail action. Live and GitHub links remain in details. Verified matching copy, images, layout and keyboard access in desktop and phone Chrome checks.
 
 - Work experience copy — Shortened each role to one sentence in 13px type with 20px line height. Verified that each description fits one line at 1280px and two at 375px in Chrome.
 
