@@ -12,6 +12,10 @@ Idle. The original app refresh, focused overlay, independent project Q&A, and ex
 
 ## Completed
 
+- About and shared AI fixes — The browser test waits for the stream to finish and checks for a single intro and no About card heading in the latest turn. The shared message renderer accepts AI SDK 6 text parts and legacy content, and the hooks entry point uses `@ai-sdk/react`. Both typechecks, 193 unit tests, 20 Chrome tests and the Turbopack build passed. Chrome used separate server settings for the mock About stream and real project browsing.
+
+- Zod alignment — Pinned `@repo/ai` to Zod 4.3.6 and updated the lockfile. Portfolio Chat now resolves one Zod version and one AI SDK 6.0.169 instance in client and server reports. Both builds, app typecheck and 193 unit tests passed. Chrome passed 19 of 20 tests. The About test counts page-wide matches present before sending, while a separate check confirmed one intro and no duplicate heading. Shared AI typecheck retains its existing `Message` and `ai/react` errors.
+
 - project-expand-affordance — Added a persistent top-right expand icon with a dark background over selectable project previews. Reuses the existing card click/keyboard action without an extra focus stop. Diff checks pass; typecheck retains the shared `radix-ui` blocker. Browser verification remains deferred.
 
 - project-detail-overlay — Replaced the split/animated/loading overlay with a stable fullscreen shared Dialog and immediate details. Added collapsed, independently streamed project Q&A with server-resolved grounding/follow-ups, stop/clear/error handling, and close cancellation. All 193 unit tests pass (32 new); CSS checks pass. Typecheck/build retain the shared `radix-ui` blocker; four new browser cases remain unrun ([spec](../feature-specs/13-project-detail-overlay.md)).
