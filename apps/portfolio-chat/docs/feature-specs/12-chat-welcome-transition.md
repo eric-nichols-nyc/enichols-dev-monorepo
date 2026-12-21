@@ -1,6 +1,6 @@
 # Feature spec — Welcome conversation transition
 
-**Status:** Implemented; unit checks pass; browser review deferred by user
+**Implemented** · Chrome checks passed with the [landing page](./14-landing-page.md).
 
 ## Goal
 
@@ -8,16 +8,16 @@ Keep the current welcome layout as the first visual item in the chat. A new turn
 
 ## User story
 
-As a visitor, I want choosing a topic to flow into a conversation, with the introduction and topic cards still available above my messages.
+As a visitor, I want choosing a topic to flow into a conversation, with the portfolio above my messages and topic pills in the fixed footer.
 
 ## Requirements
 
-- [x] R1 — Keep one stable welcome at the start of the main chat, including the existing greeting and cards. It is UI only: do not insert a synthetic message into model history or tool context.
+- [x] R1 — Keep one stable welcome at the start of the main chat, including the landing page. It is UI only: do not insert a synthetic message into model history or tool context.
 - [x] R2 — Each new user turn scrolls to its beginning once, including fast local project replies. Streaming chunks do not restart motion or pull someone away from older content.
 - [x] R3 — Pointer-triggered turn changes use a 240ms WAAPI transform transition with `cubic-bezier(0.23, 1, 0.32, 1)`. Scroll position is assigned once; animate only the content transform. Keyboard actions and reduced motion use immediate placement.
 - [x] R4 — Wheel, touch, pointer, keyboard, reset, and unmount interrupt motion safely. Preserve the visible position when the visitor takes over scrolling. A newer turn retargets from the currently visible position.
-- [x] R5 — Welcome cards are disabled while submitting/streaming, then reusable after scrolling back up. Suggestion sends focus the composer without scrolling it.
-- [x] R6 — Reset clears the conversation/draft and returns the viewport to the welcome immediately. Keep the chosen greeting stable across turns. Focused detail views do not duplicate the welcome or main chat (spec 13).
+- [x] R5 — Suggestion pills are disabled while submitting/streaming, then reusable in the fixed footer. Suggestion sends focus the composer without scrolling it.
+- [x] R6 — Reset clears the conversation/draft and returns the viewport to the welcome immediately. Keep the introduction stable across turns. Focused detail views do not duplicate the welcome or main chat (spec 13).
 - [x] R7 — Preserve turn min-height, errors, follow-ups, artifacts, and a jump-to-latest control. Observe content growth so a long streamed answer exposes the jump control without forcing scrolling.
 - [x] R8 — Display the entire welcome immediately, with no entrance animation, fade, delayed visibility, or starting transform. The user explicitly removed the entrance experiment after reporting it did not animate. This applies to all motion preferences.
 
@@ -48,7 +48,7 @@ features/chat-ui/
 
 | Component | Responsibility |
 | --- | --- |
-| WelcomeMessage | Render the greeting/cards immediately as one persistent visual item |
+| WelcomeMessage | Render the landing page immediately as one persistent visual item |
 | Messages | Compose welcome and turns, preserve existing renderers |
 | Scroll hook | Measure, place latest turns, animate and interrupt, reset viewport |
 | Turn transition controller | Clamp placement, preserve visual position on cancellation, ignore stale completion |

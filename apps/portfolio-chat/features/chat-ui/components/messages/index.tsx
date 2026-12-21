@@ -20,7 +20,7 @@ export type MessagesProps = {
     experience: import("@/data/experience").ExperienceEntry[],
     boundingBox?: ExperienceBoundingBox
   ) => void;
-  onProjectSelect?: (project: Project, boundingBox?: BoundingBox) => void;
+  onProjectSelect: (project: Project, boundingBox?: BoundingBox) => void;
   onSuggestionClick: (suggestion: string) => void;
   status: "streaming" | "submitted" | "ready" | "error";
   showWelcome?: boolean;
@@ -56,12 +56,7 @@ export function Messages({
     <div className="relative flex h-full min-h-0 flex-1 flex-col">
       <div className="flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none]" ref={scrollRef} role="log">
         <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8 p-4" ref={contentRef}>
-          {showWelcome && (
-            <WelcomeMessage
-              busy={status === "submitted" || status === "streaming"}
-              onSuggestionClick={onSuggestionClick}
-            />
-          )}
+          {showWelcome && <WelcomeMessage onProjectSelect={onProjectSelect} />}
           {messageTurns.map((turn, turnIndex) => {
             const turnCount = messageTurns.length;
             const turnKey = getTurnKey(turn, turnIndex);

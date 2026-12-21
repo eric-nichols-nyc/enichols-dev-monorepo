@@ -4,20 +4,20 @@
 
 ## Current Phase
 
-[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · Landing page design review
+[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · Landing page implemented
 
 ## Current Goal
 
-Compare two welcome layouts with identical copy. Show My Work and My Experience in both, then add My Tech Stack in the second. Check whether a visitor can find technical skills without typing. Record the choice in the [landing page spec](../feature-specs/14-landing-page.md) before changing [the welcome card spec](../feature-specs/11-suggestion-prompt-cards.md).
+Review the [landing page](../feature-specs/14-landing-page.md) reading order before the sidebar refresh.
 
 ## Refresh status · 2026-12-21
 
 | Area | Status | Next checkpoint |
 | --- | --- | --- |
-| Landing page | Planning | Compare desktop and phone mockups |
+| Landing page | Implemented | Review the copy with a recruiter and an engineering manager |
 | Sidebar | Queued | Agree on shared labels and secondary destinations |
 | Project discovery | Queued | Compare stacked and wider previews |
-| Project details | Queued | Run deferred overlay checks before changing Q&A placement |
+| Project details | Queued | Review Q&A placement after the passing overlay checks |
 | Work experience | Queued | Verify role descriptions and outcomes |
 | Chat interactions | Queued | Review feedback, interruption and reset |
 | Final audit | Pending | Repeat the full journey across devices and input methods |
@@ -25,6 +25,20 @@ Compare two welcome layouts with identical copy. Show My Work and My Experience 
 These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- Shell header — Aligned the sticky header, desktop brand and mobile drawer with a 36px content row and 14px vertical and 20px horizontal padding. Verified the 64px total height on desktop and phone.
+
+- App typography — Loaded Manrope for headings and Geist for body text and controls with `next/font/google`. Chrome confirmed both fonts render from local assets in development and production. Checked the landing layout at 320, 375, 640 and 1280px. Typecheck and production build passed.
+
+- Landing project cards — Full-bleed 16:9 thumbnails with an expand icon, two-line summaries, muted technologies and no link footer. Kept 16px padding around text and 16px gaps. Typecheck and 15 Chrome checks passed.
+
+- Landing typography — Reduced the role heading to 26px on larger screens and 24px on phones. Set the introduction paragraph to 16px, section headings to 20px and company names to 18px.
+
+- Footer — Removed “Inside my toolkit” and kept the three remaining prompts in a single row. Tech remains available from the sidebar.
+
+- Landing introduction — The introduction ends with the one-sentence summary of 12 years spanning IBM and AI-powered products. Removed the separate skills line and kept technologies with each project and role. Resume and chat content stay unchanged.
+
+- [Landing page](../feature-specs/14-landing-page.md) — The introduction leads to published projects and a four-role timeline. Three pills stay above the compact, auto-growing message field in the fixed footer. Scrolling needs no chat requests. Typecheck, build, 193 unit tests and 27 Chrome tests passed, including seven landing cases. About used a separate mock-stream server. The build reported package externalization, middleware and browser-data warnings.
 
 - UX planning — Reviewed the desktop recording and mapped six changes plus a final audit. No UI changes or new browser checks in this planning pass.
 
@@ -124,14 +138,12 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## In Progress
 
-- Landing page — Spec skeleton created. Requirements and design are pending.
-
 - AI follow-up release checks — Implementation verified locally; production checks are blocked by the existing shared dependency/font-fetch issues. Default flag remains off ([spec](../feature-specs/knowledge-assistant/09-ai-follow-up-questions.md#verification-and-release)).
 
 ## Next Up
 
-- Focused project overlay — When browser review is requested, run the new project-overlay cases and inspect desktop/mobile focus, main-scroll/draft restoration, streamed answers, and close cancellation. Code verification is complete; no live model or visual verification is claimed.
-- Welcome-message transition — Review the implemented motion in the browser when the user chooses. Check welcome reuse, later/instant turns, streaming/manual interruption, keyboard/reduced motion, phone layout, and reset. Browser access was denied and the user explicitly selected code checks only for this implementation.
+- Sidebar — Align labels and secondary destinations after the landing review.
+- Project details and welcome transition — Chrome checks passed for overlay restoration, questions, cancellation, turn placement and reset. A manual review of the motion and Q&A layout remains open.
 - Portfolio Chat V2 — Review the working Chat studio app on 3019; hosting/deployment can follow when requested. This original app retains its existing UI and default follow-up flag.
 - AI follow-up questions — Resolve production-check blockers with separately authorized shared-package work before broad rollout; evaluate latency and question quality during rollout.
 - Project Publisher Stages 3–16 — schema → admin UI → pipeline → publish ([implementation](../feature-specs/project-publisher/implementation.md))
@@ -143,8 +155,7 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Open Questions
 
-- Welcome screen — Two cards or three? Should “Meet the person” leave the welcome screen, and should About remain in the sidebar?
-- Introduction — Which headline and evidence of experience should appear before the cards? Where should resume and contact actions appear?
+- Introduction — Should the introduction include a portrait? Where should resume and contact actions appear?
 
 - [TBD] Target hosting URL and analytics requirements
 - [TBD] Priority order for legacy → `features/` migration (chat-ui vs ai-chat first)

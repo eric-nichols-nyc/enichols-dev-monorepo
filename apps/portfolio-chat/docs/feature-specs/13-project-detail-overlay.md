@@ -1,6 +1,6 @@
 # Feature spec — Focused project details and questions
 
-**Status:** Implemented; unit/code checks pass; browser review deferred
+**Implemented** · Unit and Chrome checks passed.
 
 ## Goal
 

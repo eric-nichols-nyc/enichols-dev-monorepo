@@ -43,7 +43,7 @@ test("welcome stays stable above later turns and never enters AI history", async
   await expect(page.getByPlaceholder(/type a message/i)).toBeFocused();
   expect(requests[0]!.map((message) => message.role)).toEqual(["user"]);
 
-  // Clicking a card again scrolls back to it, just as revisiting the welcome does.
+  await expect(page.getByRole("button", { name: "Meet the person", exact: true })).toBeInViewport();
   await page.getByRole("button", { name: "Meet the person", exact: true }).click();
   await expect(page.getByText("Response 2.", { exact: true })).toBeVisible();
   await expect(page.getByTestId("chat-turn")).toHaveCount(2);

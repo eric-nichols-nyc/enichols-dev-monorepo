@@ -1,65 +1,97 @@
 # Feature spec — Landing page
 
-**Status:** Draft
+**Status** Implemented · [UX roadmap](../portfolio-ux-refresh/roadmap.md) · [Progress tracker](../context/progress-tracker.md)
 
 ## Goal
 
-[Describe the goal of the landing page update.]
+A visitor who only scrolls can tell who Eric Nichols is, what he built, and where he worked. The page opens with Eric’s introduction, followed by projects and then work experience. Chat stays available for questions that come up while reading.
 
-## User story
+## User stories
 
-As a [visitor], I want [action] so that [outcome].
+- **Recruiter** — I want to scan Eric’s role, work samples, and recent positions in one pass so I can decide whether to reach out.
+- **Engineering manager hiring for AI work** — I want to see what Eric personally implemented, how it helped a user, and which skills he applied so I can choose a topic for a technical interview.
 
-## Requirements
+## Content and reading order
 
-- [ ] R1 — …
-- [ ] R2 — …
+### 1. Introduction
 
-## System boundaries
+Show Eric’s name in bold above the main heading. Follow the heading with the three areas of focus and a first-person introduction. Keep each area of focus together when the line wraps.
 
-| In scope | Out of scope |
-|----------|----------------|
-| … | … |
+> **Eric Nichols**
+>
+> # Senior Software Engineer
+>
+> ### Frontend Architecture · AI Applications · Product Development
+>
+> I build accessible, scalable web applications with 12 years of experience spanning enterprise platforms at IBM and AI-powered products.
 
-## API
+### 2. Projects
 
-| Endpoint / tool | Method | Notes |
-|-----------------|--------|-------|
-| [none / POST /api/chat / tool name] | | |
+Show the published projects in portfolio order. Each preview should answer three questions before anyone opens it. What does the product do? What did Eric build? Which technologies did he use? Use a full-bleed 16:9 thumbnail flush with the top and sides of the card. Overlay the expand icon in the top right. Use 16px between cards and 16px padding around the text only. Set the title in 20px semibold, the description in 15px with a two-line limit, and the technologies in muted 13px type. The whole card opens project details. Omit live and GitHub links from these previews.
 
-## Proposed file structure
+| Project | Example of visible copy | Selected technologies |
+| --- | --- | --- |
+| Trellix | I built a drag-and-drop task board and its REST API. | React, TypeScript, Node.js, MongoDB |
+| CodeDrill | I integrated an AI tutor that gives hints as you code. | Next.js, TypeScript, NestJS |
 
-```
-features/landing-page/
-  components/
-  hooks/
-  utils/
-```
+Make the AI contribution explicit in the visible summary. A visitor should be able to explain the tutor’s purpose and Eric’s role without opening CodeDrill or asking the assistant.
 
-## Component responsibilities
+### 3. Work experience
 
-| Component | Responsibility |
-|-----------|----------------|
-| | |
+Show roles in reverse chronological order. Make the company, title, and dates easy to pick out, followed by a concise contribution and relevant skills. Use a verified outcome where one exists. Let the list grow with the page so visitors can scroll directly from the last project through the oldest role.
 
-## Routes (thin)
+**Example entry**
 
-| Route | File | Notes |
-|-------|------|-------|
-| `/` | `app/page.tsx` | |
+> **VoteMate · Senior Front-end Developer**<br>
+> Jun 2025 – Present
+>
+> I led front-end development and built the candidate-matching chatbot. I set up Playwright to test address entry, candidate results, and chat on every pull request.
+>
+> React · TypeScript · Playwright · GitHub Actions
 
-## Out of scope
+The [landing page copy](../../data/landing-page.ts) keeps the summaries short. The [portfolio data](./07-portfolio-data.md) supplies the project order, role titles and dates.
 
-- …
+## Interaction requirements
+
+- [x] R1 — Render all three sections on the first visit to `/` from local data. Browsing requires no sidebar selection, chat request, expansion, or model response.
+- [x] R2 — Use a single vertical reading path on phone and desktop. Keep the introduction, project summaries, and role summaries readable without nested scrolling, horizontal swiping, or text hidden behind the composer.
+- [x] R3 — Remove the [four welcome cards](./11-suggestion-prompt-cards.md). Keep the free-form chat input available throughout the page.
+- [x] R4 — A project can open the existing [detail view](./13-project-detail-overlay.md) directly. Closing it restores focus, reading position, and any unsent chat draft. The thumbnail and expand icon share the same action and keyboard focus target.
+- [x] R5 — Keep the landing content above real conversation turns and outside message history. Preserve [turn placement and reset](./12-chat-welcome-transition.md). Reset returns to the introduction.
+- [x] R6 — Use one page heading, section headings for Projects and Work experience, and descriptive headings for the entries. Preserve visible keyboard focus, logical tab order, contrast, zoom support, and reduced-motion behavior.
+
+## Suggestion pills
+
+Keep three suggestion pills in the fixed main chat footer, above the text area. Use one row on desktop and phones. Label the group “Ask me more” for screen readers. **Explore my work**, **Meet the person**, and **My experience** send their existing prompts through the chat handler. Each action sends once and focuses the composer. Disable all three while the assistant is busy. The pills remain visible as the portfolio and chat scroll. The text area starts at one line (48px) with the send button alongside it. Longer drafts expand up to 144px or 25% of the viewport height, whichever is smaller, then scroll internally.
+
+## System boundaries and components
+
+Keep `app/page.tsx` as the entry point for `/`. Compose the landing page in the existing welcome position in `features/chat-ui/components/messages/`. Place new presentation components under `features/landing-page/components/`.
+
+| Component | Responsibility | Source |
+| --- | --- | --- |
+| `LandingPage` | Arrange the three sections and connect project selection to the existing overlay. | Existing chat layout and selection handler |
+| `Introduction` | Show Eric’s name, headline, focus areas and summary. | [Resume name](../../data/resume.ts) and [landing page copy](../../data/landing-page.ts) |
+| `ProjectList` | Show published work, individual contributions and technologies. | [Projects](../../data/projects.ts), including the existing publication filter and sort |
+| `WorkExperience` | Show readable role summaries without the chat result’s fixed-height scroll area. | [Resume roles and date ranges](../../data/resume.ts) and [role summaries](../../data/landing-page.ts) |
+
+Use the existing theme and shared primitives. Keep approved copy in app data. Use the resume for both role identity and full date ranges. The chat experience list records only start dates. If a new entry lacks a summary, use the project description or first resume highlight and existing technologies.
+
+**API** — No new endpoint. The existing `POST /api/chat` handles explicit questions and chat prompts only. Do not send the landing content as synthetic messages or trigger portfolio tools on page load.
+
+**Out of scope** — Sidebar redesign, new project detail layouts, changes to model behavior, and a separate skills section. The introduction, project summaries, and roles should demonstrate skills in context.
 
 ## Acceptance criteria
 
-- [ ] …
-- [ ] `pnpm typecheck` passes
-- [ ] Tracker + index updated on ship
+- [ ] On desktop and phone, a recruiter can name Eric’s role, identify a project, and find his most recent employer and dates by scrolling alone.
+- [ ] An engineering manager can describe one AI feature, Eric’s contribution, its benefit to the user, and two relevant technologies without clicking or typing.
+- [x] With `/api/chat` blocked, the introduction, all published projects, and all roles remain readable in order. A fresh visit and scrolling issue zero chat requests.
+- [x] The large welcome cards are absent. Unpublished projects stay hidden. The last role remains readable above the composer at phone width and at 200% zoom.
+- [x] Keyboard users can open and close a project and resume reading at the same position. The first chat request contains only genuine conversation history. Reset returns to the top.
+- [x] Verify each action, wrapping, and keyboard behavior separately. The scroll-only checks above must pass without using them.
 
-## Implementation prompt (for agents)
+## Verification
 
-1. Read this spec + [progress-tracker.md](../context/progress-tracker.md)
-2. Implement only listed requirements
-3. Update tracker and index Status when done
+[Landing page checks](../../e2e/landing-page.spec.ts) cover desktop, phone and a 640 × 450 viewport equivalent to a 1280 × 900 window at 200% zoom. They exercise browsing with chat blocked, full-width project thumbnails, focus and draft restoration, viewport resizing, reset, footer placement, multiline input and all three prompts. Project navigation tests scope chat results to real turns. The phone overlay test opens a project directly from the landing page.
+
+The two audience tasks above remain useful for a review with recruiters and engineering managers.

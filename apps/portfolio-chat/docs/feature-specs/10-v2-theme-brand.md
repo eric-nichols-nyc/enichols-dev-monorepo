@@ -1,14 +1,14 @@
 # Feature spec — V2 theme and brand alignment
 
-**Status:** Implemented; verified locally (shared dependency blocks typecheck/build)
+**Implemented** · The landing page refresh updates the original system typography.
 
 ## Goal
 
-Apply Portfolio Chat V2's navy surfaces, pale-blue accent, system typography, and `en.` wordmark to the original app on port 3018. Remove the selected greeting's animated glow and reformat its text for easier reading.
+Apply Portfolio Chat V2's navy surfaces, pale-blue accent and `en.` wordmark to the original app on port 3018. Remove the selected greeting's animated glow and reformat its text for easier reading.
 
 ## Requirements
 
-- Use V2's existing semantic color values and system font stack. Map the original app's sidebar and signal tokens to the same palette.
+- Use V2's existing semantic color values. Use Manrope for headings and Geist for body text and controls across the app. Keep code in system monospace. Map the original app's sidebar and signal tokens to the same palette.
 - Replace the lightning mark in the desktop sidebar, mobile drawer, and favicons with V2's `en.` brand.
 - Retain the desktop brand's clear-chat action and accessible name.
 - Remove animated shine/glow from the greeting and brand; use an open, left-aligned greeting with a clear heading and readable body.
@@ -18,11 +18,11 @@ Apply Portfolio Chat V2's navy surfaces, pale-blue accent, system typography, an
 
 ## Ownership and scope
 
-`features/branding/components/portfolio-mark.tsx` owns the reusable mark. Existing brand wrappers remain at their legacy paths. Greeting presentation remains in `features/chat-ui`; global tokens and typography remain in `app/styles.css`. Favicons keep their existing public URLs. No API, content grounding, workspace config, or V2 source changes.
+`features/branding/components/portfolio-mark.tsx` owns the reusable mark. Existing brand wrappers remain at their legacy paths. Greeting presentation remains in `features/chat-ui`; the root layout loads Manrope and Geist with `next/font/google` and `app/styles.css` applies the typography tokens. Favicons keep their existing public URLs. No API, content grounding, workspace config, or V2 source changes.
 
 ## Acceptance and verification
 
-- [x] Original app displays V2's palette, typography, and wordmark.
+- [x] Original app displays V2's palette and wordmark with Manrope headings and Geist body text.
 - [x] Greeting has no glow or animated border and reads clearly on desktop/mobile.
 - [x] Brand reset, local project browsing, and mobile navigation still work.
 - [x] Typecheck/build results and visual checks are recorded; existing external blockers are identified without expanding scope.

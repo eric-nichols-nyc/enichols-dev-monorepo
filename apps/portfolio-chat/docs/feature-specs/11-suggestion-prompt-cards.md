@@ -1,6 +1,6 @@
 # Feature spec — Suggestion prompt cards
 
-**Status:** Implemented; local UI verified (existing shared dependency blocks build)
+**Historical** · [Landing page](./14-landing-page.md#suggestion-pills) replaces these cards with three pills in the fixed chat footer.
 
 ## Goal
 

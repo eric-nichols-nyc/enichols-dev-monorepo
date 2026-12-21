@@ -12,7 +12,7 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 ## Theme
 
 - Always-dark navy theme in `app/styles.css`, matched to Portfolio Chat V2: page `#10151d`, card `#171e28`, pale-blue accent `#b1caff`; `--signal` aliases the same brand color
-- Fonts: V2's system sans stack and system monospace stack through Tailwind's `font-sans` / `font-mono`; no Google font fetches
+- Typography uses Manrope for headings (`font-heading`), Geist for body text and controls (`font-sans`), and the system monospace stack for code (`font-mono`). The root layout loads the two variable families through `next/font/google` and serves the font files from the app.
 - Use **semantic Tailwind tokens** and design-system variables — avoid ad-hoc hex in feature code
 - `next-themes` available via design-system providers if extended
 
@@ -31,7 +31,7 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 ## Motion
 
 - `motion` package used for layout animations (see message-layout reference doc)
-- The welcome message displays immediately with no entrance animation or fade, for all motion preferences. The user explicitly removed the entrance experiment. Greeting, section label, and topic cards remain mounted above later turns.
+- The welcome message displays immediately with no entrance animation or fade, for all motion preferences. The user explicitly removed the entrance experiment. The portfolio remains mounted above later turns.
 - Pointer-triggered chat turns use a 240ms WAAPI content-transform transition with `cubic-bezier(0.23, 1, 0.32, 1)` to preserve spatial continuity. Keyboard and reduced-motion actions place the turn immediately. Manual input interrupts at the visible position; streaming chunks do not restart motion.
 
 ## Icons
@@ -40,11 +40,11 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 - Brand: static `en.` wordmark with pale-blue dot in `features/branding/components/portfolio-mark.tsx`; existing brand wrappers reuse it for desktop and mobile
 - Favicons: V2 artwork at the existing light/dark icon URLs
 
-## Greeting and registered patterns
+## Landing page
 
-- Opening greeting is open and left-aligned: uppercase identity line, conversational two-part semantic heading with a pale-blue second line, and a short muted invitation. Four refreshed variants retain the existing random selection, stable across turns. No entrance animation, shine border, card background, or shadow.
-- Welcome suggestions sit directly beneath the greeting in one persistent visual item above real message turns: four descriptive prompt cards, two desktop columns and one phone column. Cards are disabled while busy and reusable when ready. Detail views do not duplicate this welcome. The fixed composer owns only the main input; the jump-to-latest affordance is reserved for conversations with messages and hidden during motion.
-- Theme, brand, and greeting patterns are recorded in [ui-registry.md](../../ui-registry.md). Preserve the original chat layout while matching V2's visual identity.
+- The [landing page](../feature-specs/14-landing-page.md) opens with a fixed introduction, a grid of published projects, and a chronological list of roles with the latest first. The page uses one scroll area with the conversation.
+- The fixed chat footer holds three suggestion pills above a compact, growing text area. Use a single row on desktop and phones. The pills are disabled while chat is busy. A focused detail view keeps the underlying page mounted.
+- [UI registry](../../ui-registry.md) records the landing page, brand and transition patterns.
 
 ## Accessibility
 

@@ -16,11 +16,11 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 
 - [x] **R1** — `PortfolioChatProvider` (`contexts/chat-context.tsx`) exposes `messages`, `sendMessage`, `clearMessages`, `status`, `error`
 - [x] **R2** — Transport: `DefaultChatTransport({ api: "/api/chat" })`
-- [x] **R3** — `Chat` composes `Messages` (including welcome suggestions), `PromptInput`, and artifact state (see 05-artifacts)
+- [x] **R3** — `Chat` composes `Messages`, a fixed footer with `Suggestions` and `PromptInput`, and artifact state (see 05-artifacts)
 
 ### Message list (`components/messages/`)
 
-- [x] **R4** — `WelcomeMessage` combines the aligned `Greeting` and `Suggestions` cards as the first visual item in the main message scroll area. It stays above later turns and is excluded from AI history; focused details do not duplicate the main chat. See [12-chat-welcome-transition](./12-chat-welcome-transition.md) and [13-project-detail-overlay](./13-project-detail-overlay.md).
+- [x] **R4** — `WelcomeMessage` renders the [landing page](./14-landing-page.md) as the first visual item in the main message scroll area. It stays above later turns and is excluded from AI history; focused details do not duplicate the main chat. See [12-chat-welcome-transition](./12-chat-welcome-transition.md) and [13-project-detail-overlay](./13-project-detail-overlay.md).
 - [x] **R5** — Messages grouped into **turns** (user message + following assistant messages until next user) via `groupMessagesByUserTurn`
 - [x] **R6** — Active turn min-height from scroll container (`use-chat-messages-scroll`, `ACTIVE_TURN_MIN_HEIGHT_OFFSET_PX`) so streaming content appears below a stable viewport
 - [x] **R7** — Thinking header on active assistant turn: shimmer while waiting, **Thought** pinned at top once content starts (not inline per tool)
@@ -56,8 +56,8 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 
 ### Suggestions & input
 
-- [x] **R16** — `Suggestions` prompt cards trigger `sendMessage` with existing preset strings; see [11-suggestion-prompt-cards](./11-suggestion-prompt-cards.md)
-- [x] **R17** — `PromptInput` from design-system ai-elements; local text state in `Chat`
+- [x] **R16** — The three fixed footer pills trigger `sendMessage` with existing preset strings. See [Landing page](./14-landing-page.md#suggestion-pills).
+- [x] **R17** — `PromptInput` uses a single row with an inline submit button. Longer drafts expand the text area. `Chat` owns the draft.
 - [x] **R20** — Main chat has an always-visible, dark icon-only reset button with a white foreground at its top right on desktop and mobile, with accessible name and hover title “Reset chat”. The action row blends into the chat without its own surface or bottom divider. It uses `clearMessages()` to stop/clear the session, clears the local draft, and closes any selected artifact. Embedded chat does not duplicate this global action.
 
 ### Not yet implemented

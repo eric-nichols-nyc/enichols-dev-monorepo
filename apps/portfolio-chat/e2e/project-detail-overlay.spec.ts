@@ -4,7 +4,7 @@ import projects from "../data/projects";
 async function showProjects(page: Page) {
   await page.goto("/");
   await page.getByRole("button", { name: "Explore my work", exact: true }).click();
-  await expect(page.locator("article[role=button]")).toHaveCount(projects.length);
+  await expect(page.getByTestId("chat-turn").last().locator("article[role=button]")).toHaveCount(projects.length);
 }
 
 async function mockProjectAnswers(page: Page) {
@@ -34,7 +34,7 @@ test("project details preserve the main conversation and draft, with an isolated
   await showProjects(page);
   const mainInput = page.getByPlaceholder(/type a message/i);
   await mainInput.fill("Unsent main chat draft");
-  const card = page.locator("article[role=button]").first();
+  const card = page.getByTestId("chat-turn").last().locator("article[role=button]").first();
   await card.scrollIntoViewIfNeeded();
   const mainViewport = page.locator("[data-testid=chat-messages-container] [role=log]");
   const scrollBefore = await mainViewport.evaluate((node) => node.scrollTop);
@@ -71,8 +71,8 @@ test("project details preserve the main conversation and draft, with an isolated
 test("phone project view fills the viewport and accepts a typed contextual question", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const requests = await mockProjectAnswers(page);
-  await showProjects(page);
-  await page.locator("article[role=button]").last().click();
+  await page.goto("/");
+  await page.getByTestId("chat-welcome-message").getByRole("button", { name: projects[1]!.title }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   const box = await dialog.boundingBox();
@@ -105,7 +105,7 @@ test("closing the detail view aborts an outstanding project request", async ({ p
   });
   try {
     await showProjects(page);
-    await page.locator("article[role=button]").first().click();
+    await page.getByTestId("chat-turn").last().locator("article[role=button]").first().click();
     await page.getByRole("button", { name: `Ask about ${projects[0]!.title}`, exact: true }).click();
     await page.getByRole("button", { name: `How was ${projects[0]!.title} built?`, exact: true }).click();
     await expect.poll(() => started).toBe(true);
@@ -125,7 +125,7 @@ test("project request failures show generic copy and allow another question", as
     return route.fallback();
   });
   await showProjects(page);
-  await page.locator("article[role=button]").first().click();
+  await page.getByTestId("chat-turn").last().locator("article[role=button]").first().click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: `Ask about ${projects[0]!.title}`, exact: true }).click();
   await dialog.getByRole("button", { name: `How was ${projects[0]!.title} built?`, exact: true }).click();

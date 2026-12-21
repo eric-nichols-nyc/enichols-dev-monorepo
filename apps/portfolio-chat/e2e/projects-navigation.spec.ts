@@ -12,7 +12,7 @@ for (const entry of ["sidebar", "suggestion", "typed"] as const) {
       await page.getByPlaceholder(/type a message/i).fill("Show projects");
       await page.getByPlaceholder(/type a message/i).press("Enter");
     }
-    const cards = page.locator("article[role=button]");
+    const cards = page.getByTestId("chat-turn").last().locator("article[role=button]");
     await expect(cards).toHaveCount(projects.length);
     await expect(page.getByRole("alert").filter({ hasText: "couldn’t respond" })).toHaveCount(0);
     const card = cards.first();
@@ -33,6 +33,6 @@ test("mobile Projects closes the drawer and shows the same cards", async ({ page
   await page.goto("/");
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.locator("nav[aria-label=Navigation]:visible").getByRole("button", { name: "Projects", exact: true }).click();
-  await expect(page.locator("article[role=button]")).toHaveCount(projects.length);
+  await expect(page.getByTestId("chat-turn").last().locator("article[role=button]")).toHaveCount(projects.length);
   await expect(page.getByRole("button", { name: "Open menu" })).toHaveAttribute("aria-expanded", "false");
 });

@@ -1,0 +1,154 @@
+import { expect, test } from "@playwright/test";
+import { introduction } from "../data/landing-page";
+import projects from "../data/projects";
+import { resume } from "../data/resume";
+
+const prompts = [
+  ["Explore my work", "Show me some projects"],
+  ["Meet the person", "Tell me about yourself"],
+  ["My experience", "What's your experience"],
+] as const;
+
+for (const [width, height] of [[1280, 900], [375, 812], [640, 450]] as const) {
+  test(`portfolio is readable by scrolling alone at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    let requests = 0;
+    await page.route("**/api/chat", (route) => {
+      requests++;
+      return route.abort();
+    });
+    await page.goto("/");
+    const welcome = page.getByTestId("chat-welcome-message");
+    const log = page.getByRole("log");
+    const footer = page.locator("footer").filter({ has: page.getByPlaceholder(/type a message/i) });
+    const pills = footer.getByRole("region", { name: "Ask me more" }).getByRole("button");
+    await expect(pills.first()).toBeInViewport({ ratio: 1 });
+    const initialFooter = await footer.boundingBox();
+    await expect(welcome.getByText(resume.name, { exact: true })).toBeInViewport();
+    const title = page.getByRole("heading", { level: 1 });
+    await expect(title).toHaveAccessibleName("Senior Software Engineer");
+    await expect(title).toBeInViewport();
+    await expect(welcome.locator("header p")).toBeVisible();
+    await expect(welcome.locator("header p")).toHaveText([introduction.summary]);
+    await expect(welcome.getByRole("heading", { level: 2 })).toHaveText([
+      "Projects", "Work experience",
+    ]);
+    await expect(welcome.getByRole("heading", { level: 3 })).toHaveText([
+      introduction.focus.join(" · "),
+      ...projects.map((project) => project.title),
+      ...resume.experience.map((role) => role.company),
+    ]);
+    const tutor = welcome.getByText(/I integrated an AI tutor/);
+    await tutor.scrollIntoViewIfNeeded();
+    await expect(tutor).toBeInViewport();
+    await expect(welcome.getByRole("article").filter({ hasText: "CodeDrill" }))
+      .toContainText("Next.js · TypeScript · NestJS");
+    for (const role of resume.experience) {
+      const entry = welcome.getByRole("listitem").filter({ hasText: role.company });
+      const dates = entry.getByText(role.dates.replace(" - ", " – "));
+      await dates.scrollIntoViewIfNeeded();
+      await expect(dates).toBeInViewport();
+      await expect(entry).toContainText(role.title);
+    }
+    await log.evaluate((el) => { el.scrollTop = el.scrollHeight; });
+    expect(await footer.boundingBox()).toEqual(initialFooter);
+    await expect(welcome.getByRole("region", { name: "Ask me more" })).toHaveCount(0);
+    await expect(pills).toHaveText(prompts.map(([label]) => label));
+    await expect(pills.last()).toBeInViewport({ ratio: 1 });
+    const rows = await pills.evaluateAll((buttons) =>
+      new Set(buttons.map((button) => button.getBoundingClientRect().top)).size
+    );
+    expect(rows).toBe(1);
+    expect(await log.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    const position = await log.evaluate((el) => el.scrollTop);
+    await page.setViewportSize({ width, height: height - 80 });
+    await expect(pills.last()).toBeInViewport({ ratio: 1 });
+    expect(await log.evaluate((el) => el.scrollTop)).toBe(position);
+    expect(requests).toBe(0);
+    await page.getByRole("button", { name: "Reset chat" }).click();
+    await expect.poll(() => log.evaluate((el) => el.scrollTop)).toBe(0);
+  });
+}
+
+test("keyboard project details preserve focus, draft and reading position", async ({ page }) => {
+  await page.goto("/");
+  const input = page.getByPlaceholder(/type a message/i);
+  await input.fill("Unsent question");
+  const welcome = page.getByTestId("chat-welcome-message");
+  const trigger = welcome.getByRole("button", { name: "CodeDrill" });
+  const log = page.getByRole("log");
+  await trigger.focus();
+  const before = await log.evaluate((el) => el.scrollTop);
+  await trigger.press("Enter");
+  await expect(page.getByRole("dialog", { name: "CodeDrill details" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await expect(input).toHaveValue("Unsent question");
+  expect(await log.evaluate((el) => el.scrollTop)).toBe(before);
+  await expect(page.getByTestId("chat-turn")).toHaveCount(0);
+});
+
+test("landing cards open details from the thumbnail without external links", async ({ page }) => {
+  await page.goto("/");
+  const welcome = page.getByTestId("chat-welcome-message");
+  for (const project of projects) {
+    const card = welcome.getByRole("article").filter({ hasText: project.title });
+    await expect(card.getByRole("link")).toHaveCount(0);
+    await expect(card.getByRole("button")).toHaveCount(1);
+    const thumbnail = card.locator("img");
+    await thumbnail.scrollIntoViewIfNeeded();
+    const box = await thumbnail.boundingBox();
+    expect(Math.abs(box!.height - box!.width * 9 / 16)).toBeLessThan(1);
+    expect(box!.width).toBe(await card.evaluate((el) => el.clientWidth));
+    const description = card.locator("p").first();
+    expect(await description.evaluate((el) =>
+      el.clientHeight <= 2 * parseFloat(getComputedStyle(el).lineHeight)
+    )).toBe(true);
+    // The expand icon shares the card's single keyboard and pointer target.
+    await card.click({ position: { x: box!.width - 28, y: 28 } });
+    await expect(page.getByRole("dialog", { name: `${project.title} details` })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
+});
+
+test("pills send their existing prompts once and remain disabled until ready", async ({ page }) => {
+  const requests: string[] = [];
+  const pills = page.getByRole("region", { name: "Ask me more" });
+  let release: () => void;
+  await page.route("**/api/chat", async (route) => {
+    const { messages } = route.request().postDataJSON();
+    requests.push(messages.at(-1).parts.at(-1).text);
+    await new Promise<void>((resolve) => { release = resolve; });
+    await route.fulfill({
+      contentType: "text/event-stream",
+      headers: { "x-vercel-ai-ui-message-stream": "v1" },
+      body: 'data: {"type":"start","messageId":"answer-' + requests.length + '"}\n\ndata: {"type":"finish"}\n\ndata: [DONE]\n\n',
+    });
+  });
+  await page.goto("/");
+  for (const [index, [label, message]] of prompts.entries()) {
+    const button = pills.getByRole("button", { name: label });
+    await button.press("Enter");
+    await expect.poll(() => requests.length).toBe(index + 1);
+    await expect(pills.locator("button:disabled")).toHaveCount(prompts.length);
+    expect(requests[index]).toBe(message);
+    release!();
+    await expect(button).toBeEnabled();
+  }
+});
+
+test("the composer starts on one line, grows for a draft and shrinks again", async ({ page }) => {
+  await page.goto("/");
+  const input = page.getByPlaceholder(/type a message/i);
+  const initialHeight = (await input.boundingBox())!.height;
+  expect(initialHeight).toBeLessThanOrEqual(50);
+  await input.fill("First line");
+  await input.press("Shift+Enter");
+  await input.pressSequentially("Second line");
+  expect((await input.boundingBox())!.height).toBeGreaterThan(initialHeight);
+  await input.fill("Long draft\n".repeat(20));
+  expect((await input.boundingBox())!.height).toBeLessThanOrEqual(144);
+  await input.clear();
+  expect((await input.boundingBox())!.height).toBe(initialHeight);
+});

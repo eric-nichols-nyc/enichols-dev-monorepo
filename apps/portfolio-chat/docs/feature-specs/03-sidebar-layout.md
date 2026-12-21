@@ -15,7 +15,7 @@ As a visitor, I want quick section prompts from the sidebar and social links in 
 ### Layout shell
 
 - [x] **R1** — Root layout: `h-dvh` flex row — sidebar + main column (`collapsible-sidebar-layout.tsx`)
-- [x] **R2** — Main column: sticky header + flex child containing `<Chat />`
+- [x] **R2** — Main column: sticky header + flex child containing `<Chat />`. The header, rail and drawer share a 36px content row with 14px vertical and 20px horizontal padding (64px total height).
 - [x] **R3** — Page wiring: `app/page.tsx` wraps `PortfolioChatProvider` → `CollapsibleSidebarLayout`
 
 ### Desktop sidebar (`md:flex`)

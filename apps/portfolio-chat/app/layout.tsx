@@ -1,9 +1,22 @@
 import type { Metadata } from "next";
+import { Geist, Manrope } from "next/font/google";
 import "./styles.css";
 import { TooltipProvider } from "@repo/design-system/components/ui/tooltip";
 import { ThemeProvider } from "@repo/design-system/providers/theme";
 import type { ReactNode } from "react";
 import { ThemeFavicon } from "@/components/theme-favicon";
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -50,7 +63,11 @@ type RootLayoutProperties = {
 };
 
 const RootLayout = ({ children }: RootLayoutProperties) => (
-  <html className="dark font-sans antialiased" lang="en" suppressHydrationWarning>
+  <html
+    className={`${geist.variable} ${manrope.variable} dark font-sans antialiased`}
+    lang="en"
+    suppressHydrationWarning
+  >
     <body>
       <ThemeProvider>
         <ThemeFavicon />

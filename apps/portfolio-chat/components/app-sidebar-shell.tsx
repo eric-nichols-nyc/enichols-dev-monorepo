@@ -28,7 +28,8 @@ const NAV_SECTION_LABEL_CLASS =
 
 const SIDEBAR_ASIDE_CLASS = "bg-sidebar border-sidebar-r flex shrink-0 flex-col";
 
-const SHELL_HEADER_CLASS = "flex h-[4.5rem] shrink-0 items-center border-border border-b px-3";
+const SHELL_HEADER_CLASS =
+  "flex box-content h-9 shrink-0 items-center px-5 py-3.5 shadow-[inset_0_-1px_0_var(--border)]";
 
 const SOCIAL_ICON_CLASS = "size-[1.125rem]";
 
@@ -243,7 +244,7 @@ export function AppSidebarShell({
         <header
           className={cn(
             SHELL_HEADER_CLASS,
-            "sticky top-0 z-10 justify-between bg-background px-4 md:justify-end",
+            "sticky top-0 z-10 justify-between bg-background md:justify-end",
           )}
         >
           <button
@@ -259,7 +260,7 @@ export function AppSidebarShell({
             {socialLinks.map(({ href, icon: Icon, label }) => (
               <Link
                 aria-label={label}
-                className="text-muted-foreground transition-colors hover:text-foreground"
+                className="flex h-9 items-center text-muted-foreground transition-colors hover:text-foreground"
                 href={href}
                 key={label}
                 rel="noopener noreferrer"
