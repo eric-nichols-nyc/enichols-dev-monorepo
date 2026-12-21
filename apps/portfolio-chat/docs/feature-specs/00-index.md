@@ -19,6 +19,7 @@ The separate [Portfolio Chat V2 app](../../../portfolio-chat-v2/README.md) uses 
 | Suggestion prompt cards | [11-suggestion-prompt-cards.md](./11-suggestion-prompt-cards.md) | `features/chat-ui/` welcome state | Existing preset messages | Implemented; local UI verified (shared dependency blocks build) |
 | Welcome conversation transition | [12-chat-welcome-transition.md](./12-chat-welcome-transition.md) | Persistent welcome + turn scrolling in `features/chat-ui/` | Existing messages only | Implemented; unit checks pass; browser review deferred by user |
 | Focused project details and questions | [13-project-detail-overlay.md](./13-project-detail-overlay.md) | `features/project-details/` | Scoped project mode on POST `/api/chat` | Implemented; unit/code checks pass; browser review deferred |
+| Landing page | [14-landing-page.md](./14-landing-page.md) | `app/page.tsx` | TBD | Not started |
 | Agent documentation | — | `docs/**` | — | Shipped |
 | Knowledge Assistant | [knowledge-assistant/](./knowledge-assistant/00-implementation-stages.md) | — (uses existing chat UI) | Extends POST `/api/chat` | In progress |
 | Concise about intro | [knowledge-assistant/08-concise-about-intro.md](./knowledge-assistant/08-concise-about-intro.md) | `components/about.tsx`, `data/about.ts` | `candidate_overview` / `show_about` stream | Shipped |

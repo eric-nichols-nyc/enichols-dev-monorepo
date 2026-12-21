@@ -8,7 +8,7 @@
 
 ## Current Goal
 
-Idle. The original app refresh, focused overlay, independent project Q&A, and expand affordance are implemented and code-verified for integration with `main`. Browser acceptance remains deferred ([spec](../feature-specs/13-project-detail-overlay.md)).
+Define the [landing page update](../feature-specs/14-landing-page.md).
 
 ## Completed
 
@@ -107,6 +107,8 @@ Idle. The original app refresh, focused overlay, independent project Q&A, and ex
 - data-layer — Typed portfolio content in `data/*`
 
 ## In Progress
+
+- Landing page — Spec skeleton created. Requirements and design are pending.
 
 - AI follow-up release checks — Implementation verified locally; production checks are blocked by the existing shared dependency/font-fetch issues. Default flag remains off ([spec](../feature-specs/knowledge-assistant/09-ai-follow-up-questions.md#verification-and-release)).
 
