@@ -4,13 +4,29 @@
 
 ## Current Phase
 
-**Original app restructuring — focused details and project Q&A implemented**
+[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · Landing page design review
 
 ## Current Goal
 
-Idle. The original app refresh, focused overlay, independent project Q&A, and expand affordance are implemented and code-verified for integration with `main`. Browser acceptance remains deferred ([spec](../feature-specs/13-project-detail-overlay.md)).
+Compare two welcome layouts with identical copy. Show My Work and My Experience in both, then add My Tech Stack in the second. Check whether a visitor can find technical skills without typing. Record the choice before changing [the welcome card spec](../feature-specs/11-suggestion-prompt-cards.md).
+
+## Refresh status · 2026-12-21
+
+| Area | Status | Next checkpoint |
+| --- | --- | --- |
+| Landing page | Planning | Compare desktop and phone mockups |
+| Sidebar | Queued | Agree on shared labels and secondary destinations |
+| Project discovery | Queued | Compare stacked and wider previews |
+| Project details | Queued | Run deferred overlay checks before changing Q&A placement |
+| Work experience | Queued | Verify role descriptions and outcomes |
+| Chat interactions | Queued | Review feedback, interruption and reset |
+| Final audit | Pending | Repeat the full journey across devices and input methods |
+
+These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- UX planning — Reviewed the desktop recording and mapped six changes plus a final audit. No UI changes or new browser checks in this planning pass.
 
 - project-expand-affordance — Added a persistent top-right expand icon with a dark background over selectable project previews. Reuses the existing card click/keyboard action without an extra focus stop. Diff checks pass; typecheck retains the shared `radix-ui` blocker. Browser verification remains deferred.
 
@@ -119,6 +135,9 @@ Idle. The original app refresh, focused overlay, independent project Q&A, and ex
 
 ## Open Questions
 
+- Welcome screen — Two cards or three? Should “Meet the person” leave the welcome screen, and should About remain in the sidebar?
+- Introduction — Which headline and evidence of experience should appear before the cards? Where should resume and contact actions appear?
+
 - [TBD] Target hosting URL and analytics requirements
 - [TBD] Priority order for legacy → `features/` migration (chat-ui vs ai-chat first)
 
@@ -139,6 +158,8 @@ Idle. The original app refresh, focused overlay, independent project Q&A, and ex
 | 2026-05-30 | Repo root `AGENTS.md` points here | Portfolio Chat primary entry for this repo |
 
 ## Session Notes
+
+- 2026-12-21 — Retain conversational browsing. Review one feature at a time, with responsive and accessibility checks throughout. The recording showed four welcome cards, stacked projects, embedded project Q&A and a work history response. Mobile behavior remains unverified in this review.
 
 - **2026-10-16 (merge verification):** Re-ran all 28 unit files/193 tests successfully for the final app state, including the expand affordance. Diff checks pass. Typecheck and production build still fail on the previously documented shared Label import of missing `radix-ui`; shared source/configuration remains outside scope. Browser checks remain unrun under the standing code-only preference. Prepared an app-only integration branch from current `origin/main` using the exact verified `portfolio-chat` tree, excluding the older prototype ancestor and preserving unrelated V2/workspace edits. The focused-overlay source is checkpointed on its feature branch before integration.
 
