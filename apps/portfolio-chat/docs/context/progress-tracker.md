@@ -16,6 +16,8 @@ Idle. The original app refresh, focused overlay, independent project Q&A, and ex
 
 - Zod alignment — Pinned `@repo/ai` to Zod 4.3.6 and updated the lockfile. Portfolio Chat now resolves one Zod version and one AI SDK 6.0.169 instance in client and server reports. Both builds, app typecheck and 193 unit tests passed. Chrome passed 19 of 20 tests. The About test counts page-wide matches present before sending, while a separate check confirmed one intro and no duplicate heading. Shared AI typecheck retains its existing `Message` and `ai/react` errors.
 
+- bundle-analyzer — Added `@next/bundle-analyzer@16.0.10` and `pnpm analyze` (`ANALYZE=true next build --webpack`). Reports write to `.next/analyze/{client,nodejs,edge}.html`. Next stays on 16.0.10; Turbopack `pnpm build` is unchanged. Typecheck and both builds pass.
+
 - project-expand-affordance — Added a persistent top-right expand icon with a dark background over selectable project previews. Reuses the existing card click/keyboard action without an extra focus stop. Diff checks pass; typecheck retains the shared `radix-ui` blocker. Browser verification remains deferred.
 
 - project-detail-overlay — Replaced the split/animated/loading overlay with a stable fullscreen shared Dialog and immediate details. Added collapsed, independently streamed project Q&A with server-resolved grounding/follow-ups, stop/clear/error handling, and close cancellation. All 193 unit tests pass (32 new); CSS checks pass. Typecheck/build retain the shared `radix-ui` blocker; four new browser cases remain unrun ([spec](../feature-specs/13-project-detail-overlay.md)).
@@ -141,8 +143,11 @@ Idle. The original app refresh, focused overlay, independent project Q&A, and ex
 | 2026-07-01 | OpenAI only — no Google/Gemini | Owner preference; `AI_PROVIDER=openai`, `OPENAI_API_KEY` |
 | 2026-07-01 | Project Publisher MVP: AI SDK pipeline, not LangGraph | Linear workflow; matches `features/ai-chat/`; LangGraph in Phase 2 for branching/retries |
 | 2026-05-30 | Repo root `AGENTS.md` points here | Portfolio Chat primary entry for this repo |
+| 2026-12-21 | Bundle analysis uses Webpack on Next 16.0.10 | User declined a Next upgrade; Turbopack `next analyze` needs 16.1+ |
 
 ## Session Notes
+
+- **2026-12-21 (bundle analyzer):** Added Webpack bundle analysis without upgrading Next. `pnpm analyze` writes `.next/analyze/client.html`, `nodejs.html`, and `edge.html`. Regular `pnpm build` remains Turbopack. Typecheck passed.
 
 - **2026-10-16 (merge verification):** Re-ran all 28 unit files/193 tests successfully for the final app state, including the expand affordance. Diff checks pass. Typecheck and production build still fail on the previously documented shared Label import of missing `radix-ui`; shared source/configuration remains outside scope. Browser checks remain unrun under the standing code-only preference. Prepared an app-only integration branch from current `origin/main` using the exact verified `portfolio-chat` tree, excluding the older prototype ancestor and preserving unrelated V2/workspace edits. The focused-overlay source is checkpointed on its feature branch before integration.
 

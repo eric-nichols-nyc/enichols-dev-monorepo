@@ -39,6 +39,7 @@ Enforced by repo-root `.cursorignore`, `.cursor/rules/project-scope.mdc`, and [`
 ```sh
 pnpm dev          # http://localhost:3018
 pnpm build
+pnpm analyze      # Webpack bundle report; Next 16.0 analyzer does not support Turbopack
 pnpm typecheck
 pnpm test
 pnpm test:run

@@ -4,7 +4,7 @@
 
 | Layer | Technology |
 |-------|------------|
-| Framework | Next.js 16 (App Router) |
+| Framework | Next.js 16 (App Router); `pnpm analyze` runs `@next/bundle-analyzer` on a Webpack build |
 | UI | React 19, Tailwind CSS 4 |
 | Chat client | `@ai-sdk/react` (`useChat`), `DefaultChatTransport` from `@repo/ai` |
 | Chat server | `streamText`, tools, `createUIMessageStream` in `app/api/chat/route.ts` |
