@@ -4,7 +4,7 @@ import { Badge } from "@repo/design-system/components/ui/badge";
 import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { useRef } from "react";
+import { useId } from "react";
 import type { ExperienceEntry } from "@/data/experience";
 
 export type ExperienceBoundingBox = {
@@ -24,7 +24,7 @@ type ExperienceProps = {
 
 export function ExperienceSkeleton() {
   return (
-    <div className="h-[400px] w-full max-w-full space-y-6 overflow-hidden rounded-lg border border-border bg-card p-4">
+    <div className="w-full space-y-6">
       <Skeleton className="h-5 w-full" />
       <div className="space-y-8">
         {[1, 2, 3].map((i) => (
@@ -46,41 +46,40 @@ export function ExperienceSkeleton() {
 }
 
 export function Experience({ experience }: ExperienceProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-
+  const headingId = useId();
 
   return (
-    <div
-      className="relative flex h-[400px] w-full flex-col overflow-hidden rounded-lg border border-border bg-muted/50 p-4 dark:bg-muted"
-      ref={containerRef}
-    >
-      <div className="min-h-0 flex-1 space-y-6 overflow-y-auto">
-        <h2 className="font-semibold text-foreground text-lg tracking-wide">
-          EXPERIENCE
-        </h2>
-        <div className="space-y-8">
-          {experience.map((entry) => (
-            <ExperienceEntryCard
-              entry={entry}
-              key={`${entry.company}-${entry.duration}`}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
+    <section aria-labelledby={headingId} className="w-full text-[15px] leading-[1.65]">
+      <h2 className="mb-5 text-xl font-semibold tracking-tight" id={headingId}>
+        Work experience
+      </h2>
+      <ol>
+        {experience.map((entry) => (
+          <ExperienceEntryCard entry={entry} key={`${entry.company}-${entry.duration}`} />
+        ))}
+      </ol>
+    </section>
   );
 }
 
 function ExperienceEntryCard({ entry }: { entry: ExperienceEntry }) {
   return (
-    <div className="group flex flex-col gap-2 sm:flex-row sm:gap-6">
-      <div className="shrink-0 text-muted-foreground text-sm sm:w-24">
+    <li className="group/role relative flex flex-col gap-2 pb-8 pl-7 last:pb-0 sm:flex-row sm:gap-6">
+      <span
+        aria-hidden="true"
+        className="absolute top-2.5 -bottom-2.5 left-1.5 w-px bg-border group-last/role:hidden"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute top-1 left-0 size-3 rounded-full border-2 border-primary bg-background"
+      />
+      <div className="shrink-0 text-sm tabular-nums text-muted-foreground sm:w-40">
         {entry.duration}
       </div>
       <div className="min-w-0 flex-1 space-y-2">
         <div>
           <h3 className="font-semibold text-foreground">
-            {entry.titles[0]} • {entry.company}
+            {entry.titles[0]} • <span className="inline-block">{entry.company}</span>
           </h3>
           {entry.titles.length > 1 ? (
             <div className="mt-0.5 space-y-0.5 text-muted-foreground text-sm">
@@ -90,7 +89,7 @@ function ExperienceEntryCard({ entry }: { entry: ExperienceEntry }) {
             </div>
           ) : null}
         </div>
-        <p className="text-muted-foreground text-sm leading-relaxed">
+        <p className="text-pretty text-[13px] leading-5 text-muted-foreground">
           {entry.description}
         </p>
         <div className="flex flex-wrap gap-1.5 pt-1">
@@ -117,6 +116,6 @@ function ExperienceEntryCard({ entry }: { entry: ExperienceEntry }) {
           ))}
         </div>
       </div>
-    </div>
+    </li>
   );
 }

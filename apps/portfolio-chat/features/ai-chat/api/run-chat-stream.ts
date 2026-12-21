@@ -2,7 +2,9 @@ import { stepCountIs, streamText } from "@repo/ai";
 import { models } from "@repo/ai/lib/models";
 import projects, { type Project } from "@/data/projects";
 import { getProjectQuestions } from "@/features/project-details/lib/project-questions";
+import { getExperienceDisplayOutput } from "@/features/ai-chat/utils/get-experience-display-output";
 import { getProjectsDisplayOutput } from "@/features/ai-chat/utils/get-projects-display-output";
+import { isLocalDisplayIntent } from "@/features/ai-chat/utils/intent-router";
 import {
   createAboutStreamModeState,
   getAboutStreamModeDecision,
@@ -132,14 +134,17 @@ export async function runChatStream(params: RunChatStreamParams): Promise<void> 
     aiFollowUpsEnabled = false,
   } = params;
   if (params.abortSignal?.aborted) return;
-  if (routing.intent === "show_projects") {
+  if (isLocalDisplayIntent(routing.intent)) {
+    const toolName = routing.intent;
     const toolCallId = crypto.randomUUID();
-    const output = getProjectsDisplayOutput();
+    const output = toolName === "show_projects"
+      ? getProjectsDisplayOutput()
+      : getExperienceDisplayOutput();
     writer.write({ type: "start" });
     writer.write({
       type: "tool-input-available",
       toolCallId,
-      toolName: "show_projects",
+      toolName,
       input: {},
     });
     writer.write({
@@ -150,13 +155,13 @@ export async function runChatStream(params: RunChatStreamParams): Promise<void> 
     if (relatedQuestionsEnabled) {
       writer.write({
         type: "data-related",
-        id: "projects-related",
+        id: toolName === "show_projects" ? "projects-related" : "experience-related",
         data: {
           suggestions: dynamicSuggestionsEnabled
             ? generateSuggestions({
                 routingResult: routing,
                 loadedContext: knowledgeContext,
-                toolName: "show_projects",
+                toolName,
               })
             : output.related,
         },

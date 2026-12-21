@@ -38,9 +38,9 @@ Existing `GreetingButton` and `SidebarLogo` wrappers reuse this mark. No lightni
 
 `features/chat-ui/components/welcome-message.tsx` keeps the portfolio above the conversation and outside message history. The welcome appears immediately and remains mounted across turns.
 
-- `features/landing-page/components/introduction.tsx` uses a 16px semibold name and a 24px role heading that grows to 26px on wider screens. Only the focus areas use the blue accent in the introduction. The summary uses 16px type with 26px line height. Section headings use 20px and company names use 18px.
+- `features/landing-page/components/introduction.tsx` uses a 16px semibold name and a 24px role heading that grows to 26px on wider screens. Only the focus areas use the blue accent in the introduction. The summary uses 16px type with 26px line height. Section headings use 20px.
 - `project-list.tsx` uses one column on phones and two from the small breakpoint. The 16:9 image fills the top of the card. Place the expand icon in its upper right and use one native button for the whole card. Use 16px gaps and 16px padding around text only. Pair the 20px semibold title with a two-line 15px description and muted 13px technologies. Omit link footers on the landing page.
-- `work-experience.tsx` uses a vertical timeline with company, dates, role, contribution and skills. Its height follows the content.
+- `components/experience.tsx` renders the same full-width timeline on the landing page and in chat. Connected dots mark the date ranges. Each role and company share a heading, followed by a one-sentence contribution in 13px type with 20px line height, then technology badges. The timeline scrolls with the conversation.
 
 ## Sidebar navigation
 

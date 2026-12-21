@@ -18,7 +18,7 @@ As Eric, I update facts in one place so chat tools and components stay aligned; 
 |------|--------|-----------|
 | `data/resume.ts` | `resume` — name, title, summary, skills, raw experience bullets | `data/about.ts` (source facts) |
 | `data/about.ts` | `about` — title, `paragraphs[]` (first-person narrative) | `show_about` tool, mock stream, `About` UI |
-| `data/experience.ts` | `ExperienceEntry[]` | `show_experience` tool, `Experience` / artifact |
+| `data/experience.ts` | `ExperienceEntry[]` combining resume roles and dates with short summaries and technologies | Landing page, `show_experience` tool, `Experience` / artifact |
 | `data/projects.ts` | `Project[]` (sorted, filtered `published`) | `show_projects` tool, `Projects` / `FeaturedProject` |
 | `data/tech.json` | Categories → tech entries | `show_tech_stack` tool, `TechStack` UI |
 
@@ -41,7 +41,7 @@ Current published portfolio: **Trellix** and **CodeDrill**. Other entries are un
 2. Refresh `data/about.ts` intro variants (`aboutIntroVariants`) for chat intro tone—keep each variant under ~150 words
 3. Align `knowledge/candidate/candidate-profile.md` summary with the same facts for grounded Q&A
 4. Add/update `data/projects.ts` entries (`published: true` to surface)
-5. Update `data/experience.ts` for chat timeline cards
+5. Update `data/experience.ts` for summaries and technology badges on the shared timeline.
 6. Edit `data/tech.json` for stack categories
 7. Smoke-test: nav presets + one tool per section in dev
 

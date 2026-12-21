@@ -77,7 +77,7 @@ for (const scenario of [
       if (scenario.topic === "About") {
         await expect(turn.getByText(/I build accessible React interfaces/)).toBeVisible();
       } else {
-        const name = scenario.topic === "Experience" ? "EXPERIENCE" : "TECH STACK";
+        const name = scenario.topic === "Experience" ? "Work experience" : "TECH STACK";
         await expect(turn.getByRole("heading", { name, exact: true })).toBeVisible();
       }
       await expect(page.getByRole("button", { name: "Explore my work" })).toBeEnabled();

@@ -23,26 +23,3 @@ export const projectSummaries: Partial<Record<string, Summary>> = {
     skills: ["Next.js", "TypeScript", "NestJS"],
   },
 };
-
-export const roleSummaries: Partial<Record<string, Summary>> = {
-  VoteMate: {
-    contribution:
-      "I led front-end development and built the candidate-matching chatbot. I set up Playwright to test address entry, candidate results, and chat on every pull request.",
-    skills: ["React", "TypeScript", "Playwright", "GitHub Actions"],
-  },
-  "The Imagination": {
-    contribution:
-      "I led the front-end rebuild of Ford’s Auto Show registration site, increasing registrations by 12%. I also built a library of over 20 components for teams in the US and abroad.",
-    skills: ["React", "Angular", "Storybook", "AWS"],
-  },
-  IBM: {
-    contribution:
-      "I led the architecture of a platform used by over 5,000 IBM content marketers and guided four developers through deployment on IBM Cloud.",
-    skills: ["React", "TypeScript", "IBM Design System", "IBM Cloud"],
-  },
-  "Havas Worldwide": {
-    contribution:
-      "I turned Figma designs into reusable Storybook components, built accessible React apps, and mentored junior developers through code reviews and pair programming.",
-    skills: ["React", "Figma", "Storybook", "Accessibility"],
-  },
-};

@@ -363,6 +363,10 @@ function buildKnowledgePaths(
   }
 }
 
+export function isLocalDisplayIntent(intent: PortfolioIntent) {
+  return intent === "show_projects" || intent === "show_experience";
+}
+
 export function routeIntent(message: string): RoutingResult {
   const originalMessage = message;
   const normalized = normalizeMessage(message);

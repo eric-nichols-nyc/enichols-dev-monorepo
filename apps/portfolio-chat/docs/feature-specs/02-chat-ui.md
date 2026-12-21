@@ -37,7 +37,7 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 | | output-available | `<Projects />` |
 | | output-error | Error text |
 | `tool-show_experience` / `tool-showExperience` | input-* | (loader at top of message only) |
-| | output-available | `<Experience />` + optional `copy` |
+| | output-available | `<Experience />` at the same width as the landing timeline, with no nested scrolling |
 | `tool-show_about` / `tool-showAbout` | input-* | (loader at top of message only) |
 | | output-available | `<About />` (+ preliminary hint if `preliminary`) |
 | | output-error | Error text |

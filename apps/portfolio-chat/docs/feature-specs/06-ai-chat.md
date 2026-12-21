@@ -32,16 +32,16 @@ As a visitor, when I ask about Eric's work, the assistant declines off-topic req
 |------|---------------|------------------|---------------------|
 | `show_about` | none | `title`, `paragraphs`, `socialLinks`, `related` | `tool-show_about` / `tool-showAbout` (often suppressed — see R9) |
 | `show_projects` | 1500ms | `projectCount`, `projects`, `related` | `tool-show_projects` / `tool-showProjects` |
-| `show_experience` | 1500ms | `experience`, `copy`, `related` | `tool-show_experience` / `tool-showExperience` |
+| `show_experience` | none | `experience`, `related` | `tool-show_experience` / `tool-showExperience` |
 | `show_tech_stack` | none | `technologies`, `tech`, `related` | `tool-show_tech_stack` / `tool-showTechStack` |
 
 - [x] **R9** — **About text mode** (`aboutRenderMode: "text"` in route): on first `show_about` tool chunk, suppress tool UI stream and inject word-streamed `aboutCopy` (`lib/ai/about-stream-mode.ts`)
 - [x] **R10** — Model-driven project tool results in the legacy path may stream `projectsFollowUp`; direct project-list display emits cards without extra narration or related questions
 - [x] **R11** — After `tool-output-available` with `technologies` key → stream `techStackFollowUp`
-- [x] **R12** — Experience follow-up copy lives in tool result `copy` field (not server `streamCopy` injection)
+- [x] **R12** — Experience requests return the landing page timeline without follow-up narration.
 - [x] **R13** — `streamCopy` splits on words/spaces, ~20ms per token, emits `text-start` / `text-delta` / `text-end`
 
-- **Project list display:** `show_projects` requests (including sidebar “Show projects” and chat “Show me some projects”) emit the existing project tool payload directly from local data, without an LLM request. Cards, links and detail expansion retain the existing UI behavior. Other intents keep the AI path.
+- Project and experience list requests emit their tool payloads directly from local data, even with `CHAT_MOCK_STREAM=true`. Neither list requires a model request.
 
 - Stream failures send a generic error to the client and stop follow-up suggestions. Provider details remain server-side.
 

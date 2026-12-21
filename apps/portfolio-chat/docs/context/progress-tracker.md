@@ -18,13 +18,17 @@ Review the [landing page](../feature-specs/14-landing-page.md) reading order bef
 | Sidebar | Queued | Agree on shared labels and secondary destinations |
 | Project discovery | Queued | Compare stacked and wider previews |
 | Project details | Queued | Review Q&A placement after the passing overlay checks |
-| Work experience | Queued | Verify role descriptions and outcomes |
+| Work experience | Timeline implemented | Verify role descriptions and outcomes |
 | Chat interactions | Queued | Review feedback, interruption and reset |
 | Final audit | Pending | Repeat the full journey across devices and input methods |
 
 These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- Work experience copy — Shortened each role to one sentence in 13px type with 20px line height. Verified that each description fits one line at 1280px and two at 375px in Chrome.
+
+- Work experience — The landing page, “My experience” pill and sidebar now use one full-width timeline with connected dots, complete date ranges, summaries and badges. Added desktop and phone tests comparing the initial view with the chat result. Typecheck, production build, 195 unit tests and 29 Chrome tests passed. Experience and projects use local data even with the model stream mocked.
 
 - Related Questions — Paused generation and display in main chat via [one switch](../../features/ai-chat/related-questions.ts). Typed messages, footer pills and scoped project Q&A still work. Typecheck, production build, 195 unit tests and 27 Chrome checks passed. About used the mock stream.
 

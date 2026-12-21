@@ -38,12 +38,12 @@ Make the AI contribution explicit in the visible summary. A visitor should be ab
 
 ### 3. Work experience
 
-Show roles in reverse chronological order. Make the company, title, and dates easy to pick out, followed by a concise contribution and relevant skills. Use a verified outcome where one exists. Let the list grow with the page so visitors can scroll directly from the last project through the oldest role.
+The landing page, “My experience” pill and sidebar Experience action use the same [Experience component](../../components/experience.tsx) and entries. Show the full timeline at the width of the reading column, with no inner scroll area. Connect the date markers with a vertical line from the first dot to the last. Place dates beside the entry on desktop and above it on phones. Show roles in reverse chronological order with a title, company, concise contribution and technology badges. Use a verified outcome where one exists.
 
 **Example entry**
 
-> **VoteMate · Senior Front-end Developer**<br>
-> Jun 2025 – Present
+> Jun 2025 – Present<br>
+> **Senior Front-end Developer • VoteMate**
 >
 > I led front-end development and built the candidate-matching chatbot. I set up Playwright to test address entry, candidate results, and chat on every pull request.
 >
@@ -73,9 +73,9 @@ Keep `app/page.tsx` as the entry point for `/`. Compose the landing page in the 
 | `LandingPage` | Arrange the three sections and connect project selection to the existing overlay. | Existing chat layout and selection handler |
 | `Introduction` | Show Eric’s name, headline, focus areas and summary. | [Resume name](../../data/resume.ts) and [landing page copy](../../data/landing-page.ts) |
 | `ProjectList` | Show published work, individual contributions and technologies. | [Projects](../../data/projects.ts), including the existing publication filter and sort |
-| `WorkExperience` | Show readable role summaries without the chat result’s fixed-height scroll area. | [Resume roles and date ranges](../../data/resume.ts) and [role summaries](../../data/landing-page.ts) |
+| `Experience` | Render the same connected timeline in the welcome and chat. | [Shared entries](../../data/experience.ts) with [resume roles and dates](../../data/resume.ts) |
 
-Use the existing theme and shared primitives. Keep approved copy in app data. Use the resume for both role identity and full date ranges. The chat experience list records only start dates. If a new entry lacks a summary, use the project description or first resume highlight and existing technologies.
+Use the existing theme and shared primitives. Keep approved copy in app data. If a new entry lacks a summary, use the project description or first resume highlight and existing technologies.
 
 **API** — No new endpoint. The existing `POST /api/chat` handles explicit questions and chat prompts only. Do not send the landing content as synthetic messages or trigger portfolio tools on page load.
 

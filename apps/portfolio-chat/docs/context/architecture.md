@@ -48,7 +48,7 @@ app/api/chat/route.ts → features/ai-chat/api/post-chat.ts
 
 The focused project Q&A uses the same endpoint with `projectId`. The server resolves a published project, validates bounded user/assistant text history, and loads only its full knowledge plus published facts. Project questions always use grounded text answers without portfolio display tools; pronouns and follow-up questions stay bound to the selected project. This independent in-memory session is aborted/discarded on detail-view close and does not mutate the main provider.
 
-Project-list intents emit the existing `show_projects` tool stream directly from local portfolio data. Sidebar and chat project-list actions share this path; no OpenAI request is needed to browse cards or open their details. Other intents retain the model stream.
+Project and experience list requests emit `show_projects` and `show_experience` directly from local portfolio data. Sidebar, footer and typed requests share this path. Both lists work without a model call, including when the model stream is mocked.
 
 The [Related Questions switch](../../features/ai-chat/related-questions.ts) pauses generation and display in the main conversation. It leaves the separate project Q&A and footer prompts intact.
 

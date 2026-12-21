@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 import { introduction } from "../data/landing-page";
 import projects from "../data/projects";
 import { resume } from "../data/resume";
@@ -36,15 +36,22 @@ for (const [width, height] of [[1280, 900], [375, 812], [640, 450]] as const) {
     await expect(welcome.getByRole("heading", { level: 3 })).toHaveText([
       introduction.focus.join(" · "),
       ...projects.map((project) => project.title),
-      ...resume.experience.map((role) => role.company),
+      ...resume.experience.map((role) => `${role.title} • ${role.company}`),
     ]);
     const tutor = welcome.getByText(/I integrated an AI tutor/);
     await tutor.scrollIntoViewIfNeeded();
     await expect(tutor).toBeInViewport();
     await expect(welcome.getByRole("article").filter({ hasText: "CodeDrill" }))
       .toContainText("Next.js · TypeScript · NestJS");
+    const timeline = welcome.getByRole("region", { name: "Work experience" });
+    await expect(timeline.getByRole("list")).toHaveCount(1);
+    expect(await timeline.evaluate((section) =>
+      Array.from(section.querySelectorAll("*")).some((el) =>
+        el.scrollHeight > el.clientHeight && /auto|scroll/.test(getComputedStyle(el).overflowY)
+      )
+    )).toBe(false);
     for (const role of resume.experience) {
-      const entry = welcome.getByRole("listitem").filter({ hasText: role.company });
+      const entry = timeline.getByRole("listitem").filter({ hasText: role.company });
       const dates = entry.getByText(role.dates.replace(" - ", " – "));
       await dates.scrollIntoViewIfNeeded();
       await expect(dates).toBeInViewport();
@@ -67,6 +74,36 @@ for (const [width, height] of [[1280, 900], [375, 812], [640, 450]] as const) {
     expect(requests).toBe(0);
     await page.getByRole("button", { name: "Reset chat" }).click();
     await expect.poll(() => log.evaluate((el) => el.scrollTop)).toBe(0);
+  });
+}
+
+async function timelineLayout(section: Locator) {
+  return section.evaluate((node: HTMLElement) => ({
+    text: node.innerText,
+    width: node.clientWidth,
+    height: node.clientHeight,
+    entries: Array.from(node.querySelectorAll("li"), (entry) => ({
+      height: entry.clientHeight,
+      direction: getComputedStyle(entry).flexDirection,
+      badges: entry.querySelectorAll('[data-slot="badge"]').length,
+    })),
+  }));
+}
+
+for (const width of [375, 1280]) {
+  test(`My experience matches the initial timeline at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const timeline = page.getByRole("region", { name: "Work experience", exact: true });
+    const initial = await timelineLayout(timeline);
+    await page.getByRole("button", { name: "My experience", exact: true }).click();
+    const turn = page.getByTestId("chat-turn").last();
+    const result = turn.getByRole("region", { name: "Work experience", exact: true });
+    await expect(result).toBeInViewport();
+    await expect(timeline).toHaveCount(2);
+    expect(await timelineLayout(result)).toEqual(initial);
+    await expect(turn).not.toContainText("Click the expand button");
   });
 }
 

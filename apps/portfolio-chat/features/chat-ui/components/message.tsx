@@ -12,6 +12,7 @@ import type { ExperienceBoundingBox } from "@/components/experience";
 import { Experience } from "@/components/experience";
 import type { BoundingBox } from "@/components/projects";
 import { Projects } from "@/components/projects";
+import type { ExperienceEntry } from "@/data/experience";
 import type { Project } from "@/data/projects";
 import { Related } from "@/components/related";
 import { TechStack, TechStackSkeleton } from "@/components/tech-stack";
@@ -19,14 +20,9 @@ import { MAIN_CHAT_RELATED_QUESTIONS_ENABLED } from "@/features/ai-chat/related-
 import { ThinkingMessage } from "@/features/chat-ui/components/thinking-message";
 import { getAssistantThinkingVariant } from "@/features/chat-ui/lib/assistant-thinking";
 
-type ExpEntry = {
-  duration: string;
-  company: string;
-  titles: string[];
-  description: string;
-  technologies: string[];
-  links?: Array<{ name: string; url: string }>;
-};
+function isExperiencePart(type: string) {
+  return type === "tool-show_experience" || type === "tool-showExperience";
+}
 
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: presentational switch over many part types
 function MessagePartRenderer({
@@ -49,7 +45,7 @@ function MessagePartRenderer({
   msgId: string;
   i: number;
   onExperienceExpand?: (
-    experience: import("@/data/experience").ExperienceEntry[],
+    experience: ExperienceEntry[],
     boundingBox?: ExperienceBoundingBox
   ) => void;
   onProjectSelect?: (project: Project, boundingBox?: BoundingBox) => void;
@@ -101,17 +97,14 @@ function MessagePartRenderer({
     }
   }
 
-  if (
-    part.type === "tool-show_experience" ||
-    part.type === "tool-showExperience"
-  ) {
+  if (isExperiencePart(part.type)) {
     if (part.state === "input-available" || part.state === "input-streaming") {
       return null;
     }
     if (part.state === "output-available") {
       const output = part.output as
-        | ExpEntry[]
-        | { experience: ExpEntry[]; copy?: string; related?: string[] };
+        | ExperienceEntry[]
+        | { experience: ExperienceEntry[]; copy?: string; related?: string[] };
       const experienceList = Array.isArray(output) ? output : output.experience;
       const copy = Array.isArray(output) ? null : output.copy;
       const related = Array.isArray(output)
@@ -250,7 +243,7 @@ export type ChatMessageProps = {
   isActiveAssistant?: boolean;
   chatStatus?: "streaming" | "submitted" | "ready" | "error";
   onExperienceExpand?: (
-    experience: import("@/data/experience").ExperienceEntry[],
+    experience: ExperienceEntry[],
     boundingBox?: ExperienceBoundingBox
   ) => void;
   onProjectSelect?: (project: Project, boundingBox?: BoundingBox) => void;
@@ -265,6 +258,7 @@ export function ChatMessage({
   onProjectSelect,
   onSuggestionClick,
 }: ChatMessageProps) {
+  const hasExperience = msg.parts.some((part) => isExperiencePart(part.type));
   const related = MAIN_CHAT_RELATED_QUESTIONS_ENABLED ? getRelatedForMessage(msg) : null;
   const thinkingVariant =
     msg.role === "assistant"
@@ -278,14 +272,10 @@ export function ChatMessage({
   return (
     <div className="min-w-0 flex-1">
       <Message
-        className={cn(
-          "min-w-0 flex-1",
-          msg.role === "user",
-          msg.role === "assistant"
-        )}
+        className={cn("min-w-0 flex-1", hasExperience && "max-w-full")}
         from={msg.role}
       >
-        <MessageContent className="text-base">
+        <MessageContent className={cn("text-base", hasExperience && "w-full")}>
           {thinkingVariant ? (
             <ThinkingMessage variant={thinkingVariant} />
           ) : null}
