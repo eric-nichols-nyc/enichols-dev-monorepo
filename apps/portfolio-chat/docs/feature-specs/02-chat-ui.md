@@ -66,7 +66,7 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 
 - [x] **R16** — The three fixed footer pills trigger `sendMessage` with existing preset strings. See [Portfolio intro](./14-portfolio-intro.md#suggestion-pills).
 - [x] **R17** — `PromptInput` uses a single row with an inline submit button. Longer drafts expand the text area. `Chat` owns the draft.
-- [x] **R20** — Omit the standalone reset button. On desktop the `en.` wordmark still clears the conversation and stops the active request. The unsent draft stays intact.
+- [x] **R20** — Omit the standalone reset button. The decorative `en.` wordmark leaves the conversation, active request and draft intact.
 
 ### Accessibility and component imports
 

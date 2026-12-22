@@ -20,7 +20,7 @@ See [prd.md](../prd.md).
 2. Ask or click suggestion → streamed reply
 3. Request "show projects" (or similar) → tool renders `<Projects />` (etc.) in the thread
 4. Open a project card → fullscreen details; expand contextual project questions to ask in place, then return to the same main conversation
-5. Use the desktop `en.` wordmark → clear the conversation and keep the draft
+5. Scroll back to the introduction without losing the conversation or draft
 
 ## Success criteria
 

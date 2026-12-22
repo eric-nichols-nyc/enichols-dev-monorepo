@@ -14,8 +14,7 @@ Eric Nichols' AI portfolio: a single-page chat experience where visitors explore
 1. **Browse** → read the [portfolio intro](./feature-specs/14-portfolio-intro.md), projects and experience in the main chat. Footer pills and [sticky header actions](./feature-specs/15-sticky-header-navigation.md) send preset prompts.
 2. **Chat** → user message → streamed assistant reply via `/api/chat`.
 3. **Tools** → model calls `show_about`, `show_projects`, `show_experience`, `show_tech_stack` → inline sections in the message stream.
-4. **Clear** → The desktop `en.` wordmark clears the conversation and preserves the draft.
-5. **Details** → work experience stays inline. Selecting a project opens a fullscreen overview with a collapsed Q&A section and an independent temporary session. Closing returns to the main conversation.
+4. **Details** → work experience stays inline. Selecting a project opens a fullscreen overview with a collapsed Q&A section and an independent temporary session. Closing returns to the main conversation.
 
 ### Internal (owner only)
 

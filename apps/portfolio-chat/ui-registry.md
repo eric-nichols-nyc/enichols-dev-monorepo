@@ -28,8 +28,8 @@ File: `features/branding/components/portfolio-mark.tsx`.
 | --- | --- |
 | Background | Transparent |
 | Text | Lowercase `en.` in 29px Geist Black with a pale-blue period |
-| Accessibility | Mark is decorative; surrounding button/link supplies its accessible name |
-| Interaction | Desktop clear-chat button has a 44px target and visible ring focus; native keyboard activation |
+| Accessibility | The decorative mark is hidden from assistive technology. The admin home link has its own accessible name. |
+| Interaction | The public header mark has no click action or tab stop. |
 
 The header and `GreetingButton` reuse this mark. No lightning icon, animated shine, or glow. Favicons reuse the V2 SVG artwork at the existing public icon URLs.
 
@@ -45,7 +45,7 @@ The header and `GreetingButton` reuse this mark. No lightning icon, animated shi
 
 [PortfolioHeader](./features/chat-ui/components/portfolio-header.tsx) keeps the identity, Projects, About, Experience, Tech, GitHub, LinkedIn and the optional admin shortcut visible. The upper-right icons show their labels in a shared tooltip below each control on hover and keyboard focus. The optional admin shortcut stays beside LinkedIn at every width. The header is 64px high on desktop. Below 768px the four chat actions move to a second row for a total height of 96px. Use medium Geist text, a hover underline, a visible focus ring and the primary color with an underline for the active section.
 
-The desktop `en.` wordmark clears the main conversation and preserves the draft. The phone mark is decorative. Project Q&A keeps its own Clear questions action.
+Project Q&A keeps its own Clear questions action.
 
 The `chat-column` utility centers the conversation, alerts and footer controls. Its 720px maximum width increases to 820px at the 1280px breakpoint. Each project card gains 50px in the two-column layout.
 

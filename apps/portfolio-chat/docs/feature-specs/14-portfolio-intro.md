@@ -62,7 +62,7 @@ The [shared copy](../../data/portfolio-intro.ts) keeps project summaries short. 
 - [x] R2 — Use a single vertical reading path on phone and desktop. Keep the introduction, project summaries, and role summaries readable without nested scrolling, horizontal swiping, or text hidden behind the composer.
 - [x] R3 — Remove the [four welcome cards](./11-suggestion-prompt-cards.md). Keep the free-form chat input available throughout the page.
 - [x] R4 — A project can open the existing [detail view](./13-project-detail-overlay.md) directly. Closing it restores focus, reading position, and any unsent chat draft. The thumbnail and expand icon share the same action and keyboard focus target.
-- [x] R5 — Keep the portfolio intro above real conversation turns and outside message history. Preserve [turn placement and reset](./12-chat-welcome-transition.md). Reset returns to the introduction.
+- [x] R5 — Keep the portfolio intro above real conversation turns and outside message history. Preserve [turn placement](./12-chat-welcome-transition.md) and allow visitors to scroll back to the introduction.
 - [x] R6 — Use one page heading, section headings for Projects and Work experience, and descriptive headings for the entries. Preserve visible keyboard focus, logical tab order, contrast, zoom support, and reduced-motion behavior.
 
 ## Suggestion pills
@@ -98,6 +98,6 @@ Use the existing theme and shared primitives. Keep approved copy in app data. If
 
 ## Verification
 
-[Portfolio intro checks](../../e2e/portfolio-intro.spec.ts) cover desktop, phone and a 640 × 450 viewport equivalent to a 1280 × 900 window at 200% zoom. They exercise browsing with chat blocked, full-width project thumbnails, focus and draft restoration, viewport resizing, reset, footer placement, multiline input and all three prompts. Project navigation tests scope chat results to real turns. The phone overlay test opens a project directly from the portfolio intro.
+[Portfolio intro checks](../../e2e/portfolio-intro.spec.ts) cover desktop, phone and a 640 × 450 viewport equivalent to a 1280 × 900 window at 200% zoom. They exercise browsing with chat blocked, full-width project thumbnails, focus and draft restoration, viewport resizing, wordmark behavior, footer placement, multiline input and all three prompts. Project navigation tests scope chat results to real turns. The phone overlay test opens a project directly from the portfolio intro.
 
 The two audience tasks above remain useful for a review with recruiters and engineering managers.

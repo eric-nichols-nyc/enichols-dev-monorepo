@@ -9,7 +9,6 @@ import {
   TooltipTrigger,
 } from "@repo/design-system/components/ui/tooltip";
 import { NAV_ITEMS, socialLinks } from "@/components/constants";
-import { SidebarBrand } from "@/components/sidebar-brand";
 import { usePortfolioChat } from "@/contexts/chat-context";
 import { resume } from "@/data/resume";
 import { PortfolioMark } from "@/features/branding/components/portfolio-mark";
@@ -65,16 +64,13 @@ function HeaderLinks({ adminNavLink }: PortfolioHeaderProps) {
 }
 
 export function PortfolioHeader({ adminNavLink }: PortfolioHeaderProps) {
-  const { clearMessages, messages, sendMessage } = usePortfolioChat();
+  const { messages, sendMessage } = usePortfolioChat();
   const activeId = useActiveNavSection(messages);
 
   return (
     <header className="sticky top-0 z-10 grid shrink-0 grid-cols-[1fr_auto] items-center gap-y-1 bg-background px-5 pt-3 pb-1 shadow-[inset_0_-1px_0_var(--border)] max-[380px]:px-2 md:grid-cols-[1fr_auto_1fr] md:py-3.5">
       <div className="flex min-w-0 items-center gap-2 max-[380px]:gap-1.5">
-        <div className="hidden h-9 items-center md:flex">
-          <SidebarBrand name={resume.name} onClear={clearMessages} showText={false} />
-        </div>
-        <div className="md:hidden">
+        <div className="flex h-9 items-center justify-center md:w-11">
           <PortfolioMark />
         </div>
         <div>

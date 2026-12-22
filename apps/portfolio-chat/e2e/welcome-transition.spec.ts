@@ -127,21 +127,20 @@ for (const width of [1280, 390]) {
         await expect(input).toHaveValue("My unsent question");
         await expect(button).toBeInViewport({ ratio: 1 });
       }
-      if (width === 1280) {
-        await header.getByRole("button", { name: "Clear chat and start fresh" }).click();
-        await expect(current).toHaveCount(0);
-        await expect(input).toHaveValue("My unsent question");
-      }
+      const mark = header.getByText("en.", { exact: true });
+      if (width === 390) await mark.tap();
+      else await mark.click();
+      await expect(current).toHaveText("Tech");
+      await expect(page.getByTestId("chat-turn")).toHaveCount(presets.length);
+      await expect(input).toHaveValue("My unsent question");
+      expect(requests).toHaveLength(presets.length);
     });
 
     test("keyboard order follows the visible header rows", async ({ page }) => {
       await page.goto("/");
       const header = page.getByRole("banner");
       const nav = header.getByRole("navigation", { name: "Portfolio" });
-      const start = width === 390
-        ? header.getByRole("link").last()
-        : header.getByRole("button", { name: "Clear chat and start fresh" });
-      await start.focus();
+      if (width === 390) await header.getByRole("link").last().focus();
       for (const label of ["Projects", "About", "Experience", "Tech"]) {
         await page.keyboard.press("Tab");
         await expect(nav.getByRole("button", { name: label })).toBeFocused();

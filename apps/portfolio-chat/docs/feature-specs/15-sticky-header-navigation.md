@@ -31,12 +31,12 @@ Phone
 └────────────────────────────────────────┘
 ```
 
-The diamonds represent GitHub and LinkedIn. The desktop `en.` wordmark clears the conversation and preserves the draft. The phone mark is decorative. Omit the standalone reset button on all screens. Use medium-weight Geist text for navigation, with a subtle hover underline and a visible keyboard focus ring. Keep Eric’s name visually prominent. The footer pills remain distinct chat prompts.
+The diamonds represent GitHub and LinkedIn. The `en.` wordmark is decorative at every width. It has no click handler or keyboard focus. Omit the standalone reset button on all screens. Use medium-weight Geist text for navigation, with a subtle hover underline and a visible keyboard focus ring. Keep Eric’s name visually prominent. The footer pills remain distinct chat prompts.
 
 ## Requirements
 
 - [x] R1 — On `/`, remove the desktop rail, its reserved width, the menu trigger and the mobile drawer. Center the existing chat column in the full viewport at its current maximum width.
-- [x] R2 — Keep the `en.` wordmark, Eric Nichols, Senior Software Engineer and all four labels visible while the main chat scrolls. Preserve the desktop brand reset and access to social profiles.
+- [x] R2 — Keep the `en.` wordmark, Eric Nichols, Senior Software Engineer and all four labels visible while the main chat scrolls. Preserve access to social profiles.
 - [x] R3 — Group the four items in one navigation landmark named “Portfolio”, separate from “Social links”. Keep keyboard order aligned with the visual layout. Use buttons for chat actions and links for external profiles and admin routes.
 - [x] R4 — Preserve the conversation and unsent draft when navigating. Keep the current footer, project detail overlay and its focus handling intact.
 - [x] R5 — Keep the upper-right controls icon-only. Give each an accessible name and a matching tooltip below the icon on hover or keyboard focus. Escape dismisses the tooltip.
@@ -80,7 +80,7 @@ The conditional admin shortcut follows LinkedIn on the top row at all sizes. Kee
 - [x] On desktop, at 390px and 320px wide, and at the 640 × 450 viewport equivalent of 200% zoom on a 1280 × 900 display, all four labels remain readable in order without opening a menu, clipping text or scrolling horizontally.
 - [x] Scroll from the intro into a long conversation. The header stays visible, the first content is unobscured and the composer remains reachable.
 - [x] Tab through each item once with visible focus. No hidden drawer controls receive focus. Verify every approved destination by keyboard and touch.
-- [x] Verify the desktop reset, social profiles, conditional admin access and return from project details. Confirm the draft survives navigation.
+- [x] Verify that clicking or tapping the wordmark leaves messages, active replies and scroll position intact. Check social profiles, conditional admin access and return from project details. Confirm the draft survives navigation.
 - [x] Hover over each upper-right icon and focus it with the keyboard. Check the label appears below the icon and Escape dismisses it without moving focus.
 - [x] Update browser checks for the public header, run `pnpm typecheck` and `pnpm build`, and update the tracker and feature registry on delivery.
 

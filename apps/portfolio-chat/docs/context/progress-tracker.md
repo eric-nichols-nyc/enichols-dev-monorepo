@@ -8,14 +8,14 @@
 
 ## Current Goal
 
-Review the intro copy and “View résumé ↗” placement with a recruiter and an engineering manager.
+Review the decorative `en.` wordmark change for PR #41 before merging into `dev`.
 
 ## Refresh status · 2026-12-22
 
 | Area | Status | Next checkpoint |
 | --- | --- | --- |
 | Portfolio intro | Implemented | Review the IBM and AI summary and Résumé placement with a recruiter and an engineering manager |
-| Sticky header navigation | Implemented | Review the compact header and navigation labels |
+| Sticky header navigation | Implemented | Plan local navigation without chat requests |
 | Project discovery | Wider desktop grid implemented | Review the 820px chat layout at 1280px and above |
 | Project details | Queued | Review Q&A placement after the passing overlay checks |
 | Work experience | Timeline implemented | Verify role descriptions and outcomes |
@@ -25,6 +25,8 @@ Review the intro copy and “View résumé ↗” placement with a recruiter and
 These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- Public header — Made `en.` decorative on desktop and mobile. Verified that it preserves messages, drafts, scroll position and streaming replies.
 
 - Portfolio intro — Styled “View résumé ↗” as plain text without a background or border. TypeScript and all four responsive intro checks passed.
 
@@ -193,6 +195,8 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 - AI follow-up release checks are paused while Related Questions is off in main chat.
 
 ## Next Up
+
+- Chat request cancellation — Rapidly selecting About, Tech and Projects can leave a delayed Tech response under Projects. Cover consecutive interruptions in the shared chat provider even after portfolio navigation becomes local. Tracked separately from the wordmark change.
 
 - Résumé viewer — Plan a separate overlay with a React PDF viewer. Enable “View résumé ↗” below the intro summary to open the viewer. Offer Download inside the overlay.
 

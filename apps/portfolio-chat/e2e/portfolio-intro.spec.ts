@@ -104,10 +104,10 @@ for (const [width, height] of [[1280, 900], [375, 812], [320, 700], [640, 450]] 
     expect(await log.evaluate((el) => el.scrollTop)).toBe(position);
     expect(requests).toBe(0);
     await expect(page.getByRole("button", { name: "Reset chat" })).toHaveCount(0);
-    if (width >= 768) {
-      await header.getByRole("button", { name: "Clear chat and start fresh" }).click();
-      await expect.poll(() => log.evaluate((el) => el.scrollTop)).toBe(0);
-    }
+    await expect(header.getByRole("button", { name: "Clear chat and start fresh" })).toHaveCount(0);
+    await mark.click();
+    expect(await log.evaluate((el) => el.scrollTop)).toBe(position);
+    expect(requests).toBe(0);
   });
 }
 

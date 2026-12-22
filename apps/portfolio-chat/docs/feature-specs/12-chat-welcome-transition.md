@@ -17,7 +17,7 @@ As a visitor, I want choosing a topic to flow into a conversation, with the port
 - [x] R3 — Pointer-triggered turn changes use a 240ms WAAPI transform transition with `cubic-bezier(0.23, 1, 0.32, 1)`. Scroll position is assigned once; animate only the content transform. Keyboard actions and reduced motion use immediate placement.
 - [x] R4 — Wheel, touch, pointer, keyboard, reset, and unmount interrupt motion safely. Preserve the visible position when the visitor takes over scrolling. A newer turn retargets from the currently visible position.
 - [x] R5 — Suggestion pills are disabled while submitting/streaming, then reusable in the fixed footer. Suggestion sends focus the composer without scrolling it.
-- [x] R6 — Activating the desktop `en.` wordmark clears the conversation and returns to the welcome while preserving the draft. Keep the introduction stable across turns. Focused detail views do not duplicate the welcome or main chat (spec 13).
+- [x] R6 — The decorative `en.` wordmark leaves the conversation, scroll position and draft intact. Keep the introduction stable across turns. Focused detail views do not duplicate the welcome or main chat (spec 13).
 - [x] R7 — Preserve turn min-height, errors, follow-ups, artifacts, and a jump-to-latest control. Observe content growth so a long streamed answer exposes the jump control without forcing scrolling.
 - [x] R8 — Display the entire welcome immediately, with no entrance animation, fade, delayed visibility, or starting transform. The user explicitly removed the entrance experiment after reporting it did not animate. This applies to all motion preferences.
 
@@ -52,7 +52,7 @@ features/chat-ui/
 | Messages | Render `PortfolioIntro` directly before the turns when `showPortfolioIntro` is true |
 | Scroll hook | Measure, place latest turns, animate and interrupt, reset viewport |
 | Turn transition controller | Clamp placement, preserve visual position on cancellation, ignore stale completion |
-| Chat | Reuse shared send/reset actions and focus the composer after suggestions |
+| Chat | Reuse the shared send action and focus the composer after suggestions |
 
 ## Routes (thin)
 
