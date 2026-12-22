@@ -35,7 +35,7 @@ As a visitor, when I ask about Eric's work, the assistant declines off-topic req
 | `show_experience` | none | `experience`, `related` | `tool-show_experience` / `tool-showExperience` |
 | `show_tech_stack` | none | `technologies`, `tech`, `related` | `tool-show_tech_stack` / `tool-showTechStack` |
 
-- [x] **R9** — **About text mode** (`aboutRenderMode: "text"` in route): on first `show_about` tool chunk, suppress tool UI stream and inject word-streamed `aboutCopy` (`lib/ai/about-stream-mode.ts`)
+- [x] **R9** — **About text mode** (`aboutRenderMode: "text"` in route): on first `show_about` tool chunk, suppress tool UI stream and inject word-streamed `aboutCopy` (`features/ai-chat/lib/about-stream-mode.ts`)
 - [x] **R10** — Model-driven project tool results in the legacy path may stream `projectsFollowUp`; direct project-list display emits cards without extra narration or related questions
 - [x] **R11** — After `tool-output-available` with `technologies` key → stream `techStackFollowUp`
 - [x] **R12** — Experience requests return the portfolio intro timeline without follow-up narration.
@@ -87,15 +87,16 @@ Body: { messages: UIMessage[], projectId?: string }
 
 | File | Role |
 |------|------|
-| `app/api/chat/route.ts` | Re-exports `POST` from `features/ai-chat` |
-| `features/ai-chat/api/post-chat.ts` | Stream pipe, follow-up injection |
-| `features/ai-chat/tools/portfolio-tools.ts` | Tool registry |
-| `features/ai-chat/tools/about.ts` | `showAboutTool`, `aboutCopy`, `aboutRelated` |
-| `features/ai-chat/prompts/portfolio-assistant.ts` | System prompt |
+| `app/api/chat/route.ts` | Re-exports `POST` from `features/ai-chat/api/post-chat` |
+| `features/ai-chat/api/post-chat.ts` | Validate requests, route intent and load context |
+| `features/ai-chat/api/run-chat-stream.ts` | Stream the reply and handle tool output |
+| `lib/ai/tools/portfolio-tools.ts` | Tool registry |
+| `lib/ai/tools/about.ts` | `showAboutTool`, `aboutCopy`, `aboutRelated` |
+| `lib/ai/prompts/portfolio-assistant.ts` | System prompt |
 | `features/ai-chat/lib/about-stream-mode.ts` | About text mode |
 | `features/ai-chat/lib/stream-copy.ts` | Word-stream helper |
 
-Legacy shims: `@/lib/ai/*` re-export from `features/ai-chat/`.
+Use direct imports from the modules above. The [About mode tests](../../__tests__/features/ai-chat/about-stream-mode.test.ts) exercise the same module as the stream handler.
 
 ## Invariants
 

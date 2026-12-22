@@ -11,7 +11,7 @@ The separate [Portfolio Chat V2 app](../../../portfolio-chat-v2/README.md) uses 
 | Sidebar & layout | [03-sidebar-layout.md](./03-sidebar-layout.md) | `components/collapsible-sidebar-layout.tsx` → `features/sidebar-layout/` | — | Shipped |
 | Chat context | [04-chat-context.md](./04-chat-context.md) | `contexts/chat-context.tsx` → `features/chat-context/` | — | Shipped |
 | Portfolio sections and project selection | [05-artifacts.md](./05-artifacts.md) | `components/` for inline content, `features/chat-ui/` for project selection | — | Implemented · Chrome checks passed |
-| AI chat API & tools | [06-ai-chat.md](./06-ai-chat.md) | `features/ai-chat/` (thin `app/api/chat/route.ts`) | POST `/api/chat` | Shipped |
+| AI chat API & tools | [06-ai-chat.md](./06-ai-chat.md) | `features/ai-chat/` for requests and streams, `lib/ai/` for prompts and tools | POST `/api/chat` | Shipped |
 | Portfolio data | [07-portfolio-data.md](./07-portfolio-data.md) | `data/*` (stays at app root) | Tools read data | Shipped |
 | Tech stack table UI | [08-tech-stack-table.md](./08-tech-stack-table.md) | `components/tech-stack.tsx` | `show_tech_stack` (display only) | Shipped |
 | Sidebar nav visibility | [09-sidebar-nav-visibility.md](./09-sidebar-nav-visibility.md) | `collapsible-sidebar-layout.tsx` → `features/sidebar-layout/` | — | In progress (P6 open) |

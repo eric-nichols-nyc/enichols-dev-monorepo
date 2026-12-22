@@ -32,7 +32,7 @@ As Eric, I update facts in one place so chat tools and components stay aligned; 
 
 - [x] **R5** — Tool outputs must match shapes expected in `02-chat-ui` (`message.tsx`)
 - [x] **R6** — `about` social links in tool (`lib/ai/tools/about.ts`) should match `socialLinks` in `components/constants.ts` when profiles change
-- [x] **R7** — `lib/project-preview-sentence.ts` derives card blurbs from `project.description`
+- [x] **R7** — `components/projects.tsx` uses the contribution from `data/portfolio-intro.ts` when present and falls back to `project.description`.
 
 Current published portfolio: **Trellix** and **Code Atlas**. Other entries are unpublished and excluded from cards, project routing, and suggestions.
 
@@ -58,14 +58,14 @@ Current published portfolio: **Trellix** and **Code Atlas**. Other entries are u
 
 | In scope | Out of scope |
 |----------|----------------|
-| `data/*`, `lib/project-preview-sentence.ts` | Database, CMS, admin UI |
+| `data/*`, `components/projects.tsx` | Database, CMS, admin UI |
 | Stays at app root `data/` (not under `features/`) | Generating copy via LLM at runtime except model narration |
 
 ## Invariants
 
 - Do not duplicate project lists inside components—always import from `data/projects`.
 - When changing `ExperienceEntry`, verify the `show_experience` output, `message.tsx` and shared `Experience` timeline.
-- Images live under `public/images/`; paths in `Project.image` / `gallery`.
+- Keep images referenced by `Project.image` and `gallery`, including unpublished projects. Preview cards in `components/projects.tsx` also reference assets under `public/images/`.
 
 ## Acceptance criteria
 

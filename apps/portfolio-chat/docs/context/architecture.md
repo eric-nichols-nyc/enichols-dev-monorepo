@@ -27,9 +27,10 @@ Browser
                     └── DetailOverlay → ProjectDetail → ProjectQuestions (scoped by projectId)
 
 app/api/chat/route.ts → features/ai-chat/api/post-chat.ts
-  ├── features/ai-chat/tools/ (portfolio tools)
-  ├── features/ai-chat/prompts/portfolio-assistant.ts
-  └── features/ai-chat/lib/about-stream-mode.ts, stream-copy.ts
+  ├── features/ai-chat/api/run-chat-stream.ts
+  │     ├── lib/ai/tools/ (portfolio tools)
+  │     └── lib/ai/prompts/portfolio-assistant.ts
+  └── features/ai-chat/lib/ (About mode, streaming and message conversion)
 ```
 
 ## Folder conventions
@@ -41,9 +42,9 @@ app/api/chat/route.ts → features/ai-chat/api/post-chat.ts
 | `features/chat-ui/components/portfolio-intro/` | [Chat UI welcome view](../feature-specs/14-portfolio-intro.md) built from local data, outside AI message history |
 | `components/` | Shared `Projects` and `Experience` views for the welcome and chat replies, layout and project detail content |
 | `contexts/` | App-wide React context (`chat-context.tsx`) |
-| `lib/` | App helpers (`project-preview-sentence`); AI in `features/ai-chat/` |
+| `lib/` | Portfolio tools and prompt definitions in `lib/ai/` |
 | `data/` | Static portfolio content (source of truth for tools) |
-| `hooks/` | App-level hooks (legacy) |
+| `hooks/` | Active sidebar section tracking in `use-active-nav-section.ts` |
 
 ## API
 
@@ -61,7 +62,7 @@ For conversations with suggestions enabled, when `AI_FOLLOW_UP_QUESTIONS_ENABLED
 
 | Tool | UI part type (typical) | Data |
 |------|------------------------|------|
-| `show_about` | `tool-show_about` | `data/about.ts`, `features/ai-chat/tools/about.ts` |
+| `show_about` | `tool-show_about` | `data/about.ts`, `lib/ai/tools/about.ts` |
 | `show_projects` | `tool-show_projects` | `data/projects.ts` |
 | `show_experience` | `tool-show_experience` | `data/experience.ts` |
 | `show_tech_stack` | `tool-show_tech_stack` | `data/tech.json` |

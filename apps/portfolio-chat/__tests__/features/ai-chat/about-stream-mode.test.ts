@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   createAboutStreamModeState,
   getAboutStreamModeDecision,
-} from "@/lib/ai/about-stream-mode";
+} from "@/features/ai-chat/lib/about-stream-mode";
 
 describe("getAboutStreamModeDecision", () => {
   it("streams once and suppresses entire show_about tool-call lifecycle", () => {

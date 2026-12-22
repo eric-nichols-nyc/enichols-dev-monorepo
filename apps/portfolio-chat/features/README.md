@@ -4,11 +4,11 @@ New domain code goes here: `features/<name>/` with `components/`, `hooks/`, and 
 
 ## Migrated
 
-| Feature | Path | Legacy shims |
+| Feature | Path | Entry points |
 |---------|------|----------------|
-| Chat UI | [`chat-ui/`](./chat-ui/) | None. Import directly from `@/features/chat-ui/components/`. |
-| AI chat API | [`ai-chat/`](./ai-chat/) | `app/api/chat/route.ts`, `@/lib/ai/*` |
-| Project Publisher | [`project-publisher/`](./project-publisher/) | Admin routes not wired yet (Stage 2+) |
+| Chat UI | [`chat-ui/`](./chat-ui/) | Import directly from `@/features/chat-ui/components/`. |
+| AI chat API | [`ai-chat/`](./ai-chat/) | `features/ai-chat/api/post-chat.ts` for the route handler, `lib/ai/tools/` for tools |
+| Project Publisher | [`project-publisher/`](./project-publisher/) | `app/admin/projects/new/` and `app/api/admin/projects/` |
 
 Before creating a new folder:
 

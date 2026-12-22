@@ -26,6 +26,8 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Completed
 
+- Pre-merge cleanup — Removed two unused hooks, four AI re-export files and ten unreferenced images. Moved the About mode test alongside the other AI chat tests. Kept the Playwright report and Obsidian vault local. Consolidated Project Agent requirements in the [Project Publisher PRD](../feature-specs/project-publisher/PRD.md), preserving the current REST and typed pipeline decisions. TypeScript, production build, 195 unit tests and 32 Chrome tests passed.
+
 - Chat UI cleanup, second pass — Replaced the local icon collection with a direct Lucide import for the assistant status. Removed unused experience expansion callbacks, the detail view for roles and the empty overlay placeholder. Project selection now controls the overlay. TypeScript, production build, 195 unit tests and 32 Chrome tests passed, including sidebar and footer timeline checks. Local development returned HTTP 200.
 
 - Chat UI cleanup — `Messages` renders `PortfolioIntro` directly and hides it in embedded chat. Preserved the Welcome region and test ID. Removed unused components, randomized greetings, legacy re-exports and the unused Chat UI index. TypeScript, the production build, 195 unit tests and 31 Chrome tests passed. The development server returned HTTP 200 on port 3018.
@@ -166,7 +168,7 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 - agent-docs — Spec-driven doc system (AGENTS chain, context/, feature-specs/, reference/, Cursor rules, .cursorignore)
 - chat-core — Streaming chat UI with `useChat`, message parts, suggestions (`components/chat.tsx`, `messages/`, `message.tsx`)
 - chat-api — POST `/api/chat` with tools: about, projects, experience, tech stack
-- about-stream — Word-by-word about stream mode (`lib/ai/about-stream-mode.ts`, e2e spec)
+- about-stream — Word-by-word about stream mode (`features/ai-chat/lib/about-stream-mode.ts`, e2e spec)
 - layout — Collapsible sidebar + artifact panel for featured project/experience
 - data-layer — Typed portfolio content in `data/*`
 
