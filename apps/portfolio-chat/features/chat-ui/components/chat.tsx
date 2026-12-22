@@ -137,7 +137,7 @@ export function Chat({
           }
           onProjectSelect={handleProjectSelect}
           onSuggestionClick={handleSuggestionClick}
-          showWelcome={!embedded}
+          showPortfolioIntro={!embedded}
           status={status}
         />
       </div>

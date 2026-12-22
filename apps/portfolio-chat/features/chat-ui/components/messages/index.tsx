@@ -8,8 +8,8 @@ import type { MutableRefObject } from "react";
 import type { ExperienceBoundingBox } from "@/components/experience";
 import type { Project } from "@/data/projects";
 import { ChatMessage } from "@/features/chat-ui/components/message";
+import { PortfolioIntro } from "@/features/chat-ui/components/portfolio-intro/portfolio-intro";
 import { ThinkingMessage } from "@/features/chat-ui/components/thinking-message";
-import { WelcomeMessage } from "@/features/chat-ui/components/welcome-message";
 import { getTurnKey, useChatMessagesScroll } from "./use-chat-messages-scroll";
 
 export type MessagesProps = {
@@ -22,7 +22,7 @@ export type MessagesProps = {
   onProjectSelect: (project: Project) => void;
   onSuggestionClick: (suggestion: string) => void;
   status: "streaming" | "submitted" | "ready" | "error";
-  showWelcome?: boolean;
+  showPortfolioIntro?: boolean;
   /** Latest turn wrapper element. Defaults to an internal ref if omitted. */
   activeTurnRef?: MutableRefObject<HTMLDivElement | null>;
 };
@@ -34,7 +34,7 @@ export function Messages({
   onProjectSelect,
   onSuggestionClick,
   status,
-  showWelcome = true,
+  showPortfolioIntro = true,
   activeTurnRef: activeTurnRefProp,
 }: MessagesProps) {
   const {
@@ -55,7 +55,9 @@ export function Messages({
     <div className="relative flex h-full min-h-0 flex-1 flex-col">
       <div className="flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none]" ref={scrollRef} role="log">
         <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8 p-4" ref={contentRef}>
-          {showWelcome && <WelcomeMessage onProjectSelect={onProjectSelect} />}
+          {showPortfolioIntro && (
+            <PortfolioIntro onProjectSelect={onProjectSelect} />
+          )}
           {messageTurns.map((turn, turnIndex) => {
             const turnCount = messageTurns.length;
             const turnKey = getTurnKey(turn, turnIndex);

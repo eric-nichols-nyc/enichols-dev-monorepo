@@ -6,7 +6,7 @@ New domain code goes here: `features/<name>/` with `components/`, `hooks/`, and 
 
 | Feature | Path | Legacy shims |
 |---------|------|----------------|
-| Chat UI | [`chat-ui/`](./chat-ui/) | `@/components/chat`, `message`, `messages`, `suggestions`, `greeting`, `thinking-message` |
+| Chat UI | [`chat-ui/`](./chat-ui/) | None. Import directly from `@/features/chat-ui/components/`. |
 | AI chat API | [`ai-chat/`](./ai-chat/) | `app/api/chat/route.ts`, `@/lib/ai/*` |
 | Project Publisher | [`project-publisher/`](./project-publisher/) | Admin routes not wired yet (Stage 2+) |
 

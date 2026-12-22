@@ -68,7 +68,6 @@ As a visitor, I want to read project details, ask about that project in place, a
 | In scope | Out of scope |
 |----------|----------------|
 | `Chat` selection state, `features/project-details/`, legacy rich content and section components | Sidebar, shared package source |
-| `components/artifact.tsx` is a legacy export shim | |
 
 ## Acceptance criteria
 

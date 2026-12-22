@@ -33,14 +33,15 @@ async function expectLatestTurnAtTop(page: Page) {
 test("welcome stays stable above later turns and never enters AI history", async ({ page }) => {
   const requests = await mockChat(page);
   await page.goto("/");
-  const welcome = page.getByTestId("chat-welcome-message");
+  const welcome = page.getByRole("region", { name: "Welcome", exact: true });
+  await expect(welcome).toBeInViewport();
   await page.getByRole("button", { name: "Explore my work", exact: true }).click();
   await expect(page.getByText("Response 1.", { exact: true })).toBeVisible();
   await expectLatestTurnAtTop(page);
   await expect(welcome).toHaveCount(1);
   await expect(welcome).not.toBeInViewport();
-  const greeting = welcome.locator("header");
-  const initialIntro = await greeting.innerText();
+  const introHeader = welcome.locator("header");
+  const initialIntro = await introHeader.innerText();
   const identity = page.getByRole("banner");
   await expect(identity.getByText("Senior Software Engineer")).toBeInViewport();
   await expect(page.getByPlaceholder(/type a message/i)).toBeFocused();
@@ -51,7 +52,7 @@ test("welcome stays stable above later turns and never enters AI history", async
   await expect(page.getByText("Response 2.", { exact: true })).toBeVisible();
   await expect(page.getByTestId("chat-turn")).toHaveCount(2);
   await expectLatestTurnAtTop(page);
-  await expect.poll(() => greeting.innerText()).toBe(initialIntro);
+  await expect(introHeader).toHaveText(initialIntro);
   await expect(identity.getByRole("heading", { name: "Eric Nichols" })).toBeInViewport();
   expect(requests[1]!.map((message) => message.role)).toEqual(["user", "assistant", "user"]);
 });

@@ -4,7 +4,7 @@
 
 ## Goal
 
-Keep the current welcome layout as the first visual item in the chat. A new turn moves the conversation upward instead of replacing the welcome screen. Work starts from redesign checkpoint `51c9055` on `codex/chat-welcome-transition`.
+Keep the portfolio intro at the top of the main chat. Scroll each new turn into view while preserving the portfolio above it.
 
 ## User story
 
@@ -36,7 +36,7 @@ Existing `/api/chat` payloads and stream parts are unchanged. The welcome never 
 
 ```text
 features/chat-ui/
-  components/welcome-message.tsx                 # Stable visual introduction
+  components/portfolio-intro/portfolio-intro.tsx # Persistent Welcome region
   components/chat.tsx                            # Main/embedded choice and composer focus
   components/messages/index.tsx                  # Welcome followed by user turns
   components/messages/use-chat-messages-scroll.ts # Scroll owner and interruption
@@ -48,8 +48,8 @@ features/chat-ui/
 
 | Component | Responsibility |
 | --- | --- |
-| WelcomeMessage | Render the portfolio intro immediately as one persistent visual item |
-| Messages | Compose welcome and turns, preserve existing renderers |
+| PortfolioIntro | Render the Welcome region with the introduction, project grid and timeline |
+| Messages | Render `PortfolioIntro` directly before the turns when `showPortfolioIntro` is true |
 | Scroll hook | Measure, place latest turns, animate and interrupt, reset viewport |
 | Turn transition controller | Clamp placement, preserve visual position on cancellation, ignore stale completion |
 | Chat | Reuse shared send/reset actions and focus the composer after suggestions |

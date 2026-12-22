@@ -21,8 +21,8 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 | Pattern | Location | Notes |
 |---------|----------|-------|
 | Collapsible sidebar | `components/collapsible-sidebar-layout.tsx` | Desktop icon rail (label under icon) + mobile drawer |
-| Chat column | `components/chat.tsx` | Input, messages, artifact slot |
-| Message stream | `components/messages/`, `components/message.tsx` | Tool vs text parts |
+| Chat column | `features/chat-ui/components/chat.tsx` | Input, messages, artifact slot |
+| Message stream | `features/chat-ui/components/messages/`, `features/chat-ui/components/message.tsx` | Portfolio intro, turns, tool and text parts |
 | Detail overlay | `features/project-details/components/detail-overlay.tsx` | Stable fullscreen shared Dialog; one scrollable content column and Back to chat |
 | Project questions | `features/project-details/components/project-questions.tsx` | Initially collapsed below the overview; independent inline Q&A with shared message/composer primitives |
 | Project cards | `components/projects.tsx` | The portfolio intro and chat replies share a responsive grid with full-bleed previews. External links live in project details. |
@@ -31,7 +31,7 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 ## Motion
 
 - `motion` package used for layout animations (see message-layout reference doc)
-- The welcome message displays immediately with no entrance animation or fade, for all motion preferences. The user explicitly removed the entrance experiment. The portfolio remains mounted above later turns.
+- `PortfolioIntro` appears immediately for all motion preferences and stays mounted above later turns.
 - Pointer-triggered chat turns use a 240ms WAAPI content-transform transition with `cubic-bezier(0.23, 1, 0.32, 1)` to preserve spatial continuity. Keyboard and reduced-motion actions place the turn immediately. Manual input interrupts at the visible position; streaming chunks do not restart motion.
 
 ## Icons

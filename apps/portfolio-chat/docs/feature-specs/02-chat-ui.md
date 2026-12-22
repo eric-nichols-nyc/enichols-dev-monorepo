@@ -8,7 +8,7 @@ Let visitors browse the portfolio on arrival and ask questions in the same scrol
 
 ### Portfolio intro
 
-`WelcomeMessage` renders [PortfolioIntro](../../features/chat-ui/components/portfolio-intro/portfolio-intro.tsx) from local data before the first turn. The [portfolio intro requirements](./14-portfolio-intro.md) cover reading order, content, project selection and footer prompts. The shared `Projects` and `Experience` components also render tool results in the conversation.
+[Messages](../../features/chat-ui/components/messages/index.tsx) renders [PortfolioIntro](../../features/chat-ui/components/portfolio-intro/portfolio-intro.tsx) from local data before the first turn. The [portfolio intro requirements](./14-portfolio-intro.md) cover reading order, content, project selection and footer prompts. The shared `Projects` and `Experience` components also render tool results in the conversation.
 
 ## User story
 
@@ -22,16 +22,16 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 - [x] **R2** — Transport: `DefaultChatTransport({ api: "/api/chat" })`
 - [x] **R3** — `Chat` composes `Messages`, a fixed footer with `Suggestions` and `PromptInput`, and artifact state (see 05-artifacts)
 
-### Message list (`components/messages/`)
+### Message list (`features/chat-ui/components/messages/`)
 
-- [x] **R4** — `WelcomeMessage` renders the [portfolio intro](./14-portfolio-intro.md) as the first visual item in the main message scroll area. It stays above later turns and is excluded from AI history; focused details do not duplicate the main chat. See [12-chat-welcome-transition](./12-chat-welcome-transition.md) and [13-project-detail-overlay](./13-project-detail-overlay.md).
+- [x] **R4** — `Messages` renders the [portfolio intro](./14-portfolio-intro.md) directly above the turns when `showPortfolioIntro` is true. Embedded chat hides the intro. The intro stays mounted across turns and never enters AI history. See [12-chat-welcome-transition](./12-chat-welcome-transition.md) and [13-project-detail-overlay](./13-project-detail-overlay.md).
 - [x] **R5** — Messages grouped into **turns** (user message + following assistant messages until next user) via `groupMessagesByUserTurn`
 - [x] **R6** — Active turn min-height from scroll container (`use-chat-messages-scroll`, `ACTIVE_TURN_MIN_HEIGHT_OFFSET_PX`) so streaming content appears below a stable viewport
 - [x] **R7** — Thinking header on active assistant turn: shimmer while waiting, **Thought** pinned at top once content starts (not inline per tool)
 - [x] **R8** — Scroll-to-bottom affordance when messages exist and the viewport is not near bottom (`NEAR_BOTTOM_THRESHOLD`); hide it during the turn transition. New user turns align once, while streaming growth only updates the affordance; see spec 12.
 - [x] **R9** — Display an accessible, generic failure alert above the input when an error occurs; keep it visible outside the message scroll area and avoid exposing provider details
 
-### Part rendering (`components/message.tsx`)
+### Part rendering (`features/chat-ui/components/message.tsx`)
 
 | Part type | States | UI |
 |-----------|--------|-----|
@@ -64,17 +64,17 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 - [x] **R17** — `PromptInput` uses a single row with an inline submit button. Longer drafts expand the text area. `Chat` owns the draft.
 - [x] **R20** — Main chat has an always-visible, dark icon-only reset button with a white foreground at its top right on desktop and mobile, with accessible name and hover title “Reset chat”. The action row blends into the chat without its own surface or bottom divider. It uses `clearMessages()` to stop/clear the session, clears the local draft, and closes any selected artifact. Embedded chat does not duplicate this global action.
 
-### Not yet implemented
+### Accessibility and component imports
 
 - [ ] **R18** — Full WCAG audit (focus order, live regions for stream)
-- [x] **R19** — Migrated to `features/chat-ui/` (legacy re-exports under `components/`) (components + `use-chat-messages-scroll`)
+- [x] **R19** — Import chat components and the scroll hook directly from `features/chat-ui/components/`. The sidebar layout imports `Chat` from `@/features/chat-ui/components/chat`.
 
 ## System boundaries
 
 | In scope | Out of scope |
 |----------|----------------|
 | `features/chat-ui/components/*` | Route handler, tool execute, system prompt |
-| Legacy shims: `components/chat`, `messages`, `message`, … | `@repo/design-system` source changes |
+| `features/chat-ui/lib/` | `@repo/design-system` source changes |
 
 ## Component map
 
@@ -82,7 +82,7 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 Chat
 ├── Reset chat (main chat only)
 ├── Messages (scroll viewport)
-│   ├── WelcomeMessage → PortfolioIntro (main chat only)
+│   ├── PortfolioIntro (main chat only)
 │   │   ├── Introduction
 │   │   ├── Projects
 │   │   └── Experience
@@ -104,7 +104,7 @@ Chat
 - [x] Turn min-height behavior preserved during streaming (see reference message-layout)
 - [x] Typed follow-ups and footer pills work while Related Questions stays hidden
 - [x] Top-right reset verified with keyboard, a populated conversation/draft, and an active request on mobile (2026-10-16).
-- [ ] R18–R19 when scheduled in tracker
+- [ ] Complete the WCAG audit in R18.
 
 ## Implementation prompt
 

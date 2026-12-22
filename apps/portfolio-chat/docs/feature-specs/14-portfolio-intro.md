@@ -69,11 +69,11 @@ Keep three suggestion pills in the fixed main chat footer, above the text area. 
 
 ## System boundaries and components
 
-The portfolio intro is the welcome view of the main chat at `/`. [Messages](../../features/chat-ui/components/messages/index.tsx) renders [WelcomeMessage](../../features/chat-ui/components/welcome-message.tsx) above the conversation turns. Keep `PortfolioIntro` and `Introduction` in [features/chat-ui/components/portfolio-intro/](../../features/chat-ui/components/portfolio-intro/). The parent `Chat` owns the footer, draft and project selection.
+The portfolio intro is the welcome view of the main chat at `/`. [Messages](../../features/chat-ui/components/messages/index.tsx) renders [PortfolioIntro](../../features/chat-ui/components/portfolio-intro/portfolio-intro.tsx) directly above the conversation turns. Its root section provides the accessible “Welcome” region and the `chat-welcome-message` test ID. The parent `Chat` owns the footer, draft and project selection.
 
 | Component | Responsibility | Source |
 | --- | --- | --- |
-| `PortfolioIntro` | Arrange the three sections and connect project selection to the existing overlay. | Existing chat layout and selection handler |
+| `PortfolioIntro` | Group the introduction, projects and experience in one full-width section and forward project selection to `Chat`. | Existing chat layout and selection handler |
 | `AppSidebarShell` | Keep Eric’s name and title visible while scrolling. | [Resume name](../../data/resume.ts) and [portfolio intro title](../../data/portfolio-intro.ts) |
 | `Introduction` | Show focus areas and summary. | [Portfolio intro copy](../../data/portfolio-intro.ts) |
 | `Projects` | Show the same grid for the portfolio intro, “Explore my work”, sidebar and typed project requests. | [Published projects](../../data/projects.ts) and [card summaries](../../data/portfolio-intro.ts) |

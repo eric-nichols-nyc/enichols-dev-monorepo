@@ -31,11 +31,11 @@ File: `features/branding/components/portfolio-mark.tsx`.
 | Accessibility | Mark is decorative; surrounding button/link supplies its accessible name |
 | Interaction | Desktop clear-chat button has a 44px target and visible ring focus; native keyboard activation |
 
-Existing `GreetingButton` and `SidebarLogo` wrappers reuse this mark. No lightning icon, animated shine, or glow. Favicons reuse the V2 SVG artwork at the existing public icon URLs.
+The header and `GreetingButton` reuse this mark. No lightning icon, animated shine, or glow. Favicons reuse the V2 SVG artwork at the existing public icon URLs.
 
 ## Portfolio intro in Chat UI
 
-`features/chat-ui/components/welcome-message.tsx` keeps the portfolio above the conversation and outside message history. [PortfolioIntro](features/chat-ui/components/portfolio-intro/portfolio-intro.tsx) renders the three sections immediately and stays mounted across turns.
+[Messages](features/chat-ui/components/messages/index.tsx) renders [PortfolioIntro](features/chat-ui/components/portfolio-intro/portfolio-intro.tsx) directly above conversation turns. The Welcome region stays mounted and outside message history.
 
 - `features/chat-ui/components/portfolio-intro/introduction.tsx` starts with the focus areas in 16px semibold blue type, growing to 18px on wider screens. The summary uses 16px type with 26px line height. The Projects heading uses 18px and Work experience uses 20px.
 - `components/projects.tsx` renders the same grid in the portfolio intro and in chat replies. Use one column on phones and two from the small breakpoint. The 16:9 image fills the top of the card. Place the expand icon in its upper right and use one native button for the whole card. Use 16px gaps and 16px padding around text only. Pair the 16px semibold title (24px line height, balanced wrapping) with a 13px description with 20px line height and a two-line limit. Use wrapping secondary badges for technologies, matching Work experience. Give each Projects heading a unique ID. Keep live and GitHub links in project details.

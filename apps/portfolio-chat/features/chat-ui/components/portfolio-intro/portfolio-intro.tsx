@@ -8,10 +8,14 @@ export function PortfolioIntro({ onProjectSelect }: {
   onProjectSelect: (project: Project) => void;
 }) {
   return (
-    <div className="space-y-8 pt-2 sm:pt-4">
+    <section
+      aria-label="Welcome"
+      className="w-full space-y-8 pt-2 sm:pt-4"
+      data-testid="chat-welcome-message"
+    >
       <Introduction />
       <Projects projects={projects} onProjectSelect={onProjectSelect} />
       <Experience experience={experience} />
-    </div>
+    </section>
   );
 }

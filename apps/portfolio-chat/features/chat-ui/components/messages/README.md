@@ -1,15 +1,15 @@
 # Messages list and scrolling
 
-Import `Messages` from `@/features/chat-ui/components/messages` or the legacy `@/components/messages` shim. The behavior is specified in [12-chat-welcome-transition](../../../../docs/feature-specs/12-chat-welcome-transition.md).
+Import `Messages` from `@/features/chat-ui/components/messages`. The behavior is specified in [12-chat-welcome-transition](../../../../docs/feature-specs/12-chat-welcome-transition.md).
 
 ## DOM ownership
 
 - The outer shell fills the area provided by `Chat` and positions the floating jump control.
 - The viewport (`scrollRef`) is the sole scroll owner. `overscroll-contain` prevents scroll chaining and `overflow-anchor: none` prevents browser anchoring from competing with turn placement.
-- The content column (`contentRef`) contains one persistent `WelcomeMessage`, followed by real message turns. This column receives the temporary turn transform; the welcome has no entrance animation.
+- The content column (`contentRef`) contains one persistent `PortfolioIntro`, followed by real message turns. This column receives the temporary turn transform; the welcome has no entrance animation.
 - The error alert sits outside the scroll viewport so it remains visible above the composer.
 
-`WelcomeMessage` renders [PortfolioIntro](../portfolio-intro/portfolio-intro.tsx) from local data. The introduction, projects and work experience stay mounted above the turns and never enter AI message history. `Chat` keeps the suggestion pills in the main footer and disables them while busy. Embedded chat sets `showWelcome={false}`.
+`Messages` renders [PortfolioIntro](../portfolio-intro/portfolio-intro.tsx) directly from local data. Its root section provides the accessible Welcome region. The introduction, projects and work experience stay mounted above the turns and never enter AI message history. `Chat` keeps the suggestion pills in the main footer and disables them while busy. Embedded chat sets `showPortfolioIntro={false}`.
 
 ## New-turn placement
 

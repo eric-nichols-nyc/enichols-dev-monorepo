@@ -15,7 +15,7 @@ The separate [Portfolio Chat V2 app](../../../portfolio-chat-v2/README.md) uses 
 | Portfolio data | [07-portfolio-data.md](./07-portfolio-data.md) | `data/*` (stays at app root) | Tools read data | Shipped |
 | Tech stack table UI | [08-tech-stack-table.md](./08-tech-stack-table.md) | `components/tech-stack.tsx` | `show_tech_stack` (display only) | Shipped |
 | Sidebar nav visibility | [09-sidebar-nav-visibility.md](./09-sidebar-nav-visibility.md) | `collapsible-sidebar-layout.tsx` → `features/sidebar-layout/` | — | In progress (P6 open) |
-| V2 theme and brand alignment | [10-v2-theme-brand.md](./10-v2-theme-brand.md) | `features/branding`, greeting, legacy brand wrappers, global theme | — | Implemented · Manrope and Geist verified locally |
+| V2 theme and brand alignment | [10-v2-theme-brand.md](./10-v2-theme-brand.md) | `features/branding`, portfolio intro, sidebar brand, global theme | — | Implemented · Manrope and Geist verified locally |
 | Suggestion prompt cards | [11-suggestion-prompt-cards.md](./11-suggestion-prompt-cards.md) | `features/chat-ui/` welcome state | Existing preset messages | Superseded by the pills in spec 14 |
 | Welcome conversation transition | [12-chat-welcome-transition.md](./12-chat-welcome-transition.md) | Persistent welcome + turn scrolling in `features/chat-ui/` | Existing messages only | Implemented · Chrome checks passed |
 | Focused project details and questions | [13-project-detail-overlay.md](./13-project-detail-overlay.md) | `features/project-details/` | Scoped project mode on POST `/api/chat` | Implemented · Chrome checks passed |

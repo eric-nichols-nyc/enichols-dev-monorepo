@@ -66,7 +66,7 @@ As a visitor, I want quick section prompts from the sidebar and social links in 
 
 | In scope | Out of scope |
 |----------|----------------|
-| `collapsible-sidebar-layout.tsx`, `sidebar-brand.tsx`, `sidebar-logo.tsx`, `constants.ts` (nav/social) | Message rendering, artifact panel, API |
+| `collapsible-sidebar-layout.tsx`, `sidebar-brand.tsx`, `greeting-button.tsx`, `constants.ts` (nav/social) | Message rendering, artifact panel, API |
 | Target: `features/sidebar-layout/` | `packages/design-system` edits |
 
 ## File structure
@@ -75,7 +75,7 @@ As a visitor, I want quick section prompts from the sidebar and social links in 
 components/
   collapsible-sidebar-layout.tsx   # Shell
   sidebar-brand.tsx
-  sidebar-logo.tsx
+  greeting-button.tsx              # Shared brand control
   constants.ts                     # NAV_ITEMS, widths, socialLinks
 app/page.tsx                       # Provider + layout mount
 ```

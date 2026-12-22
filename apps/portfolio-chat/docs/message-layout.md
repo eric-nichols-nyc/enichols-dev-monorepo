@@ -73,7 +73,7 @@ When the inner content resizes (e.g., MessageContent loses min-height), Motion a
 
 ## Component Structure
 
-### ChatMessage (`components/message.tsx`)
+### ChatMessage (`features/chat-ui/components/message.tsx`)
 
 - Wraps a single message (user or assistant) with `Message` and `MessageContent`.
 - Uses `MessagePartRenderer` to render each part (text, tool outputs).

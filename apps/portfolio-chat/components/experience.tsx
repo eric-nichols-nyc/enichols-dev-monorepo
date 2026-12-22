@@ -1,7 +1,6 @@
 "use client";
 
 import { Badge } from "@repo/design-system/components/ui/badge";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { useId } from "react";
@@ -21,29 +20,6 @@ type ExperienceProps = {
     boundingBox?: ExperienceBoundingBox
   ) => void;
 };
-
-export function ExperienceSkeleton() {
-  return (
-    <div className="w-full space-y-6">
-      <Skeleton className="h-5 w-full" />
-      <div className="space-y-8">
-        {[1, 2, 3].map((i) => (
-          <div className="w-full space-y-2" key={i}>
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-5 w-full" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-            <div className="grid w-full grid-cols-3 gap-2 pt-1">
-              <Skeleton className="h-6 w-full rounded-full" />
-              <Skeleton className="h-6 w-full rounded-full" />
-              <Skeleton className="h-6 w-full rounded-full" />
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export function Experience({ experience }: ExperienceProps) {
   const headingId = useId();

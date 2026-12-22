@@ -11,7 +11,7 @@ Eric Nichols' AI portfolio: a single-page chat experience where visitors explore
 
 ## Core flows
 
-1. **Land** → sidebar + greeting; optional nav pills send preset prompts.
+1. **Browse** → read the [portfolio intro](./feature-specs/14-portfolio-intro.md), projects and experience in the main chat. Footer pills and sidebar actions send preset prompts.
 2. **Chat** → user message → streamed assistant reply via `/api/chat`.
 3. **Tools** → model calls `show_about`, `show_projects`, `show_experience`, `show_tech_stack` → inline UI in message stream + artifact panel for detail.
 4. **Clear** → sidebar logo clears session (`clearMessages`).
