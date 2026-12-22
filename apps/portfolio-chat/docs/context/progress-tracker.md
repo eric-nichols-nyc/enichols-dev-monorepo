@@ -26,6 +26,18 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Completed
 
+- Project previews — Added Deep-Dive Product & Review Fact-Checker as the sixth card in the shared grid, with `image_7585c848.jpg` as its thumbnail and a Coming soon label.
+
+- VoteMate — Added a fifth card to the landing page and chat with a ballot icon and a Coming soon label. The existing work experience entry stays unchanged.
+
+- Project titles — Reduced all four card titles to 18px semibold with balanced wrapping and aligned the Coming soon labels. Both long names fit in at most two lines down to 320px.
+
+- Project previews — Added `spec-studio.jpg` and `repo-manager.jpg` to the two Coming soon cards. All four cards now share the same 16:9 thumbnail layout.
+
+- Project name — Renamed CodeDrill to Code Atlas across the project cards, details and chat knowledge. Kept the existing project ID, image and GitHub links.
+
+- Project placeholders — Named the last two cards “Technical Architecture & Spec Generator” and “GitHub Portfolio & Repo Manager”. Both remain noninteractive Coming soon cards on the landing page and in chat.
+
 - Persistent header — Moved Eric’s name and role beside a blue EN monogram on a white circle. The scrolling intro starts with the focus areas and summary. Checked the 64px header across desktop and phone sizes down to 320px and verified keyboard reset.
 
 - Project typography — Switched technologies to the same pills as Work experience. Replaced balanced wrapping with 13px descriptions that fit one line at 1280px and 375px and wrap at narrower card widths.

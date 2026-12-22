@@ -27,7 +27,7 @@ Illustrative questions, shown only when the content supports them:
 | Experience highlighting component libraries | How have you used Storybook in your design system work? |
 | Tech stack highlighting React | How have you used React in your projects? |
 | About Eric highlighting AI work | What AI projects have you built? |
-| Overview of CodeDrill | What was the hardest part of CodeDrill? |
+| Overview of Code Atlas | What was the hardest part of Code Atlas? |
 
 These are examples, not a fixed question bank or new claims about Eric.
 

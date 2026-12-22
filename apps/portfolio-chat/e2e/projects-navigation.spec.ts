@@ -44,10 +44,19 @@ for (const [entry, width] of [
     await expect(result).toBeInViewport();
     await expect(sections).toHaveCount(2);
     const cards = result.getByRole("article");
-    await expect(cards).toHaveCount(projects.length + 2);
+    await expect(cards).toHaveCount(projects.length + 4);
     const placeholders = cards.filter({ hasText: "Coming soon" });
-    await expect(placeholders.getByRole("heading")).toHaveText(["Project 03", "Project 04"]);
+    await expect(placeholders.getByRole("heading")).toHaveText([
+      "Technical Architecture & Spec Generator",
+      "GitHub Portfolio & Repo Manager",
+      "VoteMate",
+      "Deep-Dive Product & Review Fact-Checker",
+    ]);
     await expect(placeholders.getByRole("button")).toHaveCount(0);
+    const thumbnail = (title: string) => placeholders.filter({ hasText: title }).locator("img");
+    await expect(thumbnail("Spec Generator")).toHaveAttribute("src", /spec-studio\.jpg/);
+    await expect(thumbnail("Repo Manager")).toHaveAttribute("src", /repo-manager\.jpg/);
+    await expect(thumbnail("Fact-Checker")).toHaveAttribute("src", /image_7585c848\.jpg/);
     await expect(result.getByRole("button")).toHaveCount(projects.length);
     await expect(result.getByRole("link")).toHaveCount(0);
     expect(await projectLayout(result)).toEqual(initial);

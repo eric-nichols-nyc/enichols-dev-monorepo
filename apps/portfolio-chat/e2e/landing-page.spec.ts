@@ -42,14 +42,17 @@ for (const [width, height] of [[1280, 900], [375, 812], [320, 700], [640, 450]] 
     ]);
     await expect(welcome.getByRole("heading", { level: 3 })).toHaveText([
       ...projects.map((project) => project.title),
-      "Project 03", "Project 04",
+      "Technical Architecture & Spec Generator",
+      "GitHub Portfolio & Repo Manager",
+      "VoteMate",
+      "Deep-Dive Product & Review Fact-Checker",
       ...resume.experience.map((role) => `${role.title} • ${role.company}`),
     ]);
     const tutor = welcome.getByText(/I integrated an AI tutor/);
     await tutor.scrollIntoViewIfNeeded();
     await expect(tutor).toBeInViewport();
-    const codeDrill = welcome.getByRole("article").filter({ hasText: "CodeDrill" });
-    await expect(codeDrill.locator('[data-slot="badge"]')).toHaveText(["Next.js", "TypeScript", "NestJS"]);
+    const codeAtlas = welcome.getByRole("article").filter({ hasText: "Code Atlas" });
+    await expect(codeAtlas.locator('[data-slot="badge"]')).toHaveText(["Next.js", "TypeScript", "NestJS"]);
     const timeline = welcome.getByRole("region", { name: "Work experience" });
     await expect(timeline.getByRole("list")).toHaveCount(1);
     expect(await timeline.evaluate((section) =>
@@ -122,12 +125,12 @@ test("keyboard project details preserve focus, draft and reading position", asyn
   const input = page.getByPlaceholder(/type a message/i);
   await input.fill("Unsent question");
   const welcome = page.getByTestId("chat-welcome-message");
-  const trigger = welcome.getByRole("button", { name: "CodeDrill" });
+  const trigger = welcome.getByRole("button", { name: "Code Atlas" });
   const log = page.getByRole("log");
   await trigger.focus();
   const before = await log.evaluate((el) => el.scrollTop);
   await trigger.press("Enter");
-  await expect(page.getByRole("dialog", { name: "CodeDrill details" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Code Atlas details" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
   await expect(input).toHaveValue("Unsent question");

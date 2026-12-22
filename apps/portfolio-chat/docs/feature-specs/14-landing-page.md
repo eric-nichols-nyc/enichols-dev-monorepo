@@ -26,16 +26,16 @@ Keep Eric’s name as the page heading and his role directly beneath it in the s
 
 ### 2. Projects
 
-Temporarily follow the published projects with two noninteractive “Coming soon” cards in both the landing page and chat. Keep them outside the project catalog and AI responses.
+Temporarily follow the published projects with four noninteractive “Coming soon” cards on both the landing page and chat. Keep the previews outside the published project catalog.
 
-Show the published projects in portfolio order. Each preview should answer three questions before anyone opens it. What does the product do? What did Eric build? Which technologies did he use? Use a full-bleed 16:9 thumbnail flush with the top and sides of the card. Overlay the expand icon in the top right. Use 16px between cards and 16px padding around the text only. Set the title in 20px semibold, the description in 13px with a 20px line height and a two-line limit, and each technology in a pill matching Work experience. Let the description use the available width before wrapping. The whole card opens project details. Omit live and GitHub links from these previews.
+Show the published projects in portfolio order. Each preview should answer three questions before anyone opens it. What does the product do? What did Eric build? Which technologies did he use? Use a full-bleed 16:9 thumbnail flush with the top and sides of the card. Overlay the expand icon in the top right. Use 16px between cards and 16px padding around the text only. Set the title in 18px semibold with balanced wrapping, the description in 13px with a 20px line height and a two-line limit, and each technology in a pill matching Work experience. Let the description use the available width before wrapping. The whole card opens project details. Omit live and GitHub links from these previews.
 
 | Project | Example of visible copy | Selected technologies |
 | --- | --- | --- |
 | Trellix | I built a drag-and-drop task board and its REST API. | React, TypeScript, Node.js, MongoDB |
-| CodeDrill | I integrated an AI tutor that gives hints as you code. | Next.js, TypeScript, NestJS |
+| Code Atlas | I integrated an AI tutor that gives hints as you code. | Next.js, TypeScript, NestJS |
 
-Make the AI contribution explicit in the visible summary. A visitor should be able to explain the tutor’s purpose and Eric’s role without opening CodeDrill or asking the assistant.
+Make the AI contribution explicit in the visible summary. A visitor should be able to explain the tutor’s purpose and Eric’s role without opening Code Atlas or asking the assistant.
 
 ### 3. Work experience
 

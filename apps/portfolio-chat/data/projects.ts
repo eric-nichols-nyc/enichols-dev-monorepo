@@ -227,7 +227,7 @@ const projectsUnsorted: Project[] = [
   {
     id: "codedrill",
     position: 99,
-    title: "CodeDrill",
+    title: "Code Atlas",
     tags: [
       "coding-practice",
       "leetcode-style",
@@ -239,7 +239,7 @@ const projectsUnsorted: Project[] = [
       "web",
       "education",
     ],
-    description: "CodeDrill is a modern coding practice platform designed to help developers improve their coding skills through an interactive coding environment and progress tracking.",
+    description: "Code Atlas is a modern coding practice platform designed to help developers improve their coding skills through an interactive coding environment and progress tracking.",
     shortDescription: "A coding practice platform for developers with interactive features.",
     date: "2023-10-01",
     url: "https://github.com/eric-nichols-nyc/CodeDrill",
@@ -248,7 +248,7 @@ const projectsUnsorted: Project[] = [
     gallery: [],
     subtitle: "Enhance coding skills through interactive practice and feedback.",
     problem: "Many developers struggle to find effective platforms that provide comprehensive problem catalogs, coding exercises, and feedback on performance.",
-    solution: "Eric designed CodeDrill as a LeetCode-style platform that offers users the ability to browse problems, code interactively, and receive real-time feedback, integrated with an AI tutor.",
+    solution: "Eric designed Code Atlas as a LeetCode-style platform that offers users the ability to browse problems, code interactively, and receive real-time feedback, integrated with an AI tutor.",
     tech: [
       "Next.js",
       "NestJS",
