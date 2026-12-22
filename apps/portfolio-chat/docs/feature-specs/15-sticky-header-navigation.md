@@ -19,19 +19,19 @@ On wide screens, keep the existing 64px header. Place the four text links betwee
 ```text
 Desktop
 ┌────────────────────────────────────────────────────────────────────────────────┐
-│ en.  Eric Nichols         Projects   About   Experience   Tech          ◇ ◇  ▤ │
+│ en.  Eric Nichols         Projects   About   Experience   Tech             ◇ ◇ │
 │      Senior Software Engineer                                                  │
 └────────────────────────────────────────────────────────────────────────────────┘
 
 Phone
 ┌────────────────────────────────────────┐
-│ en.  Eric Nichols               ◇ ◇  ▤ │
+│ en.  Eric Nichols                  ◇ ◇ │
 │      Senior Software Engineer          │
 │ Projects    About    Experience   Tech │
 └────────────────────────────────────────┘
 ```
 
-The diamonds represent GitHub and LinkedIn. The document icon represents Résumé. The desktop `en.` wordmark clears the conversation and preserves the draft. The phone mark is decorative. Omit the standalone reset button on all screens. Use medium-weight Geist text for navigation, with a subtle hover underline and a visible keyboard focus ring. Keep Eric’s name visually prominent. The footer pills remain distinct chat prompts.
+The diamonds represent GitHub and LinkedIn. The desktop `en.` wordmark clears the conversation and preserves the draft. The phone mark is decorative. Omit the standalone reset button on all screens. Use medium-weight Geist text for navigation, with a subtle hover underline and a visible keyboard focus ring. Keep Eric’s name visually prominent. The footer pills remain distinct chat prompts.
 
 ## Requirements
 
@@ -39,7 +39,7 @@ The diamonds represent GitHub and LinkedIn. The document icon represents Résum�
 - [x] R2 — Keep the `en.` wordmark, Eric Nichols, Senior Software Engineer and all four labels visible while the main chat scrolls. Preserve the desktop brand reset and access to social profiles.
 - [x] R3 — Group the four items in one navigation landmark named “Portfolio”, separate from “Social links”. Keep keyboard order aligned with the visual layout. Use buttons for chat actions and links for external profiles and admin routes.
 - [x] R4 — Preserve the conversation and unsent draft when navigating. Keep the current footer, project detail overlay and its focus handling intact.
-- [x] R5 — Keep the upper-right controls icon-only. Give each an accessible name and a matching tooltip below the icon on hover or keyboard focus. Escape dismisses the tooltip. The Résumé button remains focusable for its tooltip and unavailable for activation until the viewer is ready.
+- [x] R5 — Keep the upper-right controls icon-only. Give each an accessible name and a matching tooltip below the icon on hover or keyboard focus. Escape dismisses the tooltip.
 
 ## Navigation behavior
 
@@ -54,18 +54,16 @@ Reuse the [existing presets](../../components/constants.ts). Each activation sen
 
 Highlight the latest recognized section from chat history, including requests sent through the composer and footer. Clearing the conversation clears the highlight. Scrolling alone never sends a prompt or changes the selection.
 
-The conditional admin shortcut follows the Résumé icon on the top row at all sizes. Keep the existing accessible label, route and access checks.
+The conditional admin shortcut follows LinkedIn on the top row at all sizes. Keep the existing accessible label, route and access checks.
 
-## Future résumé viewer
-
-The upper-right Résumé button is present. Enable it when the separate React PDF viewer overlay is available. Place the download action inside that viewer.
+**View résumé ↗** appears below the [portfolio introduction](./14-portfolio-intro.md#1-introduction), outside the sticky header.
 
 ## System boundaries
 
 | Area | Scope |
 | --- | --- |
 | Routes | Change the public chat layout on `/` only. Keep the existing `/admin/*` shell and access rules working. |
-| API | The four chat actions use the main provider and existing `POST /api/chat`. Showing the header and the disabled Résumé button requires no chat request. |
+| API | The four chat actions use the main provider and existing `POST /api/chat`. Showing the header requires no chat request. |
 | Out of scope | Rewriting portfolio content, changing footer prompts, redesigning admin navigation or changing the AI tools. |
 
 ## File structure and responsibilities

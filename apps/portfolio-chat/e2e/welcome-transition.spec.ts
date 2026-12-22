@@ -139,7 +139,7 @@ for (const width of [1280, 390]) {
       const header = page.getByRole("banner");
       const nav = header.getByRole("navigation", { name: "Portfolio" });
       const start = width === 390
-        ? header.getByRole("link").or(header.getByRole("button", { name: "Résumé" })).last()
+        ? header.getByRole("link").last()
         : header.getByRole("button", { name: "Clear chat and start fresh" });
       await start.focus();
       for (const label of ["Projects", "About", "Experience", "Tech"]) {

@@ -8,13 +8,13 @@
 
 ## Current Goal
 
-Review the compact navigation and upper-right icons on desktop and phone.
+Review the intro copy and “View résumé ↗” placement with a recruiter and an engineering manager.
 
 ## Refresh status · 2026-12-22
 
 | Area | Status | Next checkpoint |
 | --- | --- | --- |
-| Portfolio intro | Implemented | Review the copy with a recruiter and an engineering manager |
+| Portfolio intro | Implemented | Review the IBM and AI summary and Résumé placement with a recruiter and an engineering manager |
 | Sticky header navigation | Implemented | Review the compact header and navigation labels |
 | Project discovery | Wider desktop grid implemented | Review the 820px chat layout at 1280px and above |
 | Project details | Queued | Review Q&A placement after the passing overlay checks |
@@ -25,6 +25,10 @@ Review the compact navigation and upper-right icons on desktop and phone.
 These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- Portfolio intro — Styled “View résumé ↗” as plain text without a background or border. TypeScript and all four responsive intro checks passed.
+
+- Portfolio intro — Changed the headline to “Frontend architecture & AI applications”, added the IBM audience size and AI learning tools to the summary, and moved Résumé from the sticky header to a disabled text button below the summary. TypeScript, production build, 208 unit tests and 21 targeted Chrome checks passed.
 
 - Sticky header — Added the Résumé icon beside GitHub and LinkedIn. All upper-right icons show tooltips below them on hover and focus. Escape dismisses the label. The admin shortcut stays on the first row. Résumé remains unavailable until the viewer ships. TypeScript, production build and 21 targeted Chrome checks passed.
 
@@ -190,7 +194,7 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Next Up
 
-- Résumé viewer — Plan a separate overlay with a React PDF viewer. Enable the existing Résumé button to open the viewer. Offer Download inside the overlay.
+- Résumé viewer — Plan a separate overlay with a React PDF viewer. Enable “View résumé ↗” below the intro summary to open the viewer. Offer Download inside the overlay.
 
 - Portfolio intro — Review the [reading order](../feature-specs/14-portfolio-intro.md) with a recruiter and an engineering manager.
 - Project details and welcome transition — Chrome checks passed for overlay restoration, questions, cancellation, turn placement and reset. A manual review of the motion and Q&A layout remains open.

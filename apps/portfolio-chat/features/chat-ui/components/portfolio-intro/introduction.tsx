@@ -9,6 +9,14 @@ export function Introduction() {
       <p className="mt-3 text-pretty text-base leading-relaxed text-secondary-foreground sm:text-balance">
         {introduction.summary}
       </p>
+      <button
+        type="button"
+        disabled
+        title="Résumé viewer coming soon"
+        className="mt-3 inline-flex items-center gap-1 border-0 bg-transparent p-0 text-sm font-semibold text-primary disabled:cursor-not-allowed"
+      >
+        View résumé <span aria-hidden="true">↗</span>
+      </button>
     </header>
   );
 }

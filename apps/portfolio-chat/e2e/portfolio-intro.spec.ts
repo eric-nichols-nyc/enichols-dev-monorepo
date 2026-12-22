@@ -34,10 +34,7 @@ for (const [width, height] of [[1280, 900], [375, 812], [320, 700], [640, 450]] 
     await expect(socials.getByRole("link")).toHaveCount(2);
     await expect(socials.getByRole("link", { name: "GitHub" })).toBeVisible();
     await expect(socials.getByRole("link", { name: "LinkedIn" })).toBeVisible();
-    const resumeButton = header.getByRole("button", { name: "Résumé", exact: true });
-    await expect(resumeButton).toBeInViewport({ ratio: 1 });
-    await expect(resumeButton).toBeDisabled();
-    await expect(resumeButton).toHaveText("");
+    await expect(header.getByRole("button", { name: /résumé/i })).toHaveCount(0);
     const portfolio = header.getByRole("navigation", { name: "Portfolio" });
     const buttons = portfolio.getByRole("button");
     await expect(buttons).toHaveText(["Projects", "About", "Experience", "Tech"]);
@@ -51,6 +48,13 @@ for (const [width, height] of [[1280, 900], [375, 812], [320, 700], [640, 450]] 
     await expect(title).toBeInViewport({ ratio: 1 });
     await expect(welcome.locator("header p")).toBeVisible();
     await expect(welcome.locator("header p")).toHaveText([introduction.summary]);
+    const resumeButton = welcome.locator("header p + button");
+    await expect(resumeButton).toBeVisible();
+    await expect(resumeButton).toHaveText("View résumé ↗");
+    await expect(resumeButton).toHaveAccessibleName("View résumé");
+    await expect(resumeButton).toHaveCSS("border-top-width", "0px");
+    await expect(resumeButton).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(resumeButton).toBeDisabled();
     await expect(welcome.getByRole("heading", { level: 2 })).toHaveText([
       introduction.headline, "Projects", "Work experience",
     ]);
@@ -261,7 +265,6 @@ test("header icons show labels below them on hover and keyboard focus", async ({
   for (const icon of [
     header.getByRole("link", { name: "GitHub" }),
     header.getByRole("link", { name: "LinkedIn" }),
-    header.getByRole("button", { name: "Résumé" }),
     ...await header.getByRole("link", { name: /Unlock admin|New project/ }).all(),
   ]) {
     const label = await icon.getAttribute("aria-label");

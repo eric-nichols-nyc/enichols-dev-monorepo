@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import Link from "next/link";
-import { FileText, LockKeyhole, SquarePlus } from "lucide-react";
+import { LockKeyhole, SquarePlus } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -21,7 +21,7 @@ type PortfolioHeaderProps = {
 };
 
 const iconLinkClass =
-  "flex size-9 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring max-[380px]:w-7 max-[350px]:w-6";
+  "flex size-9 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
 
 function IconTooltip({ label, children }: { label: string; children: ReactElement }) {
   return (
@@ -53,15 +53,6 @@ function HeaderLinks({ adminNavLink }: PortfolioHeaderProps) {
           </IconTooltip>
         ))}
       </nav>
-      <IconTooltip label="Résumé">
-        <button
-          aria-disabled="true"
-          className={`${iconLinkClass} cursor-not-allowed`}
-          type="button"
-        >
-          <FileText aria-hidden="true" className="size-[18px]" />
-        </button>
-      </IconTooltip>
       {adminNavLink && (
         <IconTooltip label={adminNavLink.label}>
           <Link className={iconLinkClass} href={adminNavLink.href}>

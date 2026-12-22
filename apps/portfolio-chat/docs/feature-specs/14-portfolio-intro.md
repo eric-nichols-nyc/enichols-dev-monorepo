@@ -22,9 +22,11 @@ Keep Eric’s name as the page heading and his role directly beneath it in the s
 > # Eric Nichols
 > Senior Software Engineer
 
-> ## Frontend architecture & AI application
+> ## Frontend architecture & AI applications
 >
-> I build accessible, scalable web applications with 12 years of experience spanning enterprise platforms at IBM and AI-powered products.
+> I've spent 12 years building accessible web applications, from an enterprise platform serving 5,000+ marketers at IBM to AI-powered learning tools for developers.
+
+Place **View résumé ↗** directly below the summary, before Projects. Align it with the paragraph and use plain text with no border or background. Keep it disabled until the React PDF viewer is available. The viewer will offer the download action.
 
 ### 2. Projects
 
