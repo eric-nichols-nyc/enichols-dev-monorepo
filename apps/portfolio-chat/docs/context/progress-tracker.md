@@ -26,6 +26,8 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Completed
 
+- Persistent header — Moved Eric’s name and role beside a blue EN monogram on a white circle. The scrolling intro starts with the focus areas and summary. Checked the 64px header across desktop and phone sizes down to 320px and verified keyboard reset.
+
 - Project typography — Switched technologies to the same pills as Work experience. Replaced balanced wrapping with 13px descriptions that fit one line at 1280px and 375px and wrap at narrower card widths.
 
 - Project placeholders — Added two temporary “Coming soon” cards after Trellix and CodeDrill in both grids. They have no links or detail actions and stay out of the published project data.

@@ -26,9 +26,8 @@ File: `features/branding/components/portfolio-mark.tsx`.
 
 | Property | Class / pattern |
 | --- | --- |
-| Background / border / shadow | None |
-| Text | `font-sans text-[29px] font-semibold leading-none tracking-[-2.5px] text-foreground` |
-| Accent | Dot uses `text-primary` |
+| Background | 36px white circle using `bg-monogram` |
+| Text | Blue EN in 15px extra-bold Manrope using `text-monogram-foreground` |
 | Accessibility | Mark is decorative; surrounding button/link supplies its accessible name |
 | Interaction | Desktop clear-chat button has a 44px target and visible ring focus; native keyboard activation |
 
@@ -38,7 +37,7 @@ Existing `GreetingButton` and `SidebarLogo` wrappers reuse this mark. No lightni
 
 `features/chat-ui/components/welcome-message.tsx` keeps the portfolio above the conversation and outside message history. The welcome appears immediately and remains mounted across turns.
 
-- `features/landing-page/components/introduction.tsx` uses a 16px semibold name and a 24px role heading that grows to 26px on wider screens. Only the focus areas use the blue accent in the introduction. The summary uses 16px type with 26px line height. Section headings use 20px.
+- `features/landing-page/components/introduction.tsx` starts with the focus areas in 18px semibold blue type, growing to 20px on wider screens. The summary uses 16px type with 26px line height. Section headings use 20px.
 - `components/projects.tsx` renders the same grid on the landing page and in chat. Use one column on phones and two from the small breakpoint. The 16:9 image fills the top of the card. Place the expand icon in its upper right and use one native button for the whole card. Use 16px gaps and 16px padding around text only. Pair the 20px semibold title with a 13px description with 20px line height and a two-line limit. Use wrapping secondary badges for technologies, matching Work experience. Give each Projects heading a unique ID. Keep live and GitHub links in project details.
 - `components/experience.tsx` renders the same full-width timeline on the landing page and in chat. Connected dots mark the date ranges. Each role and company share a heading, followed by a one-sentence contribution in 13px type with 20px line height, then technology badges. The timeline scrolls with the conversation.
 
@@ -54,7 +53,7 @@ File: `components/app-sidebar-shell.tsx`.
 | Active item | `bg-accent text-accent-foreground` |
 | Radius and spacing | `rounded-lg`; desktop rail `px-1 py-2 gap-1`, drawer `px-3 py-2 gap-3` |
 
-The original icon rail, mobile drawer, social links, input, and artifact layout remain their established patterns.
+The 64px sticky header spans the desktop rail and chat. It pairs the monogram with Eric’s name and full title. Social links stay on the right. Phones put the menu button before the monogram.
 
 ## Suggestion pills
 

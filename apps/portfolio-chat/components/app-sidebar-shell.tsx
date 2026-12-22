@@ -6,6 +6,9 @@ import { useCallback, useState } from "react";
 import { ChevronLeft, Menu, Plus, type LucideIcon } from "lucide-react";
 import { cn } from "@repo/design-system/lib/utils";
 import type { AdminNavLink } from "@/features/project-publisher/lib/get-admin-nav-link";
+import { introduction } from "@/data/landing-page";
+import { resume } from "@/data/resume";
+import { PortfolioMark } from "@/features/branding/components/portfolio-mark";
 import { GreetingButton } from "./greeting-button";
 import { NAV_ITEMS, type NavItemId, SIDEBAR_WIDTH, socialLinks } from "./constants";
 import { SidebarBrand, SidebarBrandText } from "./sidebar-brand";
@@ -162,26 +165,68 @@ export function AppSidebarShell({
     [onExploreNavClick],
   );
 
-  const sidebarHeaderBrand =
+  const Name = navMode === "chat" ? "h1" : "span";
+  const desktopBrand =
     navMode === "link" ? (
       <Link
-        aria-label="Eric Nichols — home"
+        aria-label={`${resume.name} — home`}
         className="flex items-center justify-center"
         href="/"
         onClick={() => setMobileOpen(false)}
       >
-        <GreetingButton as="div" className="h-8 w-8 shrink-0" />
+        <GreetingButton as="div" className="size-9 shrink-0" />
       </Link>
     ) : (
-      <SidebarBrand name="Eric Nichols" onClear={onBrandClick} showText={false} />
+      <SidebarBrand name={resume.name} onClear={onBrandClick} showText={false} />
     );
 
   return (
-    <div className="flex h-dvh">
+    <div className="grid h-dvh grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]">
+      <header
+        className={cn(
+          SHELL_HEADER_CLASS,
+          "sticky top-0 z-10 col-span-full gap-2 bg-background max-[360px]:gap-1.5 max-[360px]:px-2",
+        )}
+      >
+        <button
+          aria-expanded={mobileOpen}
+          aria-label="Open menu"
+          className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground md:hidden"
+          onClick={() => setMobileOpen(true)}
+          type="button"
+        >
+          <Menu className="size-5" />
+        </button>
+        <div className="hidden md:flex">{desktopBrand}</div>
+        <div className="flex md:hidden">
+          <PortfolioMark />
+        </div>
+        <div className="min-w-0">
+          <Name className="block font-heading text-[15px]/5 font-semibold tracking-tight sm:text-base/5">
+            {resume.name}
+          </Name>
+          <span className="block text-xs/4 text-muted-foreground sm:text-[13px]/4">
+            {introduction.title}
+          </span>
+        </div>
+        <nav aria-label="Social links" className="ml-auto flex shrink-0 items-center gap-2">
+          {socialLinks.map(({ href, icon: Icon, label }) => (
+            <Link
+              aria-label={label}
+              className="flex h-9 items-center text-muted-foreground transition-colors hover:text-foreground"
+              href={href}
+              key={label}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <Icon className={SOCIAL_ICON_CLASS} />
+            </Link>
+          ))}
+        </nav>
+      </header>
+
       <aside className={cn(SIDEBAR_ASIDE_CLASS, "hidden md:flex")} style={{ width: SIDEBAR_WIDTH }}>
         <div className="flex h-full flex-col overflow-hidden">
-          <div className={cn(SHELL_HEADER_CLASS, "justify-center")}>{sidebarHeaderBrand}</div>
-
           <SidebarNavList
             activeAdminPath={activeAdminPath}
             activeNavId={activeNavId}
@@ -217,8 +262,8 @@ export function AppSidebarShell({
               href="/"
               onClick={() => setMobileOpen(false)}
             >
-              <GreetingButton as="div" className="h-8 w-8 shrink-0" />
-              <SidebarBrandText name="Eric Nichols" />
+              <GreetingButton as="div" className="size-9 shrink-0" />
+              <SidebarBrandText name={resume.name} />
             </Link>
             <button
               aria-label="Close menu"
@@ -240,38 +285,8 @@ export function AppSidebarShell({
         </div>
       </aside>
 
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <header
-          className={cn(
-            SHELL_HEADER_CLASS,
-            "sticky top-0 z-10 justify-between bg-background md:justify-end",
-          )}
-        >
-          <button
-            aria-expanded={mobileOpen}
-            aria-label="Open menu"
-            className="rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground md:hidden"
-            onClick={() => setMobileOpen(true)}
-            type="button"
-          >
-            <Menu className="size-5" />
-          </button>
-          <nav aria-label="Social links" className="flex items-center gap-2 md:ml-0">
-            {socialLinks.map(({ href, icon: Icon, label }) => (
-              <Link
-                aria-label={label}
-                className="flex h-9 items-center text-muted-foreground transition-colors hover:text-foreground"
-                href={href}
-                key={label}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <Icon className={SOCIAL_ICON_CLASS} />
-              </Link>
-            ))}
-          </nav>
-        </header>
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</div>
+      <div className="col-span-full flex min-h-0 min-w-0 flex-col overflow-y-auto md:col-span-1">
+        {children}
       </div>
     </div>
   );

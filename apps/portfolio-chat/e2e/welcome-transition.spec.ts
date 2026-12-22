@@ -39,7 +39,10 @@ test("welcome stays stable above later turns and never enters AI history", async
   await expectLatestTurnAtTop(page);
   await expect(welcome).toHaveCount(1);
   await expect(welcome).not.toBeInViewport();
-  const greeting = await welcome.getByRole("heading", { level: 1 }).innerText();
+  const greeting = welcome.locator("header");
+  const initialIntro = await greeting.innerText();
+  const identity = page.getByRole("banner");
+  await expect(identity.getByText("Senior Software Engineer")).toBeInViewport();
   await expect(page.getByPlaceholder(/type a message/i)).toBeFocused();
   expect(requests[0]!.map((message) => message.role)).toEqual(["user"]);
 
@@ -48,7 +51,8 @@ test("welcome stays stable above later turns and never enters AI history", async
   await expect(page.getByText("Response 2.", { exact: true })).toBeVisible();
   await expect(page.getByTestId("chat-turn")).toHaveCount(2);
   await expectLatestTurnAtTop(page);
-  await expect.poll(() => welcome.getByRole("heading", { level: 1 }).innerText()).toBe(greeting);
+  await expect.poll(() => greeting.innerText()).toBe(initialIntro);
+  await expect(identity.getByRole("heading", { name: "Eric Nichols" })).toBeInViewport();
   expect(requests[1]!.map((message) => message.role)).toEqual(["user", "assistant", "user"]);
 });
 

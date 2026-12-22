@@ -9,7 +9,7 @@ const prompts = [
   ["My experience", "What's your experience"],
 ] as const;
 
-for (const [width, height] of [[1280, 900], [375, 812], [640, 450]] as const) {
+for (const [width, height] of [[1280, 900], [375, 812], [320, 700], [640, 450]] as const) {
   test(`portfolio is readable by scrolling alone at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     let requests = 0;
@@ -24,17 +24,23 @@ for (const [width, height] of [[1280, 900], [375, 812], [640, 450]] as const) {
     const pills = footer.getByRole("region", { name: "Ask me more" }).getByRole("button");
     await expect(pills.first()).toBeInViewport({ ratio: 1 });
     const initialFooter = await footer.boundingBox();
-    await expect(welcome.getByText(resume.name, { exact: true })).toBeInViewport();
-    const title = page.getByRole("heading", { level: 1 });
-    await expect(title).toHaveAccessibleName("Senior Software Engineer");
-    await expect(title).toBeInViewport();
+    const header = page.getByRole("banner");
+    const name = header.getByRole("heading", { level: 1, name: resume.name });
+    const title = header.getByText(introduction.title, { exact: true });
+    const mark = header.getByText("EN", { exact: true }).filter({ visible: true });
+    await expect(mark).toBeInViewport({ ratio: 1 });
+    await expect(header.getByRole("link")).toHaveCount(3);
+    expect(await header.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    const initialHeader = await header.boundingBox();
+    expect(initialHeader?.height).toBe(64);
+    await expect(name).toBeInViewport({ ratio: 1 });
+    await expect(title).toBeInViewport({ ratio: 1 });
     await expect(welcome.locator("header p")).toBeVisible();
     await expect(welcome.locator("header p")).toHaveText([introduction.summary]);
     await expect(welcome.getByRole("heading", { level: 2 })).toHaveText([
-      "Projects", "Work experience",
+      introduction.focus.join(" · "), "Projects", "Work experience",
     ]);
     await expect(welcome.getByRole("heading", { level: 3 })).toHaveText([
-      introduction.focus.join(" · "),
       ...projects.map((project) => project.title),
       "Project 03", "Project 04",
       ...resume.experience.map((role) => `${role.title} • ${role.company}`),
@@ -59,6 +65,9 @@ for (const [width, height] of [[1280, 900], [375, 812], [640, 450]] as const) {
       await expect(entry).toContainText(role.title);
     }
     await log.evaluate((el) => { el.scrollTop = el.scrollHeight; });
+    expect(await header.boundingBox()).toEqual(initialHeader);
+    await expect(name).toBeInViewport({ ratio: 1 });
+    await expect(title).toBeInViewport({ ratio: 1 });
     expect(await footer.boundingBox()).toEqual(initialFooter);
     await expect(welcome.getByRole("region", { name: "Ask me more" })).toHaveCount(0);
     await expect(pills).toHaveText(prompts.map(([label]) => label));

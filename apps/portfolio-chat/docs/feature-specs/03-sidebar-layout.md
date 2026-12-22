@@ -14,15 +14,15 @@ As a visitor, I want quick section prompts from the sidebar and social links in 
 
 ### Layout shell
 
-- [x] **R1** — Root layout: `h-dvh` flex row — sidebar + main column (`collapsible-sidebar-layout.tsx`)
-- [x] **R2** — Main column: sticky header + flex child containing `<Chat />`. The header, rail and drawer share a 36px content row with 14px vertical and 20px horizontal padding (64px total height).
+- [x] **R1** — The full-height grid in `app-sidebar-shell.tsx` places the header above the sidebar and main column.
+- [x] **R2** — Keep the name and role visible above the scrolling chat. The sticky header has a 36px row with 14px vertical and 20px horizontal padding (64px total height). Below 360px, use 8px horizontal padding.
 - [x] **R3** — Page wiring: `app/page.tsx` wraps `PortfolioChatProvider` → `CollapsibleSidebarLayout`
 
 ### Desktop sidebar (`md:flex`)
 
 - [x] **R4** — Fixed rail width `5.5rem` (`SIDEBAR_WIDTH` in `constants.ts`); no expand/collapse toggle
 - [x] **R5** — Nav items show icon with label text stacked below
-- [x] **R6** — Brand row is logo-only (name + subtitle remain in the mobile drawer)
+- [x] **R6** — The desktop rail begins below the header. The mobile drawer retains its own brand row.
 - [x] **R7** — Nav list from `NAV_ITEMS` — each item sends a preset via `sendMessage({ text: message, files: [] })`
 
 | id | Label | Preset message |
@@ -44,9 +44,9 @@ As a visitor, I want quick section prompts from the sidebar and social links in 
 
 ### Brand & clear chat
 
-- [x] **R13** — `SidebarBrand`: logo (`GreetingButton`); desktop rail is logo-only; click/keyboard triggers `onClear` → `clearMessages()`
+- [x] **R13** — The desktop header uses `SidebarBrand` for the monogram. Clicking it or using the keyboard clears the conversation.
 - [x] **R14** — `aria-label="Clear chat and start fresh"`
-- [x] **R15** — Mobile drawer header uses the shared `PortfolioMark` via `GreetingButton` + "Eric Nichols" (clear via brand only on desktop sidebar)
+- [x] **R15** — Mobile drawer header uses the shared `PortfolioMark` via `GreetingButton` + "Eric Nichols" (clear via brand only in the desktop header)
 
 ### Header social links
 

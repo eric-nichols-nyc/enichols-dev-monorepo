@@ -15,13 +15,12 @@ A visitor who only scrolls can tell who Eric Nichols is, what he built, and wher
 
 ### 1. Introduction
 
-Show Eric’s name in bold above the main heading. Follow the heading with the three areas of focus and a first-person introduction. Keep each area of focus together when the line wraps.
+Keep Eric’s name as the page heading and his role directly beneath it in the sticky header, beside the EN monogram. The scrolling introduction begins with the three areas of focus, followed by the first-person summary. Keep each area of focus together when the line wraps.
 
-> **Eric Nichols**
->
-> # Senior Software Engineer
->
-> ### Frontend Architecture · AI Applications · Product Development
+> # Eric Nichols
+> Senior Software Engineer
+
+> ## Frontend Architecture · AI Applications · Product Development
 >
 > I build accessible, scalable web applications with 12 years of experience spanning enterprise platforms at IBM and AI-powered products.
 
@@ -73,7 +72,8 @@ Keep `app/page.tsx` as the entry point for `/`. Compose the landing page in the 
 | Component | Responsibility | Source |
 | --- | --- | --- |
 | `LandingPage` | Arrange the three sections and connect project selection to the existing overlay. | Existing chat layout and selection handler |
-| `Introduction` | Show Eric’s name, headline, focus areas and summary. | [Resume name](../../data/resume.ts) and [landing page copy](../../data/landing-page.ts) |
+| `AppSidebarShell` | Keep Eric’s name and title visible while scrolling. | [Resume name](../../data/resume.ts) and [landing page title](../../data/landing-page.ts) |
+| `Introduction` | Show focus areas and summary. | [Landing page copy](../../data/landing-page.ts) |
 | `Projects` | Show the same grid for the landing page, “Explore my work”, sidebar and typed project requests. | [Published projects](../../data/projects.ts) and [card summaries](../../data/landing-page.ts) |
 | `Experience` | Render the same connected timeline in the welcome and chat. | [Shared entries](../../data/experience.ts) with [resume roles and dates](../../data/resume.ts) |
 

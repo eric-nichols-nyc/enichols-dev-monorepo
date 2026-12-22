@@ -37,7 +37,7 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 ## Icons
 
 - `lucide-react` for sidebar and controls
-- Brand: static `en.` wordmark with pale-blue dot in `features/branding/components/portfolio-mark.tsx`; existing brand wrappers reuse it for desktop and mobile
+- Brand: blue EN monogram on a white circle in `features/branding/components/portfolio-mark.tsx`; existing brand wrappers reuse it for desktop and mobile
 - Favicons: V2 artwork at the existing light/dark icon URLs
 
 ## Landing page
