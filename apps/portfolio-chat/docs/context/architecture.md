@@ -43,7 +43,7 @@ app/api/chat/route.ts → features/ai-chat/api/post-chat.ts
 | `components/` | Shared `Projects` and `Experience` views for the welcome and chat replies, layout and project detail content |
 | `contexts/` | App-wide React context (`chat-context.tsx`) |
 | `lib/` | Portfolio tools and prompt definitions in `lib/ai/` |
-| `data/` | Static portfolio content (source of truth for tools) |
+| `data/` | Public portfolio content used in browser bundles and tools. Keep personal contact details out of these files. |
 | `hooks/` | Active sidebar section tracking in `use-active-nav-section.ts` |
 
 ## API
@@ -52,7 +52,7 @@ app/api/chat/route.ts → features/ai-chat/api/post-chat.ts
 
 The focused project Q&A uses the same endpoint with `projectId`. The server resolves a published project, validates bounded user/assistant text history, and loads only its full knowledge plus published facts. Project questions always use grounded text answers without portfolio display tools; pronouns and follow-up questions stay bound to the selected project. This independent in-memory session is aborted/discarded on detail-view close and does not mutate the main provider.
 
-Project and experience list requests emit `show_projects` and `show_experience` directly from local portfolio data. Sidebar, footer and typed requests share this path. Both lists work without a model call, including when the model stream is mocked.
+Questions about experience with a particular technology or employer use knowledge-backed answers. Project and experience list requests emit `show_projects` and `show_experience` directly from local portfolio data. Sidebar, footer and typed requests share this path. Both lists work without a model call, including when the model stream is mocked.
 
 The [Related Questions switch](../../features/ai-chat/related-questions.ts) pauses generation and display in the main conversation. It leaves the separate project Q&A and footer prompts intact.
 

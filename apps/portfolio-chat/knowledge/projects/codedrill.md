@@ -8,6 +8,7 @@ tags:
   - nestjs
   - monorepo
 categories:
+  - ai
   - web
   - education
 ---
@@ -15,7 +16,7 @@ categories:
 # Code Atlas
 
 ## Overview
-**Code Atlas** is a modern coding practice platform designed for developers seeking to enhance their coding skills through problem discovery, coding in an interactive workspace, validating code against sample tests, and tracking progress. The platform uses Next.js for the user interface and NestJS for its backend API.
+**Code Atlas** is a modern coding practice platform designed for developers seeking to enhance their coding skills through problem discovery, coding in an interactive workspace, validating code against sample tests, and tracking progress. Eric integrated an AI tutor that gives developers hints specific to the problem they are solving as they code. The platform uses Next.js for the user interface and NestJS for its backend API.
 
 ## Problem
 Many developers struggle to find effective platforms for practicing coding problems, tracking their performance, and receiving structured feedback. Existing solutions often lack features like comprehensive problem catalogs, user authentication, and interactive coding environments.

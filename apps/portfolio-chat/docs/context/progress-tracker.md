@@ -26,6 +26,8 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Completed
 
+- PR #39 review — Removed direct contact details from public data and the assistant profile. The header, metadata and About copy use the same professional title. Moved preview data out of the grid. AI questions now load the Code Atlas tutor overview and the AI skills section. Specific experience questions use grounded answers while list requests still show the timeline. The mobile drawer uses a focus-managed dialog. TypeScript, production build, 208 unit tests and 33 Chrome tests passed. Verified the homepage HTML and loaded scripts in production and development contain neither previous contact value.
+
 - Pre-merge cleanup — Removed two unused hooks, four AI re-export files and ten unreferenced images. Moved the About mode test alongside the other AI chat tests. Kept the Playwright report and Obsidian vault local. Consolidated Project Agent requirements in the [Project Publisher PRD](../feature-specs/project-publisher/PRD.md), preserving the current REST and typed pipeline decisions. TypeScript, production build, 195 unit tests and 32 Chrome tests passed.
 
 - Chat UI cleanup, second pass — Replaced the local icon collection with a direct Lucide import for the assistant status. Removed unused experience expansion callbacks, the detail view for roles and the empty overlay placeholder. Project selection now controls the overlay. TypeScript, production build, 195 unit tests and 32 Chrome tests passed, including sidebar and footer timeline checks. Local development returned HTTP 200.

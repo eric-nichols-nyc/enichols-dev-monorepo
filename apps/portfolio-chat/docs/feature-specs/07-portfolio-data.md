@@ -16,9 +16,9 @@ As Eric, I update facts in one place so chat tools and components stay aligned; 
 
 | File | Export | Consumers |
 |------|--------|-----------|
-| `data/resume.ts` | `resume` — name, title, summary, skills, raw experience bullets | `data/about.ts` (source facts) |
+| `data/resume.ts` | `resume` — public name, title, summary, skills and employment history | Header, metadata, About copy and timeline |
 | `data/about.ts` | `about` — title, `paragraphs[]` (first-person narrative) | `show_about` tool, mock stream, `About` UI |
-| `data/portfolio-intro.ts` | `introduction` and `projectSummaries` | `AppSidebarShell`, `Introduction` and the shared `Projects` grid |
+| `data/portfolio-intro.ts` | `introduction`, `projectSummaries` and `projectPreviews` | `Introduction` and the shared `Projects` grid |
 | `data/experience.ts` | `ExperienceEntry[]` combining resume roles and dates with short summaries and technologies | Portfolio intro, `show_experience` tool, `Experience` timeline |
 | `data/projects.ts` | `Project[]` (sorted, filtered `published`) | `show_projects` tool, `Projects` / `FeaturedProject` |
 | `data/tech.json` | Categories → tech entries | `show_tech_stack` tool, `TechStack` UI |
@@ -38,7 +38,7 @@ Current published portfolio: **Trellix** and **Code Atlas**. Other entries are u
 
 ### Editorial workflow (manual today)
 
-1. Edit `data/resume.ts` for employment facts and highlights
+1. Edit `data/resume.ts` for the public title and employment facts. Keep historical titles tied to the relevant roles.
 2. Refresh `data/about.ts` intro variants (`aboutIntroVariants`) for chat intro tone—keep each variant under ~150 words
 3. Align `knowledge/candidate/candidate-profile.md` summary with the same facts for grounded Q&A
 4. Add/update `data/projects.ts` entries (`published: true` to surface)
@@ -63,9 +63,12 @@ Current published portfolio: **Trellix** and **Code Atlas**. Other entries are u
 
 ## Invariants
 
-- Do not duplicate project lists inside components—always import from `data/projects`.
+- The browser loads `data/resume.ts`. Keep personal phone numbers and email addresses out of this module and the assistant’s candidate profile. Use the public social links for contact. The [profile tests](../../__tests__/features/ai-chat/public-profile.test.ts) check both sources.
+- Use `resume.title` for the header, metadata and every About variant. Keep the candidate knowledge summary in sync.
+- Load published projects from `data/projects.ts`. Keep the AI category aligned with each knowledge file. Code Atlas includes the AI tutor. Trellix is a web project.
+- Store coming-soon previews separately in `data/portfolio-intro.ts` so they stay out of project routing and tool output.
 - When changing `ExperienceEntry`, verify the `show_experience` output, `message.tsx` and shared `Experience` timeline.
-- Keep images referenced by `Project.image` and `gallery`, including unpublished projects. Preview cards in `components/projects.tsx` also reference assets under `public/images/`.
+- Keep images referenced by `Project.image` and `gallery`, including unpublished projects. Preview cards in `data/portfolio-intro.ts` also reference assets under `public/images/`.
 
 ## Acceptance criteria
 

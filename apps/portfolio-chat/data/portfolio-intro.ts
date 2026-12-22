@@ -1,9 +1,21 @@
 export const introduction = {
-  title: "Senior Software Engineer",
   focus: ["Frontend Architecture", "AI Applications", "Product Development"],
   summary:
     "I build accessible, scalable web applications with 12 years of experience spanning enterprise platforms at IBM and AI-powered products.",
 };
+
+// Preview slots stay out of the published portfolio and chat knowledge.
+type ProjectPreview = { title: string } & (
+  | { image: string }
+  | { icon: "vote" }
+);
+
+export const projectPreviews: ProjectPreview[] = [
+  { title: "Technical Architecture & Spec Generator", image: "/images/spec-studio.jpg" },
+  { title: "GitHub Portfolio & Repo Manager", image: "/images/repo-manager.jpg" },
+  { title: "VoteMate", icon: "vote" },
+  { title: "Deep-Dive Product & Review Fact-Checker", image: "/images/image_7585c848.jpg" },
+];
 
 type Summary = {
   contribution: string;

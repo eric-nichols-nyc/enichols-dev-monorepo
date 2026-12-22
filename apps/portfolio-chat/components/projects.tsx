@@ -4,7 +4,7 @@ import { Badge } from "@repo/design-system/components/ui/badge";
 import { Maximize2, Vote } from "lucide-react";
 import Image from "next/image";
 import { useId } from "react";
-import { projectSummaries } from "@/data/portfolio-intro";
+import { projectPreviews, projectSummaries } from "@/data/portfolio-intro";
 import type { Project } from "@/data/projects";
 
 type ProjectsProps = {
@@ -12,13 +12,7 @@ type ProjectsProps = {
   onProjectSelect: (project: Project) => void;
 };
 
-// Preview slots stay out of the published portfolio and chat knowledge.
-const placeholders = [
-  { title: "Technical Architecture & Spec Generator", image: "/images/spec-studio.jpg" },
-  { title: "GitHub Portfolio & Repo Manager", image: "/images/repo-manager.jpg" },
-  { title: "VoteMate", icon: Vote },
-  { title: "Deep-Dive Product & Review Fact-Checker", image: "/images/image_7585c848.jpg" },
-];
+const previewIcons = { vote: Vote };
 
 const cardClass = "relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card";
 const cardTitleClass = "text-balance text-base font-semibold";
@@ -88,24 +82,27 @@ export function Projects({ projects, onProjectSelect }: ProjectsProps) {
             </article>
           );
         })}
-        {placeholders.map(({ title, image, icon: Icon }) => (
-          <article className={cardClass} key={title}>
-            {Icon ? (
-              <div
-                aria-hidden="true"
-                className="grid aspect-video place-items-center bg-secondary bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px] bg-center"
-              >
-                <Icon className="size-14 text-primary/70" strokeWidth={1.25} />
+        {projectPreviews.map((preview) => {
+          const Icon = "icon" in preview ? previewIcons[preview.icon] : null;
+          return (
+            <article className={cardClass} key={preview.title}>
+              {"image" in preview ? (
+                <ProjectThumbnail src={preview.image} />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="grid aspect-video place-items-center bg-secondary bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[16px_16px] bg-center"
+                >
+                  {Icon && <Icon className="size-14 text-primary/70" strokeWidth={1.25} />}
+                </div>
+              )}
+              <div className="flex flex-1 flex-col p-4">
+                <h3 className={cardTitleClass}>{preview.title}</h3>
+                <p className="mt-auto pt-1.5 text-[13px] leading-5 text-muted-foreground">Coming soon</p>
               </div>
-            ) : (
-              <ProjectThumbnail src={image} />
-            )}
-            <div className="flex flex-1 flex-col p-4">
-              <h3 className={cardTitleClass}>{title}</h3>
-              <p className="mt-auto pt-1.5 text-[13px] leading-5 text-muted-foreground">Coming soon</p>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

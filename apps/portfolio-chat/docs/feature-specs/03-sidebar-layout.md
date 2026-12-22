@@ -38,9 +38,9 @@ As a visitor, I want quick section prompts from the sidebar and social links in 
 
 ### Mobile (`md:hidden`)
 
-- [x] **R10** — Hamburger in header opens fixed `w-64` drawer (`translateX` animation)
-- [x] **R11** — Backdrop overlay closes drawer on click
-- [x] **R12** — Close button in drawer; nav click calls `handleNavClick` and sets `mobileOpen` false
+- [x] **R10** — The header menu button opens a `w-64` drawer using the shared Dialog. Closed drawer controls stay out of the tab order.
+- [x] **R11** — Focus stays inside the open drawer. Escape, the backdrop and Close menu dismiss it and restore focus to Open menu.
+- [x] **R12** — Choosing a destination closes the drawer. Switching to the desktop layout also dismisses it.
 
 ### Brand & clear chat
 
@@ -83,7 +83,7 @@ app/page.tsx                       # Provider + layout mount
 ## Acceptance criteria
 
 - [x] Desktop rail shows icon + label stacked; nav sends correct presets
-- [x] Mobile menu opens/closes; nav closes drawer after click
+- [x] [Mobile keyboard tests](../../e2e/portfolio-intro.spec.ts) check tab order, focus containment, dismissal, focus restoration and resizing to desktop.
 - [x] Brand control clears chat session
 - [x] Social links open correct external profiles
 - [ ] R19 when migration scheduled

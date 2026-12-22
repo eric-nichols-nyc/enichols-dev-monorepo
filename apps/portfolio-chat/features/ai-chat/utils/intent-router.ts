@@ -39,13 +39,9 @@ const STATIC_TECH_STACK_PHRASES = [
   "show me your tech stack",
 ];
 
-const DISPLAY_EXPERIENCE_PHRASES = [
-  "show my work experience",
-  "show me your experience",
-  "what's your experience",
-  "work experience",
-  "career timeline",
-];
+// Match the whole request so a qualifier like "with React" gets a grounded answer.
+const EXPERIENCE_LIST_REQUEST =
+  /^(?:(?:show(?: me)?|list|what['’]s|what is|tell me about) )?(?:(?:my|your) )?(?:(?:work )?experience|career timeline)$/;
 
 const PROJECT_CHALLENGE_PHRASES = [
   "hardest",
@@ -85,6 +81,8 @@ const AI_EXPERIENCE_PHRASES = [
   "llm",
   "large language",
   "vercel ai",
+  "ai sdk",
+  "experience with ai",
   "gemini",
   "openai",
   "machine learning",
@@ -132,6 +130,7 @@ const CAREER_HINT_PHRASES = [
   "role",
   "company",
   "career",
+  "experience",
   "votemate",
   "ibm",
   "havas",
@@ -194,7 +193,8 @@ function matchDisplayIntent(normalized: string): PortfolioIntent | null {
     return "show_tech_stack";
   }
 
-  if (includesPhrase(normalized, DISPLAY_EXPERIENCE_PHRASES)) {
+  const request = normalized.replace(/^(?:(?:can|could) you )?(?:please )?/, "");
+  if (EXPERIENCE_LIST_REQUEST.test(request)) {
     return "show_experience";
   }
 
@@ -296,7 +296,7 @@ function buildSectionSlices(
 }
 
 function buildAiExperiencePaths(): string[] {
-  const paths = ["candidate/experience.md"];
+  const paths = ["candidate/experience.md", "candidate/tech-stack.md"];
 
   for (const projectId of AI_PROJECT_IDS) {
     paths.push(`projects/${projectId}.md`);
@@ -385,6 +385,8 @@ export function routeIntent(message: string): RoutingResult {
     intent = "ai_experience";
   } else if (includesPhrase(normalized, DESIGN_SYSTEM_PHRASES)) {
     intent = "design_system_experience";
+  } else if (/\bexperience (?:with|at|in|using|on|of)\b/.test(normalized)) {
+    intent = "general_question";
   } else if (includesPhrase(normalized, CANDIDATE_OVERVIEW_PHRASES)) {
     intent = "candidate_overview";
   } else if (isProjectShapedMessage(normalized)) {

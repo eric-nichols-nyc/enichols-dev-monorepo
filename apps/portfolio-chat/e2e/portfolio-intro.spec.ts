@@ -26,7 +26,7 @@ for (const [width, height] of [[1280, 900], [375, 812], [320, 700], [640, 450]] 
     const initialFooter = await footer.boundingBox();
     const header = page.getByRole("banner");
     const name = header.getByRole("heading", { level: 1, name: resume.name });
-    const title = header.getByText(introduction.title, { exact: true });
+    const title = header.getByText(resume.title, { exact: true });
     const mark = header.getByText("EN", { exact: true }).filter({ visible: true });
     await expect(mark).toBeInViewport({ ratio: 1 });
     await expect(header.getByRole("link")).toHaveCount(3);
@@ -207,4 +207,32 @@ test("the composer starts on one line, grows for a draft and shrinks again", asy
   expect((await input.boundingBox())!.height).toBeLessThanOrEqual(144);
   await input.clear();
   expect((await input.boundingBox())!.height).toBe(initialHeight);
+});
+
+test("the mobile menu contains focus only while open and restores it on dismissal", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Open menu" });
+  const drawer = page.getByRole("dialog", { name: "Navigation menu" });
+  const lastSocial = page.getByRole("link", { name: "LinkedIn" });
+  await lastSocial.focus();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Reset chat" })).toBeFocused();
+  await trigger.press("Enter");
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole("button", { name: "Close menu" })).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(drawer.getByRole("link").first()).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(drawer.locator(":focus")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(drawer).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await drawer.getByRole("button", { name: "Close menu" }).click();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.setViewportSize({ width: 1024, height: 812 });
+  await expect(drawer).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Navigation" })).toBeVisible();
 });

@@ -20,13 +20,13 @@ export const aboutIntroVariants: Record<AboutIntroVariant, string[]> = {
     `👋 I'm ${resume.name}, a ${resume.title} in ${resume.location}. ${currentRole} ${strengths} ${exploreCta}`,
   ],
   hello: [
-    `👋 Hey—I'm ${resume.name.split(" ")[0]}, a senior front-end developer based in ${resume.location}. ${currentRole} ${exploreCta}`,
+    `👋 Hey—I'm ${resume.name.split(" ")[0]}, a ${resume.title} based in ${resume.location}. ${currentRole} ${exploreCta}`,
   ],
   identity: [
     `I'm ${resume.name}—a ${resume.title} in ${resume.location} focused on React, TypeScript, and AI product work. Today I'm at ${voteMate?.company ?? "a product team"} on an AI civic engagement platform. I can walk you through my projects, how I work, or my experience if you'd like.`,
   ],
   background: [
-    `I'm ${resume.name}, a senior front-end developer with experience across agency, enterprise, and startup teams. I'm strongest in React ecosystems, design systems, and AI-first UX—${voteMate ? `now at ${voteMate.company}` : "currently in product engineering"}. For the full timeline, ask about my experience or projects.`,
+    `I'm ${resume.name}, a ${resume.title} with experience across agency, enterprise, and startup teams. I'm strongest in React ecosystems, design systems, and AI-first UX—${voteMate ? `now at ${voteMate.company}` : "currently in product engineering"}. For the full timeline, ask about my experience or projects.`,
   ],
 };
 

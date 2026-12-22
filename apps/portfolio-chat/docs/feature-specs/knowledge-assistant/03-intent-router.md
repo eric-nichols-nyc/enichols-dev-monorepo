@@ -91,7 +91,7 @@ Ground answers in `knowledge/candidate/*`.
 
 ### 3.3 Project intents
 
-Require a **resolved project slug** (`audiograph`, `ai-taskwizard`, `trellnode`, `github-codebase-copilot`). If slug resolution fails, router returns `general_question` with `clarificationNeeded: true` (see §5.4).
+Require a **resolved project slug** from a published project. Trellix uses `trellnode` and Code Atlas uses `codedrill`. If slug resolution fails, router returns `general_question` with `clarificationNeeded: true` (see §5.4).
 
 | Intent | Meaning |
 |--------|---------|
@@ -211,13 +211,13 @@ Apply to every user message before matching:
 
 #### Display intents (Tier 1)
 
-| Intent | Match when message contains (any) |
+| Intent | Matching rule |
 |--------|-----------------------------------|
 | `show_projects` | `show projects`, `show me your projects`, `show me some projects`, `show your projects`, `list your projects`, `what projects` |
 | `show_tech_stack` | `tech stack`, `show me your tech stack`, `what's your tech stack`, `what technologies do you use` |
-| `show_experience` | `show my work experience`, `show me your experience`, `work experience`, `career timeline` |
+| `show_experience` | Match a complete list request such as “Show my work experience”, “What’s your experience?” or “Show me your career timeline”. |
 
-**Note:** “What's your experience?” without “show” may match `candidate_overview` (Tier 5) or `show_experience` depending on exact phrase list—**prefer `show_experience`** when the message includes `show` or `timeline`; prefer **`candidate_overview`** for “tell me about yourself” / “who is eric” style phrasing.
+An experience question with a qualifier needs a grounded answer. “What’s your experience with the Vercel AI SDK?” selects `ai_experience`. “What’s your experience with design systems at IBM?” selects `design_system_experience`. Other specific experience questions use the relevant career and technology sources. The footer and sidebar presets still show the timeline locally.
 
 #### Project sub-intents (Tier 2 — requires resolved slug)
 
@@ -283,7 +283,7 @@ Paths are relative to `apps/portfolio-chat/knowledge/`. Section slices follow [0
 | `show_tech_stack` | `candidate/tech-stack.md` | Full file optional; UI from `data/tech.json` |
 | `show_experience` | `candidate/experience.md` | Full file optional; UI from `data/experience.ts` |
 | `candidate_overview` | `candidate/candidate-profile.md` | Full file |
-| `ai_experience` | `candidate/experience.md`, `candidate/tech-stack.md` (AI subsection), matching `projects/*.md` | Project files: **Overview** only; filter via `manifest.yaml` tags/categories (`ai`) |
+| `ai_experience` | `candidate/experience.md`, `candidate/tech-stack.md` (AI subsection), matching `projects/*.md` | Use the Overview of the first published project in portfolio order with category `ai` in `data/projects.ts`. |
 | `design_system_experience` | `candidate/experience.md` | IBM, Havas, Imagination sections; optional `projects/ai-taskwizard.md` Overview if cited in experience |
 | `project_overview` | `projects/{slug}.md` | Overview, Problem, Solution, Links |
 | `project_architecture` | `projects/{slug}.md` | Overview, Architecture, Tech Stack |
@@ -313,7 +313,7 @@ If no hint matches, load **`candidate/candidate-profile.md`** only as a safe def
 | Tell me about AudioGraph | `project_overview` | `projects/audiograph.md` |
 | How does AudioGraph collect data? | `project_architecture` | `projects/audiograph.md` |
 | What was the hardest part of AudioGraph? | `project_challenges` | `projects/audiograph.md` |
-| What AI projects have you built? | `ai_experience` | `candidate/experience.md`, `projects/ai-taskwizard.md`, `projects/github-codebase-copilot.md`, … |
+| What AI projects have you built? | `ai_experience` | `candidate/experience.md`, `candidate/tech-stack.md`, `projects/codedrill.md` (Code Atlas) |
 | Tell me about your design system work | `design_system_experience` | `candidate/experience.md` |
 
 ---

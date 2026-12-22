@@ -139,7 +139,7 @@ const projectsUnsorted: Project[] = [
     position: 1,
     title: "Trellix",
     tags: ["api", "fullstack", "NoSQL", "typescript"],
-    categories: ["ai"],
+    categories: ["web"],
     description:
       "Full-stack Kanban board for task and project management. Drag-and-drop boards with real-time updates. Node.js API with MongoDB for flexible NoSQL storage. RESTful API architecture with responsive React frontend.",
     shortDescription: "Kanban board with drag-and-drop UX.",
@@ -236,6 +236,7 @@ const projectsUnsorted: Project[] = [
       "monorepo",
     ],
     categories: [
+      "ai",
       "web",
       "education",
     ],

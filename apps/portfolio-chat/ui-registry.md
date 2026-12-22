@@ -53,7 +53,7 @@ File: `components/app-sidebar-shell.tsx`.
 | Active item | `bg-accent text-accent-foreground` |
 | Radius and spacing | `rounded-lg`; desktop rail `px-1 py-2 gap-1`, drawer `px-3 py-2 gap-3` |
 
-The 64px sticky header spans the desktop rail and chat. It pairs the monogram with Eric’s name and full title. Social links stay on the right. Phones put the menu button before the monogram.
+The 64px sticky header spans the desktop rail and chat. It pairs the monogram with Eric’s name and full title. Social links stay on the right. Phones put the menu button before the monogram. The shared Dialog keeps keyboard focus inside the open drawer and returns focus to the menu button on dismissal.
 
 ## Suggestion pills
 

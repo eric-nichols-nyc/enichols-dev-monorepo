@@ -1,10 +1,10 @@
+// This module is bundled in the browser. Keep it limited to public portfolio facts.
 export const resume = {
   name: "Eric Nichols",
-  title: "Senior Front-end / UI Developer",
+  title: "Senior Software Engineer",
   location: "New York, NY",
-  contact: "646-505-9007 | ebn646@gmail.com | LinkedIn | enichols.dev",
   summary:
-    "Senior front-end developer specializing in React, TypeScript, and Next.js, with a focus on AI-driven user experiences and scalable front-end architecture. I build high-quality, performant web applications with strong design consistency, backed by a solid understanding of backend systems, cloud integration, and AI technologies.",
+    "I specialize in React, TypeScript, and Next.js, with a focus on AI-driven user experiences and scalable front-end architecture. I build high-quality, performant web applications with strong design consistency, backed by a solid understanding of backend systems, cloud integration, and AI technologies.",
   skills: [
     "Front-end Development: HTML, CSS, JavaScript, TypeScript, React, Optimization, Next.js, Microfrontend architecture",
     "AI Integration: AI-first architecture, LLM API integration (OpenAI), Prompt engineering",

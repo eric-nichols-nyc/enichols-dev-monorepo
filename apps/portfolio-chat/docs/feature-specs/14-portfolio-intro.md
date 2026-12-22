@@ -28,7 +28,7 @@ Keep Eric’s name as the page heading and his role directly beneath it in the s
 
 ### 2. Projects
 
-Temporarily follow the published projects with four noninteractive “Coming soon” cards in both the portfolio intro and chat replies. Keep the previews outside the published project catalog.
+Temporarily follow the published projects with four noninteractive “Coming soon” cards in both the portfolio intro and chat replies. Keep the preview titles and image paths or icon keys in [projectPreviews](../../data/portfolio-intro.ts), separate from the published project catalog.
 
 Show the published projects in portfolio order. Each preview should answer three questions before anyone opens it. What does the product do? What did Eric build? Which technologies did he use? Use a full-bleed 16:9 thumbnail flush with the top and sides of the card. Overlay the expand icon in the top right. Use 16px between cards and 16px padding around the text only. Use an 18px Projects heading. Set the card title in 16px semibold with balanced wrapping, the description in 13px with a 20px line height and a two-line limit, and each technology in a pill matching Work experience. Let the description use the available width before wrapping. The whole card opens project details. Omit live and GitHub links from these previews.
 
@@ -37,7 +37,7 @@ Show the published projects in portfolio order. Each preview should answer three
 | Trellix | I built a drag-and-drop task board and its REST API. | React, TypeScript, Node.js, MongoDB |
 | Code Atlas | I integrated an AI tutor that gives hints as you code. | Next.js, TypeScript, NestJS |
 
-Make the AI contribution explicit in the visible summary. A visitor should be able to explain the tutor’s purpose and Eric’s role without opening Code Atlas or asking the assistant.
+Make the AI contribution explicit in the visible summary and the [Code Atlas Overview](../../knowledge/projects/codedrill.md#overview) used in AI answers. A visitor should be able to explain the tutor’s purpose and Eric’s role without opening Code Atlas or asking the assistant.
 
 ### 3. Work experience
 
@@ -74,7 +74,7 @@ The portfolio intro is the welcome view of the main chat at `/`. [Messages](../.
 | Component | Responsibility | Source |
 | --- | --- | --- |
 | `PortfolioIntro` | Group the introduction, projects and experience in one full-width section and forward project selection to `Chat`. | Existing chat layout and selection handler |
-| `AppSidebarShell` | Keep Eric’s name and title visible while scrolling. | [Resume name](../../data/resume.ts) and [portfolio intro title](../../data/portfolio-intro.ts) |
+| `AppSidebarShell` | Keep Eric’s name and title visible while scrolling. | [Public name and professional title](../../data/resume.ts) |
 | `Introduction` | Show focus areas and summary. | [Portfolio intro copy](../../data/portfolio-intro.ts) |
 | `Projects` | Show the same grid for the portfolio intro, “Explore my work”, sidebar and typed project requests. | [Published projects](../../data/projects.ts) and [card summaries](../../data/portfolio-intro.ts) |
 | `Experience` | Render the same connected timeline in the welcome and chat. | [Shared entries](../../data/experience.ts) with [resume roles and dates](../../data/resume.ts) |
