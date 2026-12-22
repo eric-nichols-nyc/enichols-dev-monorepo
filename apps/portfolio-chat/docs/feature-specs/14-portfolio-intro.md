@@ -17,7 +17,7 @@ A visitor who only scrolls can tell who Eric Nichols is, what he built, and wher
 
 ### 1. Introduction
 
-Keep Eric’s name as the page heading and his role directly beneath it in the sticky header, beside the EN monogram. Begin the scrolling introduction with a bold Manrope headline that fades from white to blue. Balance the lines on phones and keep the first-person summary at 16px.
+Keep Eric’s name as the page heading and his role directly beneath it in the sticky header, beside the `en.` wordmark. Begin the scrolling introduction with a bold Manrope headline that fades from white to blue. Balance the lines on phones and keep the first-person summary at 16px.
 
 > # Eric Nichols
 > Senior Software Engineer

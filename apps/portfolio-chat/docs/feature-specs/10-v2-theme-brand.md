@@ -4,12 +4,12 @@
 
 ## Goal
 
-Apply Portfolio Chat V2's navy surfaces, pale-blue accent and an EN monogram to the original app on port 3018. Keep the portfolio intro readable on desktop and mobile.
+Apply Portfolio Chat V2's navy surfaces, pale-blue accent and a lowercase `en.` wordmark to the original app on port 3018. Keep the portfolio intro readable on desktop and mobile.
 
 ## Requirements
 
 - Use V2's existing semantic color values. Use Manrope for headings and Geist for body text and controls across the app. Keep code in system monospace. Map the original app's sidebar and signal tokens to the same palette.
-- Use the blue EN monogram on a white circle in the sticky header and mobile drawer. Keep the existing favicons.
+- Use the lowercase `en.` wordmark in 29px Geist Black with a pale-blue period and transparent background in the sticky header and admin drawer. Keep the existing favicons.
 - Retain the desktop brand's clear-chat action and accessible name.
 - Keep the brand and [portfolio intro](./14-portfolio-intro.md) free of animated borders and glow.
 - Preserve chat, header navigation, the composer and project details.
@@ -22,7 +22,7 @@ Apply Portfolio Chat V2's navy surfaces, pale-blue accent and an EN monogram to 
 
 ## Acceptance and verification
 
-- [x] Original app displays the EN monogram and V2 palette with Manrope headings and Geist body text.
+- [x] Original app displays the `en.` wordmark and V2 palette with Manrope headings and Geist body text.
 - [x] The portfolio intro has no glow or animated border and reads clearly on desktop/mobile.
 - [x] Brand reset, local project browsing, and mobile navigation still work.
 - [x] Typecheck/build results and visual checks are recorded; existing external blockers are identified without expanding scope.

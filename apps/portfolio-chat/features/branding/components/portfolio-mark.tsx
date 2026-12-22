@@ -2,9 +2,9 @@ export function PortfolioMark() {
   return (
     <span
       aria-hidden="true"
-      className="inline-flex size-9 shrink-0 select-none items-center justify-center rounded-full bg-monogram font-heading text-[15px] font-extrabold leading-none tracking-tight text-monogram-foreground"
+      className="inline-block shrink-0 select-none font-sans text-[29px] font-black leading-none tracking-[-2px] text-foreground"
     >
-      EN
+      en<span className="text-primary">.</span>
     </span>
   );
 }

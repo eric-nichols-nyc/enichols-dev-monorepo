@@ -38,7 +38,7 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 ## Icons
 
 - Import UI icons directly from `lucide-react`. The assistant status uses a decorative 13px `SparklesIcon` beside its text label.
-- Brand: blue EN monogram on a white circle in `features/branding/components/portfolio-mark.tsx`; existing brand wrappers reuse it for desktop and mobile
+- Brand: lowercase `en.` in Geist Black with a pale-blue period in `features/branding/components/portfolio-mark.tsx`; existing brand wrappers reuse it for desktop and mobile
 - Favicons: V2 artwork at the existing light/dark icon URLs
 
 ## Portfolio intro in Chat UI

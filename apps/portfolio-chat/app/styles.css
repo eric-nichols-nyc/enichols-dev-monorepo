@@ -4,8 +4,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-monogram: var(--color-white);
-  --color-monogram-foreground: var(--color-blue-700);
   --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-heading: var(--font-manrope), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;

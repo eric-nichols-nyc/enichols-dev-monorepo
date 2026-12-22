@@ -26,8 +26,8 @@ File: `features/branding/components/portfolio-mark.tsx`.
 
 | Property | Class / pattern |
 | --- | --- |
-| Background | 36px white circle using `bg-monogram` |
-| Text | Blue EN in 15px extra-bold Manrope using `text-monogram-foreground` |
+| Background | Transparent |
+| Text | Lowercase `en.` in 29px Geist Black with a pale-blue period |
 | Accessibility | Mark is decorative; surrounding button/link supplies its accessible name |
 | Interaction | Desktop clear-chat button has a 44px target and visible ring focus; native keyboard activation |
 
@@ -43,9 +43,9 @@ The header and `GreetingButton` reuse this mark. No lightning icon, animated shi
 
 ## Sticky header navigation
 
-[PortfolioHeader](./features/chat-ui/components/portfolio-header.tsx) keeps the identity, Projects, About, Experience, Tech, GitHub, LinkedIn and the optional admin shortcut visible. The header is 64px high on desktop. Below 768px the four chat actions move to a second row for a total height of 96px. Use medium Geist text, a hover underline, a visible focus ring and the primary color with an underline for the active section.
+[PortfolioHeader](./features/chat-ui/components/portfolio-header.tsx) keeps the identity, Projects, About, Experience, Tech, GitHub, LinkedIn, Résumé and the optional admin shortcut visible. The upper-right icons show their labels in a shared tooltip below each control on hover and keyboard focus. The Résumé icon stays focusable with `aria-disabled` until the viewer is available. The optional admin shortcut stays beside it at every width. The header is 64px high on desktop. Below 768px the four chat actions move to a second row for a total height of 96px. Use medium Geist text, a hover underline, a visible focus ring and the primary color with an underline for the active section.
 
-The desktop EN mark clears the main conversation and preserves the draft. The phone mark is decorative. Project Q&A keeps its own Clear questions action.
+The desktop `en.` wordmark clears the main conversation and preserves the draft. The phone mark is decorative. Project Q&A keeps its own Clear questions action.
 
 The `chat-column` utility centers the conversation, alerts and footer controls. Its 720px maximum width increases to 820px at the 1280px breakpoint. Each project card gains 50px in the two-column layout.
 
@@ -61,7 +61,7 @@ File: `components/app-sidebar-shell.tsx`.
 | Active item | `bg-accent text-accent-foreground` |
 | Radius and spacing | `rounded-lg`; desktop rail `px-1 py-2 gap-1`, drawer `px-3 py-2 gap-3` |
 
-The admin header spans the desktop rail and form. It pairs the monogram with Eric’s name and full title. Social links stay on the right. Phones put the menu button before the monogram. The shared Dialog keeps keyboard focus inside the open drawer and returns focus to the menu button on dismissal.
+The admin header spans the desktop rail and form. It pairs the wordmark with Eric’s name and full title. Social links stay on the right. Phones put the menu button before the wordmark. The shared Dialog keeps keyboard focus inside the open drawer and returns focus to the menu button on dismissal.
 
 ## Suggestion pills
 

@@ -8,7 +8,7 @@
 
 ## Current Goal
 
-Review the intro and wider project previews on desktop and phone.
+Review the compact navigation and upper-right icons on desktop and phone.
 
 ## Refresh status · 2026-12-22
 
@@ -25,6 +25,10 @@ Review the intro and wider project previews on desktop and phone.
 These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- Sticky header — Added the Résumé icon beside GitHub and LinkedIn. All upper-right icons show tooltips below them on hover and focus. Escape dismisses the label. The admin shortcut stays on the first row. Résumé remains unavailable until the viewer ships. TypeScript, production build and 21 targeted Chrome checks passed.
+
+- Header wordmark — Restored the lowercase `en.` in 29px Geist Black with a pale-blue period and transparent background. Preserved the desktop clear-chat action. TypeScript and 20 Chrome checks passed.
 
 - Portfolio intro and header — Set “Frontend architecture & AI application” in extra-bold Manrope with a responsive white-to-blue gradient. Kept GitHub and LinkedIn in the header and About. Removed the standalone reset control and retained the existing desktop EN shortcut. TypeScript, production build, 208 unit tests and 38 Chrome checks passed, including the separate mock About stream.
 
@@ -182,10 +186,11 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## In Progress
 
-
 - AI follow-up release checks are paused while Related Questions is off in main chat.
 
 ## Next Up
+
+- Résumé viewer — Plan a separate overlay with a React PDF viewer. Enable the existing Résumé button to open the viewer. Offer Download inside the overlay.
 
 - Portfolio intro — Review the [reading order](../feature-specs/14-portfolio-intro.md) with a recruiter and an engineering manager.
 - Project details and welcome transition — Chrome checks passed for overlay restoration, questions, cancellation, turn placement and reset. A manual review of the motion and Q&A layout remains open.
@@ -200,7 +205,7 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Open Questions
 
-- Introduction — Should the introduction include a portrait? Where should resume and contact actions appear?
+- Introduction — Should the introduction include a portrait? Where should contact actions appear?
 
 - [TBD] Target hosting URL and analytics requirements
 - [TBD] Priority order for legacy → `features/` migration (chat-ui vs ai-chat first)

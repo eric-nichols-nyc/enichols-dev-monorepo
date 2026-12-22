@@ -27,12 +27,17 @@ for (const [width, height] of [[1280, 900], [375, 812], [320, 700], [640, 450]] 
     const header = page.getByRole("banner");
     const name = header.getByRole("heading", { level: 1, name: resume.name });
     const title = header.getByText(resume.title, { exact: true });
-    const mark = header.getByText("EN", { exact: true }).filter({ visible: true });
+    const mark = header.locator("span[aria-hidden=true]").filter({ hasText: /^en\.$/, visible: true });
     await expect(mark).toBeInViewport({ ratio: 1 });
+    await expect(mark).toHaveCSS("font-weight", "900");
     const socials = header.getByRole("navigation", { name: "Social links" });
     await expect(socials.getByRole("link")).toHaveCount(2);
     await expect(socials.getByRole("link", { name: "GitHub" })).toBeVisible();
     await expect(socials.getByRole("link", { name: "LinkedIn" })).toBeVisible();
+    const resumeButton = header.getByRole("button", { name: "Résumé", exact: true });
+    await expect(resumeButton).toBeInViewport({ ratio: 1 });
+    await expect(resumeButton).toBeDisabled();
+    await expect(resumeButton).toHaveText("");
     const portfolio = header.getByRole("navigation", { name: "Portfolio" });
     const buttons = portfolio.getByRole("button");
     await expect(buttons).toHaveText(["Projects", "About", "Experience", "Tech"]);
@@ -247,4 +252,29 @@ test("the admin mobile menu contains focus only while open and restores it on di
   await page.setViewportSize({ width: 1024, height: 812 });
   await expect(drawer).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "Navigation" })).toBeVisible();
+});
+
+test("header icons show labels below them on hover and keyboard focus", async ({ page }) => {
+  await page.goto("/");
+  const header = page.getByRole("banner");
+  const tooltip = page.getByRole("tooltip");
+  for (const icon of [
+    header.getByRole("link", { name: "GitHub" }),
+    header.getByRole("link", { name: "LinkedIn" }),
+    header.getByRole("button", { name: "Résumé" }),
+    ...await header.getByRole("link", { name: /Unlock admin|New project/ }).all(),
+  ]) {
+    const label = await icon.getAttribute("aria-label");
+    await icon.hover();
+    await expect(tooltip).toHaveText(label!);
+    const box = (await icon.boundingBox())!;
+    await expect.poll(async () => (await tooltip.boundingBox())?.y).toBeGreaterThan(box.y + box.height);
+    await page.mouse.move(box.x + box.width / 2, 2, { steps: 8 });
+    await expect(tooltip).toHaveCount(0);
+    await icon.focus();
+    await expect(tooltip).toHaveText(label!);
+    await page.keyboard.press("Escape");
+    await expect(tooltip).toHaveCount(0);
+    await expect(icon).toBeFocused();
+  }
 });

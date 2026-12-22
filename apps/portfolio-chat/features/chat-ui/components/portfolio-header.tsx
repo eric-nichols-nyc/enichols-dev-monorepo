@@ -1,7 +1,13 @@
 "use client";
 
+import type { ReactElement } from "react";
 import Link from "next/link";
-import { LockKeyhole, SquarePlus } from "lucide-react";
+import { FileText, LockKeyhole, SquarePlus } from "lucide-react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@repo/design-system/components/ui/tooltip";
 import { NAV_ITEMS, socialLinks } from "@/components/constants";
 import { SidebarBrand } from "@/components/sidebar-brand";
 import { usePortfolioChat } from "@/contexts/chat-context";
@@ -15,7 +21,18 @@ type PortfolioHeaderProps = {
 };
 
 const iconLinkClass =
-  "flex size-9 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
+  "flex size-9 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring max-[380px]:w-7 max-[350px]:w-6";
+
+function IconTooltip({ label, children }: { label: string; children: ReactElement }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger aria-label={label} asChild>{children}</TooltipTrigger>
+      <TooltipContent side="bottom" sideOffset={6} collisionPadding={8} hideWhenDetached>
+        {label}
+      </TooltipContent>
+    </Tooltip>
+  );
+}
 
 function HeaderLinks({ adminNavLink }: PortfolioHeaderProps) {
   const AdminIcon = adminNavLink?.href === "/admin/unlock" ? LockKeyhole : SquarePlus;
@@ -24,27 +41,33 @@ function HeaderLinks({ adminNavLink }: PortfolioHeaderProps) {
     <>
       <nav aria-label="Social links" className="flex">
         {socialLinks.map(({ href, icon: Icon, label }) => (
-          <Link
-            key={label}
-            aria-label={label}
-            className={iconLinkClass}
-            href={href}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <Icon aria-hidden="true" className="size-[18px]" />
-          </Link>
+          <IconTooltip key={label} label={label}>
+            <Link
+              className={iconLinkClass}
+              href={href}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <Icon aria-hidden="true" className="size-[18px]" />
+            </Link>
+          </IconTooltip>
         ))}
       </nav>
-      {adminNavLink && (
-        <Link
-          aria-label={adminNavLink.label}
-          className={iconLinkClass}
-          href={adminNavLink.href}
-          title={adminNavLink.label}
+      <IconTooltip label="Résumé">
+        <button
+          aria-disabled="true"
+          className={`${iconLinkClass} cursor-not-allowed`}
+          type="button"
         >
-          <AdminIcon aria-hidden="true" className="size-4" />
-        </Link>
+          <FileText aria-hidden="true" className="size-[18px]" />
+        </button>
+      </IconTooltip>
+      {adminNavLink && (
+        <IconTooltip label={adminNavLink.label}>
+          <Link className={iconLinkClass} href={adminNavLink.href}>
+            <AdminIcon aria-hidden="true" className="size-4" />
+          </Link>
+        </IconTooltip>
       )}
     </>
   );
@@ -55,7 +78,7 @@ export function PortfolioHeader({ adminNavLink }: PortfolioHeaderProps) {
   const activeId = useActiveNavSection(messages);
 
   return (
-    <header className="sticky top-0 z-10 grid shrink-0 grid-cols-[1fr_auto] items-center gap-y-1 bg-background px-5 pt-3 pb-1 shadow-[inset_0_-1px_0_var(--border)] max-[360px]:px-2 md:grid-cols-[1fr_auto_1fr] md:py-3.5">
+    <header className="sticky top-0 z-10 grid shrink-0 grid-cols-[1fr_auto] items-center gap-y-1 bg-background px-5 pt-3 pb-1 shadow-[inset_0_-1px_0_var(--border)] max-[380px]:px-2 md:grid-cols-[1fr_auto_1fr] md:py-3.5">
       <div className="flex min-w-0 items-center gap-2 max-[380px]:gap-1.5">
         <div className="hidden h-9 items-center md:flex">
           <SidebarBrand name={resume.name} onClear={clearMessages} showText={false} />
