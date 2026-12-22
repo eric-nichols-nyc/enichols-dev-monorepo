@@ -1,10 +1,10 @@
 "use client";
 
-import type { Project } from "@/data/projects";
-import { ExternalLink, Github } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ExternalLink, Github } from "lucide-react";
+import type { Project } from "@/data/projects";
+import { ProjectImage } from "@/features/project-discovery/components/project-image";
 
 type FeaturedProjectProps = {
   project: Project;
@@ -15,15 +15,11 @@ export function FeaturedProject({ project, afterOverview }: FeaturedProjectProps
   return (
     <article className="space-y-6">
       <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-muted">
-        <Image
+        <ProjectImage
           alt={project.title}
           className="object-cover"
-          fill
           sizes="800px"
-          src={
-            project.image ||
-            `https://placehold.co/800x450/1a1a1a/ffffff?text=${encodeURIComponent(project.title)}`
-          }
+          src={project.image}
         />
       </div>
       <div>

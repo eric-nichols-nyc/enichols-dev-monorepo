@@ -27,7 +27,6 @@ function projectLayout(section: Locator) {
       height: card.offsetHeight,
       image: card.querySelector("img")?.getAttribute("src"),
       thumbnailHeight: card.querySelector("img")?.offsetHeight,
-      technologies: Array.from(card.querySelectorAll('[data-slot="badge"]'), (badge) => badge.textContent),
     })),
   }));
 }
@@ -73,6 +72,7 @@ for (const [entry, width] of [
     await expect(thumbnail("Fact-Checker")).toHaveAttribute("src", /image_7585c848\.jpg/);
     await expect(result.getByRole("button")).toHaveCount(projects.length);
     await expect(result.getByRole("link")).toHaveCount(0);
+    await expect(result.locator('[data-slot="badge"], video')).toHaveCount(0);
     expect(await projectLayout(result)).toEqual(initial);
     expect(await (await response).text()).not.toContain("data-related");
     await expect(page.getByRole("alert").filter({ hasText: "couldn’t respond" })).toHaveCount(0);
@@ -91,3 +91,51 @@ for (const [entry, width] of [
     await expect(button).toBeFocused();
   });
 }
+
+test("remote thumbnails and failed images keep the same frame and open details", async ({ page }) => {
+  const remote = "https://example.ufs.sh/f/trellix.png";
+  const broken = "https://example.ufs.sh/f/missing.png";
+  const items = [
+    { ...projects[0]!, image: remote },
+    { ...projects[1]!, image: broken },
+  ];
+  // Stub the optimized image responses without requiring a live UploadThing account.
+  await page.route("**/_next/image?**", (route) => {
+    const src = new URL(route.request().url()).searchParams.get("url");
+    if (src === remote) return route.fulfill({ path: "public/images/trellix.png" });
+    if (src === broken) return route.fulfill({ status: 404 });
+    return route.continue();
+  });
+  let requests = 0;
+  await page.route("**/api/chat", (route) => {
+    requests++;
+    const parts = [
+      { type: "start", messageId: "projects-response" },
+      { type: "tool-input-available", toolCallId: "grid", toolName: "show_projects", input: {} },
+      { type: "tool-output-available", toolCallId: "grid", output: { projects: items } },
+      { type: "finish" },
+    ];
+    return route.fulfill({
+      contentType: "text/event-stream",
+      headers: { "x-vercel-ai-ui-message-stream": "v1" },
+      body: parts.map((part) => `data: ${JSON.stringify(part)}\n\n`).join("") + "data: [DONE]\n\n",
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Portfolio" }).getByRole("button", { name: "Projects" }).click();
+  const cards = page.getByTestId("chat-turn").getByRole("article");
+  const image = cards.first().locator("img");
+  await expect(image).toHaveAttribute("src", new RegExp(encodeURIComponent(remote)));
+  await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const fallback = cards.nth(1).locator('[data-slot="project-image-fallback"]');
+  await expect(fallback).toBeVisible();
+  const frame = await image.boundingBox();
+  expect(await fallback.boundingBox()).toMatchObject({ width: frame!.width, height: frame!.height });
+  await cards.nth(1).click({ position: { x: 40, y: 40 } });
+  const details = page.getByRole("dialog", { name: `${items[1]!.title} details` });
+  await expect(details.locator('[data-slot="project-image-fallback"]')).toBeVisible();
+  await expect(details.getByRole("heading", { name: "Tech Stack" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(cards.nth(1).getByRole("button")).toBeFocused();
+  expect(requests).toBe(1);
+});

@@ -1,11 +1,10 @@
 "use client";
 
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Maximize2, Vote } from "lucide-react";
-import Image from "next/image";
 import { useId } from "react";
 import { projectPreviews, projectSummaries } from "@/data/portfolio-intro";
 import type { Project } from "@/data/projects";
+import { ProjectImage } from "@/features/project-discovery/components/project-image";
 
 type ProjectsProps = {
   projects: Project[];
@@ -20,10 +19,9 @@ const cardTitleClass = "text-balance text-base font-semibold";
 function ProjectThumbnail({ src, expandable = false }: { src: string; expandable?: boolean }) {
   return (
     <div className="relative aspect-video bg-muted">
-      <Image
+      <ProjectImage
         alt=""
         className="object-cover object-top"
-        fill
         sizes="(min-width: 80rem) 384px, (min-width: 40rem) 334px, calc(100vw - 36px)"
         src={src}
       />
@@ -50,14 +48,13 @@ export function Projects({ projects, onProjectSelect }: ProjectsProps) {
       <div className="grid gap-4 sm:grid-cols-2">
         {projects.map((project) => {
           const summary = projectSummaries[project.id];
-          const skills = summary?.skills ?? project.tech ?? project.tags;
           return (
             <article
               className={`${cardClass} transition-colors hover:border-primary/60 focus-within:border-primary motion-reduce:transition-none`}
               key={project.id}
             >
               <ProjectThumbnail src={project.image} expandable />
-              <div className="flex flex-1 flex-col p-4">
+              <div className="space-y-1.5 p-4">
                 <h3 className={cardTitleClass}>
                   <button
                     aria-haspopup="dialog"
@@ -68,16 +65,9 @@ export function Projects({ projects, onProjectSelect }: ProjectsProps) {
                     {project.title}
                   </button>
                 </h3>
-                <p className="mt-1.5 line-clamp-2 text-pretty text-[13px] leading-5 text-secondary-foreground">
+                <p className="line-clamp-2 text-pretty text-[13px] leading-5 text-secondary-foreground">
                   {summary?.contribution ?? project.description}
                 </p>
-                <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
-                  {skills.map((skill) => (
-                    <Badge className="rounded-full font-normal" key={skill} variant="secondary">
-                      {skill}
-                    </Badge>
-                  ))}
-                </div>
               </div>
             </article>
           );

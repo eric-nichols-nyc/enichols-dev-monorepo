@@ -66,12 +66,16 @@ for (const [width, height] of [[1280, 900], [375, 812], [320, 700], [640, 450]] 
       "Deep-Dive Product & Review Fact-Checker",
       ...resume.experience.map((role) => `${role.title} • ${role.company}`),
     ]);
-    const tutor = welcome.getByText(/I integrated an AI tutor/);
+    const grid = welcome.getByRole("region", { name: "Projects" });
+    const tutor = grid.getByText(/AI tutor that gives hints/);
     await tutor.scrollIntoViewIfNeeded();
     await expect(tutor).toBeInViewport();
-    const codeAtlas = welcome.getByRole("article").filter({ hasText: "Code Atlas" });
-    await expect(codeAtlas.locator('[data-slot="badge"]')).toHaveText(["Next.js", "TypeScript", "NestJS"]);
+    await expect(grid.locator('[data-slot="badge"], video')).toHaveCount(0);
+    expect(await tutor.evaluate((el) => el.scrollHeight <= el.clientHeight)).toBe(true);
     const timeline = welcome.getByRole("region", { name: "Work experience" });
+    const voteMate = timeline.getByRole("listitem").filter({ hasText: "VoteMate" });
+    await expect(voteMate).toContainText("AI chatbot");
+    await expect(voteMate.locator('[data-slot="badge"]')).toHaveText(["React", "TypeScript", "Playwright", "GitHub Actions"]);
     await expect(timeline.getByRole("list")).toHaveCount(1);
     expect(await timeline.evaluate((section) =>
       Array.from(section.querySelectorAll("*")).some((el) =>
@@ -166,6 +170,11 @@ test("keyboard project details preserve focus, draft and reading position", asyn
 });
 
 test("portfolio intro cards open details from the thumbnail without external links", async ({ page }) => {
+  let requests = 0;
+  await page.route("**/api/chat", (route) => {
+    requests++;
+    return route.abort();
+  });
   await page.goto("/");
   const welcome = page.getByTestId("chat-welcome-message");
   for (const project of projects) {
@@ -183,10 +192,16 @@ test("portfolio intro cards open details from the thumbnail without external lin
     )).toBe(true);
     // The expand icon shares the card's single keyboard and pointer target.
     await card.click({ position: { x: box!.width - 28, y: 28 } });
-    await expect(page.getByRole("dialog", { name: `${project.title} details` })).toBeVisible();
+    const dialog = page.getByRole("dialog", { name: `${project.title} details` });
+    await expect(dialog).toBeVisible();
+    if (project.tech?.length) {
+      await expect(dialog.getByRole("heading", { name: "Tech Stack" })).toBeVisible();
+      await expect(dialog).toContainText(project.tech.join(" · "));
+    }
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
   }
+  expect(requests).toBe(0);
 });
 
 test("pills send their existing prompts once and remain disabled until ready", async ({ page }) => {

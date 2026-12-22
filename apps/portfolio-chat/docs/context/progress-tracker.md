@@ -4,11 +4,11 @@
 
 ## Current Phase
 
-[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · Sticky header navigation
+[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · [03 — Project Discovery](../feature-specs/16-project-discovery.md)
 
 ## Current Goal
 
-Review the decorative `en.` wordmark change for PR #41 before merging into `dev`.
+Review the [03a static cards](../feature-specs/16-project-discovery.md) before changing the expand indicator in 03b.
 
 ## Refresh status · 2026-12-22
 
@@ -16,7 +16,7 @@ Review the decorative `en.` wordmark change for PR #41 before merging into `dev`
 | --- | --- | --- |
 | Portfolio intro | Implemented | Review the IBM and AI summary and Résumé placement with a recruiter and an engineering manager |
 | Sticky header navigation | Implemented | Plan local navigation without chat requests |
-| Project discovery | Wider desktop grid implemented | Review the 820px chat layout at 1280px and above |
+| Project discovery | 03a implemented | Review the static cards and verify a live UploadThing asset when available |
 | Project details | Queued | Review Q&A placement after the passing overlay checks |
 | Work experience | Timeline implemented | Verify role descriptions and outcomes |
 | Chat interactions | Queued | Review feedback, interruption and reset |
@@ -25,6 +25,10 @@ Review the decorative `en.` wordmark change for PR #41 before merging into `dev`
 These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- Project Discovery 03a — Simplified the shared cards, preserved technology data in details and experience badges, and added a stable image fallback. TypeScript, production build, 217 Vitest tests and 40 Chrome tests passed, including mock streaming and an intercepted UploadThing image response. Reviewed 320, 390, 640, 768, 1280 and 1440px layouts. Live UploadThing delivery remains unverified pending an asset URL.
+
+- Sticky header navigation — PR #41 merged into `dev`. The Project Discovery branch starts at the merge commit `20f0a8d`.
 
 - Public header — Made `en.` decorative on desktop and mobile. Verified that it preserves messages, drafts, scroll position and streaming replies.
 
@@ -196,6 +200,8 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Next Up
 
+- Project Discovery — Review static cards before 03b (expand indicator) and 03c (video playback).
+
 - Chat request cancellation — Rapidly selecting About, Tech and Projects can leave a delayed Tech response under Projects. Cover consecutive interruptions in the shared chat provider even after portfolio navigation becomes local. Tracked separately from the wordmark change.
 
 - Résumé viewer — Plan a separate overlay with a React PDF viewer. Enable “View résumé ↗” below the intro summary to open the viewer. Offer Download inside the overlay.
@@ -212,6 +218,8 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 - Data quality: R8 schema tests, R9 link checker (07-portfolio-data)
 
 ## Open Questions
+
+- Project Discovery — Which published project and UploadThing assets should serve as the first real thumbnail and video examples?
 
 - Introduction — Should the introduction include a portrait? Where should contact actions appear?
 

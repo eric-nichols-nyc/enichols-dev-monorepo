@@ -26,12 +26,12 @@ type Summary = {
 export const projectSummaries: Partial<Record<string, Summary>> = {
   trellnode: {
     contribution:
-      "I built a drag-and-drop task board and its REST API.",
+      "I built a drag-and-drop task management app backed by a REST API.",
     skills: ["React", "TypeScript", "Node.js", "MongoDB"],
   },
   codedrill: {
     contribution:
-      "I integrated an AI tutor that gives hints as you code.",
+      "I built a coding platform with an AI tutor that gives hints as you practice.",
     skills: ["Next.js", "TypeScript", "NestJS"],
   },
 };

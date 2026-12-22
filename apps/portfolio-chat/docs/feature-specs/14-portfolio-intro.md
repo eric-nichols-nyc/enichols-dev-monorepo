@@ -30,16 +30,9 @@ Place **View résumé ↗** directly below the summary, before Projects. Align i
 
 ### 2. Projects
 
-Temporarily follow the published projects with four noninteractive “Coming soon” cards in both the portfolio intro and chat replies. Keep the preview titles and image paths or icon keys in [projectPreviews](../../data/portfolio-intro.ts), separate from the published project catalog.
+Place the shared [Project Discovery grid](./16-project-discovery.md) between the introduction and Work experience. Visitors should be able to identify a project’s purpose and Eric’s contribution by scrolling. Keep the AI tutor’s role and benefit visible on Code Atlas and consistent with its [knowledge entry](../../knowledge/projects/codedrill.md#overview).
 
-Show the published projects in portfolio order. Each preview should answer three questions before anyone opens it. What does the product do? What did Eric build? Which technologies did he use? Use a full-bleed 16:9 thumbnail flush with the top and sides of the card. Overlay the expand icon in the top right. Use 16px between cards and 16px padding around the text only. Use an 18px Projects heading. Set the card title in 16px semibold with balanced wrapping, the description in 13px with a 20px line height and a two-line limit, and each technology in a pill matching Work experience. Let the description use the available width before wrapping. The whole card opens project details. Omit live and GitHub links from these previews.
-
-| Project | Example of visible copy | Selected technologies |
-| --- | --- | --- |
-| Trellix | I built a drag-and-drop task board and its REST API. | React, TypeScript, Node.js, MongoDB |
-| Code Atlas | I integrated an AI tutor that gives hints as you code. | Next.js, TypeScript, NestJS |
-
-Make the AI contribution explicit in the visible summary and the [Code Atlas Overview](../../knowledge/projects/codedrill.md#overview) used in AI answers. A visitor should be able to explain the tutor’s purpose and Eric’s role without opening Code Atlas or asking the assistant.
+Project Discovery owns card content, dimensions, media, placeholder behavior and interaction. Keep the same grid in the intro and project replies. The [detail view](./13-project-detail-overlay.md) contains each project’s technology stack and external links.
 
 ### 3. Work experience
 
@@ -81,7 +74,7 @@ The portfolio intro is the welcome view of the main chat at `/`. [Messages](../.
 | `Projects` | Show the same grid for the portfolio intro, “Explore my work”, header and typed project requests. | [Published projects](../../data/projects.ts) and [card summaries](../../data/portfolio-intro.ts) |
 | `Experience` | Render the same connected timeline in the welcome and chat. | [Shared entries](../../data/experience.ts) with [resume roles and dates](../../data/resume.ts) |
 
-Use the existing theme and shared primitives. Keep approved copy in app data. If a new entry lacks a summary, use the project description or first resume highlight and existing technologies.
+Use the existing theme and shared primitives. Keep approved copy in app data. Use the first resume highlight and existing technologies for roles without a custom summary.
 
 **API** — No new endpoint. The existing `POST /api/chat` handles explicit questions and chat prompts only. Do not send the portfolio intro as synthetic messages or trigger portfolio tools on page load.
 
@@ -90,7 +83,7 @@ Use the existing theme and shared primitives. Keep approved copy in app data. If
 ## Acceptance criteria
 
 - [ ] On desktop and phone, a recruiter can name Eric’s role, identify a project, and find his most recent employer and dates by scrolling alone.
-- [ ] An engineering manager can describe one AI feature, Eric’s contribution, its benefit to the user, and two relevant technologies without clicking or typing.
+- [ ] By scrolling through the portfolio, an engineering manager can identify a concrete AI contribution, explain its benefit and recognize at least two relevant technical skills. The skills may appear in Work experience.
 - [x] With `/api/chat` blocked, the introduction, all published projects, and all roles remain readable in order. A fresh visit and scrolling issue zero chat requests.
 - [x] The large welcome cards are absent. Unpublished projects stay hidden. The last role remains readable above the composer at phone width and at 200% zoom.
 - [x] Keyboard users can open and close a project and resume reading at the same position. The first chat request contains only genuine conversation history. Reset returns to the top.
