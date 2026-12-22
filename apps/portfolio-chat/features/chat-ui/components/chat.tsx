@@ -1,31 +1,32 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { RotateCcwIcon } from "lucide-react";
 import {
   PromptInput,
   type PromptInputMessage,
   PromptInputSubmit,
   PromptInputTextarea,
 } from "@repo/design-system/components/ai-elements/prompt-input";
-import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
 import { usePortfolioChat } from "@/contexts/chat-context";
 import type { Project } from "@/data/projects";
 import { DetailOverlay } from "@/features/project-details/components/detail-overlay";
 import { ProjectDetail } from "@/features/project-details/components/project-detail";
+import type { AdminNavLink } from "@/features/project-publisher/lib/get-admin-nav-link";
+import { PortfolioHeader } from "@/features/chat-ui/components/portfolio-header";
 import { Suggestions } from "@/features/chat-ui/components/suggestions";
 import { Messages } from "@/features/chat-ui/components/messages";
 
 export type ChatProps = {
+  adminNavLink?: AdminNavLink | null;
   embedded?: boolean;
 };
 
-export function Chat({ embedded }: ChatProps) {
+export function Chat({ adminNavLink = null, embedded }: ChatProps) {
   const [text, setText] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const { clearMessages, error, messages, sendMessage, status } = usePortfolioChat();
+  const { error, messages, sendMessage, status } = usePortfolioChat();
 
   const handleSubmit = (message: PromptInputMessage) => {
     if (!message.text?.trim()) {
@@ -47,15 +48,9 @@ export function Chat({ embedded }: ChatProps) {
 
   const handleClose = () => setSelectedProject(null);
 
-  const handleReset = () => {
-    clearMessages();
-    setText("");
-    handleClose();
-  };
-
   return (
     <div
-      className={`overscroll-behavior-contain relative flex h-full min-h-0 flex-1 flex-col overflow-hidden ${embedded ? "bg-transparent" : "bg-muted/20"}`}
+      className={`overscroll-behavior-contain relative flex min-h-0 flex-col overflow-hidden ${embedded ? "h-full flex-1 bg-transparent" : "h-dvh bg-muted/20"}`}
     >
       {!embedded && (
         <DetailOverlay
@@ -66,21 +61,7 @@ export function Chat({ embedded }: ChatProps) {
           {selectedProject && <ProjectDetail project={selectedProject} />}
         </DetailOverlay>
       )}
-      {!embedded && (
-        <div className="flex shrink-0 justify-end px-4 py-3 lg:absolute lg:top-0 lg:right-0 lg:z-10">
-          <Button
-            aria-label="Reset chat"
-            className="min-h-[44px] min-w-[44px] touch-manipulation rounded-xl text-foreground shadow-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
-            onClick={handleReset}
-            size="icon"
-            title="Reset chat"
-            type="button"
-            variant="secondary"
-          >
-            <RotateCcwIcon aria-hidden="true" />
-          </Button>
-        </div>
-      )}
+      {!embedded && <PortfolioHeader adminNavLink={adminNavLink} />}
       <div
         className="chat-messages-container min-h-0 flex-1 overflow-hidden border-x border-b border-border"
         data-testid="chat-messages-container"
@@ -96,7 +77,7 @@ export function Chat({ embedded }: ChatProps) {
       </div>
 
       <footer className="sticky bottom-0 z-10 shrink-0 border-t border-border bg-app px-3 py-2.5">
-        <div className="mx-auto flex w-full max-w-[720px] flex-col gap-2">
+        <div className="chat-column flex flex-col gap-2">
           {!embedded && (
             <Suggestions
               disabled={status === "submitted" || status === "streaming"}

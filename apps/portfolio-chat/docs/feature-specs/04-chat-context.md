@@ -34,8 +34,8 @@ As a visitor, I want navigation and main chat to share a conversation, while pro
 
 ### Main conversation consumers
 
-- [x] **R6** — `CollapsibleSidebarLayout` — `sendMessage`, `clearMessages`
-- [x] **R7** — `Chat` — `messages`, `sendMessage`, `clearMessages` (top-right reset), `status`, `error`
+- [x] **R6** — `PortfolioHeader` — `messages`, `sendMessage`
+- [x] **R7** — `Chat` — `messages`, `sendMessage`, `status`, `error`
 - [x] **R8** — Project Q&A uses its own `useChat` and validated project context, without reading or mutating this provider
 
 ### Embedded chat mode
@@ -64,7 +64,7 @@ As a visitor, I want navigation and main chat to share a conversation, while pro
 ## Acceptance criteria
 
 - [x] Nav/suggestions/input share one `messages` array
-- [x] Clear from sidebar empties thread immediately
+- [x] The header wordmark leaves the thread and any streaming reply intact
 - [ ] Project Q&A/main-conversation isolation verified in browser (cases added, execution deferred)
 - [ ] R10–R12 per product priority
 

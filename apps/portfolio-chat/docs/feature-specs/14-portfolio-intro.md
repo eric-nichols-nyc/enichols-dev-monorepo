@@ -17,14 +17,16 @@ A visitor who only scrolls can tell who Eric Nichols is, what he built, and wher
 
 ### 1. Introduction
 
-Keep Eric’s name as the page heading and his role directly beneath it in the sticky header, beside the EN monogram. The scrolling introduction begins with the three areas of focus, followed by the first-person summary. Keep each area of focus together when the line wraps.
+Keep Eric’s name as the page heading and his role directly beneath it in the sticky header, beside the `en.` wordmark. Begin the scrolling introduction with a bold Manrope headline that fades from white to blue. Balance the lines on phones and keep the first-person summary at 16px.
 
 > # Eric Nichols
 > Senior Software Engineer
 
-> ## Frontend Architecture · AI Applications · Product Development
+> ## Frontend architecture & AI applications
 >
-> I build accessible, scalable web applications with 12 years of experience spanning enterprise platforms at IBM and AI-powered products.
+> I've spent 12 years building accessible web applications, from an enterprise platform serving 5,000+ marketers at IBM to AI-powered learning tools for developers.
+
+Place **View résumé ↗** directly below the summary, before Projects. Align it with the paragraph and use plain text with no border or background. Keep it disabled until the React PDF viewer is available. The viewer will offer the download action.
 
 ### 2. Projects
 
@@ -41,7 +43,7 @@ Make the AI contribution explicit in the visible summary and the [Code Atlas Ove
 
 ### 3. Work experience
 
-The portfolio intro, “My experience” pill and sidebar Experience action use the same [Experience component](../../components/experience.tsx) and entries. Show the full timeline at the width of the reading column, with no inner scroll area. Connect the date markers with a vertical line from the first dot to the last. Place dates beside the entry on desktop and above it on phones. Show roles in reverse chronological order with a title, company, concise contribution and technology badges. Use a verified outcome where one exists.
+The portfolio intro, “My experience” pill and header Experience action use the same [Experience component](../../components/experience.tsx) and entries. Show the full timeline at the width of the reading column, with no inner scroll area. Connect the date markers with a vertical line from the first dot to the last. Place dates beside the entry on desktop and above it on phones. Show roles in reverse chronological order with a title, company, concise contribution and technology badges. Use a verified outcome where one exists.
 
 **Example entry**
 
@@ -56,11 +58,11 @@ The [shared copy](../../data/portfolio-intro.ts) keeps project summaries short. 
 
 ## Interaction requirements
 
-- [x] R1 — Render all three sections on the first visit to `/` from local data. Browsing requires no sidebar selection, chat request, expansion, or model response.
+- [x] R1 — Render all three sections on the first visit to `/` from local data. Browsing requires no header selection, chat request, expansion, or model response.
 - [x] R2 — Use a single vertical reading path on phone and desktop. Keep the introduction, project summaries, and role summaries readable without nested scrolling, horizontal swiping, or text hidden behind the composer.
 - [x] R3 — Remove the [four welcome cards](./11-suggestion-prompt-cards.md). Keep the free-form chat input available throughout the page.
 - [x] R4 — A project can open the existing [detail view](./13-project-detail-overlay.md) directly. Closing it restores focus, reading position, and any unsent chat draft. The thumbnail and expand icon share the same action and keyboard focus target.
-- [x] R5 — Keep the portfolio intro above real conversation turns and outside message history. Preserve [turn placement and reset](./12-chat-welcome-transition.md). Reset returns to the introduction.
+- [x] R5 — Keep the portfolio intro above real conversation turns and outside message history. Preserve [turn placement](./12-chat-welcome-transition.md) and allow visitors to scroll back to the introduction.
 - [x] R6 — Use one page heading, section headings for Projects and Work experience, and descriptive headings for the entries. Preserve visible keyboard focus, logical tab order, contrast, zoom support, and reduced-motion behavior.
 
 ## Suggestion pills
@@ -74,16 +76,16 @@ The portfolio intro is the welcome view of the main chat at `/`. [Messages](../.
 | Component | Responsibility | Source |
 | --- | --- | --- |
 | `PortfolioIntro` | Group the introduction, projects and experience in one full-width section and forward project selection to `Chat`. | Existing chat layout and selection handler |
-| `AppSidebarShell` | Keep Eric’s name and title visible while scrolling. | [Public name and professional title](../../data/resume.ts) |
-| `Introduction` | Show focus areas and summary. | [Portfolio intro copy](../../data/portfolio-intro.ts) |
-| `Projects` | Show the same grid for the portfolio intro, “Explore my work”, sidebar and typed project requests. | [Published projects](../../data/projects.ts) and [card summaries](../../data/portfolio-intro.ts) |
+| `PortfolioHeader` | Keep Eric’s name and title visible while scrolling. | [Public name and professional title](../../data/resume.ts) |
+| `Introduction` | Show the headline and summary. | [Portfolio intro copy](../../data/portfolio-intro.ts) |
+| `Projects` | Show the same grid for the portfolio intro, “Explore my work”, header and typed project requests. | [Published projects](../../data/projects.ts) and [card summaries](../../data/portfolio-intro.ts) |
 | `Experience` | Render the same connected timeline in the welcome and chat. | [Shared entries](../../data/experience.ts) with [resume roles and dates](../../data/resume.ts) |
 
 Use the existing theme and shared primitives. Keep approved copy in app data. If a new entry lacks a summary, use the project description or first resume highlight and existing technologies.
 
 **API** — No new endpoint. The existing `POST /api/chat` handles explicit questions and chat prompts only. Do not send the portfolio intro as synthetic messages or trigger portfolio tools on page load.
 
-**Out of scope** — Sidebar redesign, new project detail layouts, changes to model behavior, and a separate skills section. The introduction, project summaries, and roles should demonstrate skills in context.
+**Out of scope** — Header navigation, new project detail layouts, changes to model behavior, and a separate skills section. The introduction, project summaries, and roles should demonstrate skills in context.
 
 ## Acceptance criteria
 
@@ -96,6 +98,6 @@ Use the existing theme and shared primitives. Keep approved copy in app data. If
 
 ## Verification
 
-[Portfolio intro checks](../../e2e/portfolio-intro.spec.ts) cover desktop, phone and a 640 × 450 viewport equivalent to a 1280 × 900 window at 200% zoom. They exercise browsing with chat blocked, full-width project thumbnails, focus and draft restoration, viewport resizing, reset, footer placement, multiline input and all three prompts. Project navigation tests scope chat results to real turns. The phone overlay test opens a project directly from the portfolio intro.
+[Portfolio intro checks](../../e2e/portfolio-intro.spec.ts) cover desktop, phone and a 640 × 450 viewport equivalent to a 1280 × 900 window at 200% zoom. They exercise browsing with chat blocked, full-width project thumbnails, focus and draft restoration, viewport resizing, wordmark behavior, footer placement, multiline input and all three prompts. Project navigation tests scope chat results to real turns. The phone overlay test opens a project directly from the portfolio intro.
 
 The two audience tasks above remain useful for a review with recruiters and engineering managers.

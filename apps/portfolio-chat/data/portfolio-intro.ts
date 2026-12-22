@@ -1,7 +1,7 @@
 export const introduction = {
-  focus: ["Frontend Architecture", "AI Applications", "Product Development"],
+  headline: "Frontend architecture & AI applications",
   summary:
-    "I build accessible, scalable web applications with 12 years of experience spanning enterprise platforms at IBM and AI-powered products.",
+    "I've spent 12 years building accessible web applications, from an enterprise platform serving 5,000+ marketers at IBM to AI-powered learning tools for developers.",
 };
 
 // Preview slots stay out of the published portfolio and chat knowledge.

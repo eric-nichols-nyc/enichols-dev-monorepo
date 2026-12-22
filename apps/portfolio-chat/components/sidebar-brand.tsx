@@ -1,6 +1,5 @@
 "use client";
 
-import { GreetingButton } from "./greeting-button";
 import { SIDEBAR_BRAND_SUBTITLE } from "./constants";
 
 type SidebarBrandTextProps = {
@@ -17,30 +16,5 @@ export function SidebarBrandText({
       <span className="block truncate font-semibold text-lg">{name}</span>
       <span className="block truncate text-muted-foreground text-xs">{subtitle}</span>
     </span>
-  );
-}
-
-type SidebarBrandProps = {
-  name: string;
-  onClear: () => void;
-  showText?: boolean;
-};
-
-export function SidebarBrand({ name, onClear, showText = true }: SidebarBrandProps) {
-  return (
-    <button
-      aria-label="Clear chat and start fresh"
-      className={
-        showText
-          ? "flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-none bg-transparent p-0 text-left"
-          : "flex size-11 cursor-pointer items-center justify-center rounded-md border-none bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4"
-      }
-      onClick={onClear}
-      tabIndex={0}
-      type="button"
-    >
-      <GreetingButton as="div" className="size-9 shrink-0" />
-      {showText ? <SidebarBrandText name={name} /> : null}
-    </button>
   );
 }

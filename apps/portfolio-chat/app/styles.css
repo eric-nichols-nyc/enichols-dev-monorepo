@@ -4,8 +4,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-monogram: var(--color-white);
-  --color-monogram-foreground: var(--color-blue-700);
   --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-heading: var(--font-manrope), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -92,6 +90,10 @@
   --sidebar-ring: var(--ring);
   /* Alias for existing `.bg-sidebar` utility */
   --sidebar-background: var(--sidebar);
+}
+
+@utility chat-column {
+  @apply mx-auto w-full max-w-[720px] xl:max-w-[820px];
 }
 
 @utility text-balance {

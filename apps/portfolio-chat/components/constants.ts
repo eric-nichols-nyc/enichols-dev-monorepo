@@ -3,7 +3,6 @@ import {
   Code2,
   FolderOpen,
   Github,
-  Instagram,
   Linkedin,
   User,
 } from "lucide-react";
@@ -41,11 +40,6 @@ export const socialLinks = [
     href: "https://github.com/eric-nichols-nyc",
     icon: Github,
     label: "GitHub",
-  },
-  {
-    href: "https://instagram.com/ebn646/",
-    icon: Instagram,
-    label: "Instagram",
   },
   {
     href: "https://www.linkedin.com/in/eric-nichols-ab509118/",

@@ -27,18 +27,36 @@ for (const [width, height] of [[1280, 900], [375, 812], [320, 700], [640, 450]] 
     const header = page.getByRole("banner");
     const name = header.getByRole("heading", { level: 1, name: resume.name });
     const title = header.getByText(resume.title, { exact: true });
-    const mark = header.getByText("EN", { exact: true }).filter({ visible: true });
+    const mark = header.locator("span[aria-hidden=true]").filter({ hasText: /^en\.$/, visible: true });
     await expect(mark).toBeInViewport({ ratio: 1 });
-    await expect(header.getByRole("link")).toHaveCount(3);
+    await expect(mark).toHaveCSS("font-weight", "900");
+    const socials = header.getByRole("navigation", { name: "Social links" });
+    await expect(socials.getByRole("link")).toHaveCount(2);
+    await expect(socials.getByRole("link", { name: "GitHub" })).toBeVisible();
+    await expect(socials.getByRole("link", { name: "LinkedIn" })).toBeVisible();
+    await expect(header.getByRole("button", { name: /résumé/i })).toHaveCount(0);
+    const portfolio = header.getByRole("navigation", { name: "Portfolio" });
+    const buttons = portfolio.getByRole("button");
+    await expect(buttons).toHaveText(["Projects", "About", "Experience", "Tech"]);
+    for (const button of await buttons.all()) await expect(button).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("aside")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Open menu" })).toHaveCount(0);
     expect(await header.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
     const initialHeader = await header.boundingBox();
-    expect(initialHeader?.height).toBe(64);
+    expect(initialHeader?.height).toBe(width >= 768 ? 64 : 96);
     await expect(name).toBeInViewport({ ratio: 1 });
     await expect(title).toBeInViewport({ ratio: 1 });
     await expect(welcome.locator("header p")).toBeVisible();
     await expect(welcome.locator("header p")).toHaveText([introduction.summary]);
+    const resumeButton = welcome.locator("header p + button");
+    await expect(resumeButton).toBeVisible();
+    await expect(resumeButton).toHaveText("View résumé ↗");
+    await expect(resumeButton).toHaveAccessibleName("View résumé");
+    await expect(resumeButton).toHaveCSS("border-top-width", "0px");
+    await expect(resumeButton).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(resumeButton).toBeDisabled();
     await expect(welcome.getByRole("heading", { level: 2 })).toHaveText([
-      introduction.focus.join(" · "), "Projects", "Work experience",
+      introduction.headline, "Projects", "Work experience",
     ]);
     await expect(welcome.getByRole("heading", { level: 3 })).toHaveText([
       ...projects.map((project) => project.title),
@@ -85,8 +103,11 @@ for (const [width, height] of [[1280, 900], [375, 812], [320, 700], [640, 450]] 
     await expect(pills.last()).toBeInViewport({ ratio: 1 });
     expect(await log.evaluate((el) => el.scrollTop)).toBe(position);
     expect(requests).toBe(0);
-    await page.getByRole("button", { name: "Reset chat" }).click();
-    await expect.poll(() => log.evaluate((el) => el.scrollTop)).toBe(0);
+    await expect(page.getByRole("button", { name: "Reset chat" })).toHaveCount(0);
+    await expect(header.getByRole("button", { name: "Clear chat and start fresh" })).toHaveCount(0);
+    await mark.click();
+    expect(await log.evaluate((el) => el.scrollTop)).toBe(position);
+    expect(requests).toBe(0);
   });
 }
 
@@ -209,15 +230,15 @@ test("the composer starts on one line, grows for a draft and shrinks again", asy
   expect((await input.boundingBox())!.height).toBe(initialHeight);
 });
 
-test("the mobile menu contains focus only while open and restores it on dismissal", async ({ page }) => {
+test("the admin mobile menu contains focus only while open and restores it on dismissal", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
+  const unlock = page.getByRole("link", { name: "Unlock admin" });
+  test.skip(!(await unlock.count()), "Admin shortcut requires an enabled development server");
+  await unlock.click();
+  await expect(page).toHaveURL(/\/admin\/unlock/);
   const trigger = page.getByRole("button", { name: "Open menu" });
   const drawer = page.getByRole("dialog", { name: "Navigation menu" });
-  const lastSocial = page.getByRole("link", { name: "LinkedIn" });
-  await lastSocial.focus();
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: "Reset chat" })).toBeFocused();
   await trigger.press("Enter");
   await expect(drawer).toBeVisible();
   await expect(drawer.getByRole("button", { name: "Close menu" })).toBeFocused();
@@ -235,4 +256,28 @@ test("the mobile menu contains focus only while open and restores it on dismissa
   await page.setViewportSize({ width: 1024, height: 812 });
   await expect(drawer).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "Navigation" })).toBeVisible();
+});
+
+test("header icons show labels below them on hover and keyboard focus", async ({ page }) => {
+  await page.goto("/");
+  const header = page.getByRole("banner");
+  const tooltip = page.getByRole("tooltip");
+  for (const icon of [
+    header.getByRole("link", { name: "GitHub" }),
+    header.getByRole("link", { name: "LinkedIn" }),
+    ...await header.getByRole("link", { name: /Unlock admin|New project/ }).all(),
+  ]) {
+    const label = await icon.getAttribute("aria-label");
+    await icon.hover();
+    await expect(tooltip).toHaveText(label!);
+    const box = (await icon.boundingBox())!;
+    await expect.poll(async () => (await tooltip.boundingBox())?.y).toBeGreaterThan(box.y + box.height);
+    await page.mouse.move(box.x + box.width / 2, 2, { steps: 8 });
+    await expect(tooltip).toHaveCount(0);
+    await icon.focus();
+    await expect(tooltip).toHaveText(label!);
+    await page.keyboard.press("Escape");
+    await expect(tooltip).toHaveCount(0);
+    await expect(icon).toBeFocused();
+  }
 });

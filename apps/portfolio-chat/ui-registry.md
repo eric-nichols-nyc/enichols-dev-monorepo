@@ -1,6 +1,6 @@
 # Portfolio Chat — UI registry
 
-Updated 2026-12-21. This record covers the theme, brand, portfolio intro, navigation, suggestion pills, conversation transition, project cards, and focused details/Q&A. Other legacy component patterns have not yet been registered.
+Updated 2026-12-22. This record covers the theme, brand, portfolio intro, navigation, suggestion pills, conversation transition, project cards, and focused details/Q&A. Other legacy component patterns have not yet been registered.
 
 ## Theme
 
@@ -26,10 +26,10 @@ File: `features/branding/components/portfolio-mark.tsx`.
 
 | Property | Class / pattern |
 | --- | --- |
-| Background | 36px white circle using `bg-monogram` |
-| Text | Blue EN in 15px extra-bold Manrope using `text-monogram-foreground` |
-| Accessibility | Mark is decorative; surrounding button/link supplies its accessible name |
-| Interaction | Desktop clear-chat button has a 44px target and visible ring focus; native keyboard activation |
+| Background | Transparent |
+| Text | Lowercase `en.` in 29px Geist Black with a pale-blue period |
+| Accessibility | The decorative mark is hidden from assistive technology. The admin home link has its own accessible name. |
+| Interaction | The public header mark has no click action or tab stop. |
 
 The header and `GreetingButton` reuse this mark. No lightning icon, animated shine, or glow. Favicons reuse the V2 SVG artwork at the existing public icon URLs.
 
@@ -37,11 +37,19 @@ The header and `GreetingButton` reuse this mark. No lightning icon, animated shi
 
 [Messages](features/chat-ui/components/messages/index.tsx) renders [PortfolioIntro](features/chat-ui/components/portfolio-intro/portfolio-intro.tsx) directly above conversation turns. The Welcome region stays mounted and outside message history.
 
-- `features/chat-ui/components/portfolio-intro/introduction.tsx` starts with the focus areas in 16px semibold blue type, growing to 18px on wider screens. The summary uses 16px type with 26px line height. The Projects heading uses 18px and Work experience uses 20px.
+- `features/chat-ui/components/portfolio-intro/introduction.tsx` leads with an extra-bold Manrope headline in a white-to-blue gradient. Use 24–28px on phones, 30px from 640px and 36px from 1280px. Forced colors use solid text. The summary uses 16px type with 26px line height. Place **View résumé ↗** below it without a background or border and keep it disabled until the viewer is available. The Projects heading uses 18px and Work experience uses 20px.
 - `components/projects.tsx` renders the same grid in the portfolio intro and in chat replies. Use one column on phones and two from the small breakpoint. The 16:9 image fills the top of the card. Place the expand icon in its upper right and use one native button for the whole card. Use 16px gaps and 16px padding around text only. Pair the 16px semibold title (24px line height, balanced wrapping) with a 13px description with 20px line height and a two-line limit. Use wrapping secondary badges for technologies, matching Work experience. Give each Projects heading a unique ID. Keep live and GitHub links in project details.
 - `components/experience.tsx` renders the same full-width timeline in the portfolio intro and in chat replies. Connected dots mark the date ranges. Each role and company share a heading, followed by a one-sentence contribution in 13px type with 20px line height, then technology badges. The timeline scrolls with the conversation and has no expand action.
 
-## Sidebar navigation
+## Sticky header navigation
+
+[PortfolioHeader](./features/chat-ui/components/portfolio-header.tsx) keeps the identity, Projects, About, Experience, Tech, GitHub, LinkedIn and the optional admin shortcut visible. The upper-right icons show their labels in a shared tooltip below each control on hover and keyboard focus. The optional admin shortcut stays beside LinkedIn at every width. The header is 64px high on desktop. Below 768px the four chat actions move to a second row for a total height of 96px. Use medium Geist text, a hover underline, a visible focus ring and the primary color with an underline for the active section.
+
+Project Q&A keeps its own Clear questions action.
+
+The `chat-column` utility centers the conversation, alerts and footer controls. Its 720px maximum width increases to 820px at the 1280px breakpoint. Each project card gains 50px in the two-column layout.
+
+## Admin sidebar navigation
 
 File: `components/app-sidebar-shell.tsx`.
 
@@ -53,7 +61,7 @@ File: `components/app-sidebar-shell.tsx`.
 | Active item | `bg-accent text-accent-foreground` |
 | Radius and spacing | `rounded-lg`; desktop rail `px-1 py-2 gap-1`, drawer `px-3 py-2 gap-3` |
 
-The 64px sticky header spans the desktop rail and chat. It pairs the monogram with Eric’s name and full title. Social links stay on the right. Phones put the menu button before the monogram. The shared Dialog keeps keyboard focus inside the open drawer and returns focus to the menu button on dismissal.
+The admin header spans the desktop rail and form. It pairs the wordmark with Eric’s name and full title. Social links stay on the right. Phones put the menu button before the wordmark. The shared Dialog keeps keyboard focus inside the open drawer and returns focus to the menu button on dismissal.
 
 ## Suggestion pills
 
@@ -79,22 +87,6 @@ The viewport owns scrolling and the content column owns the turn transform. Keep
 ## Assistant status
 
 [ThinkingMessage](features/chat-ui/components/thinking-message.tsx) uses the decorative 13px `SparklesIcon` from `lucide-react` in a 28px square. The adjacent Thinking or Thought label conveys the status.
-
-## Chat reset button
-
-File: `features/chat-ui/components/chat.tsx`.
-Last updated: 2026-10-16.
-
-| Property | Class / pattern |
-| --- | --- |
-| Primitive / surface | Shared `Button`, `variant="secondary"`, `size="icon"`; dark secondary background with `text-foreground` icon |
-| Radius / shadow | `rounded-xl`, `shadow-none` |
-| Accessible label | Icon-only; `aria-label="Reset chat"` and matching native hover title |
-| Icon | Decorative `RotateCcwIcon` |
-| Focus | `ring-2 ring-ring ring-offset-2 ring-offset-background` |
-| Motion | Color-only 150ms transition; reduced-motion transitions off |
-
-**Pattern notes:** Always visible at the right of the main chat's transparent top action row, outside message scrolling, with no divider beneath the row. On large screens this button sits in the right margin to leave more room for reading. Preserve its 44px minimum touch target. Clearing also stops the shared request and clears the local draft/detail selection. Project Q&A has its own local Clear questions action.
 
 ## Focused detail overlay and project questions
 

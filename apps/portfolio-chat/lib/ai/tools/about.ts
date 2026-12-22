@@ -5,7 +5,6 @@ import { selectAboutIntro } from "@/features/ai-chat/utils/select-about-intro";
 
 const ABOUT_SOCIAL_LINKS = [
   { href: "https://github.com/eric-nichols-nyc", label: "GitHub" },
-  { href: "https://instagram.com/ebn646/", label: "Instagram" },
   {
     href: "https://www.linkedin.com/in/eric-nichols-ab509118/",
     label: "LinkedIn",

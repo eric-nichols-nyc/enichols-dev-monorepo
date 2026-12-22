@@ -4,19 +4,19 @@
 
 ## Current Phase
 
-[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · Chat UI portfolio intro implemented
+[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · Sticky header navigation
 
 ## Current Goal
 
-Review the [portfolio intro](../feature-specs/14-portfolio-intro.md) reading order before the sidebar refresh.
+Review the decorative `en.` wordmark change for PR #41 before merging into `dev`.
 
-## Refresh status · 2026-12-21
+## Refresh status · 2026-12-22
 
 | Area | Status | Next checkpoint |
 | --- | --- | --- |
-| Portfolio intro | Implemented | Review the copy with a recruiter and an engineering manager |
-| Sidebar | Queued | Agree on shared labels and secondary destinations |
-| Project discovery | Shared grid implemented | Compare stacked and wider previews |
+| Portfolio intro | Implemented | Review the IBM and AI summary and Résumé placement with a recruiter and an engineering manager |
+| Sticky header navigation | Implemented | Plan local navigation without chat requests |
+| Project discovery | Wider desktop grid implemented | Review the 820px chat layout at 1280px and above |
 | Project details | Queued | Review Q&A placement after the passing overlay checks |
 | Work experience | Timeline implemented | Verify role descriptions and outcomes |
 | Chat interactions | Queued | Review feedback, interruption and reset |
@@ -25,6 +25,22 @@ Review the [portfolio intro](../feature-specs/14-portfolio-intro.md) reading ord
 These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- Public header — Made `en.` decorative on desktop and mobile. Verified that it preserves messages, drafts, scroll position and streaming replies.
+
+- Portfolio intro — Styled “View résumé ↗” as plain text without a background or border. TypeScript and all four responsive intro checks passed.
+
+- Portfolio intro — Changed the headline to “Frontend architecture & AI applications”, added the IBM audience size and AI learning tools to the summary, and moved Résumé from the sticky header to a disabled text button below the summary. TypeScript, production build, 208 unit tests and 21 targeted Chrome checks passed.
+
+- Sticky header — Added the Résumé icon beside GitHub and LinkedIn. All upper-right icons show tooltips below them on hover and focus. Escape dismisses the label. The admin shortcut stays on the first row. Résumé remains unavailable until the viewer ships. TypeScript, production build and 21 targeted Chrome checks passed.
+
+- Header wordmark — Restored the lowercase `en.` in 29px Geist Black with a pale-blue period and transparent background. Preserved the desktop clear-chat action. TypeScript and 20 Chrome checks passed.
+
+- Portfolio intro and header — Set “Frontend architecture & AI application” in extra-bold Manrope with a responsive white-to-blue gradient. Kept GitHub and LinkedIn in the header and About. Removed the standalone reset control and retained the existing desktop EN shortcut. TypeScript, production build, 208 unit tests and 38 Chrome checks passed, including the separate mock About stream.
+
+- Chat width — Raised the shared maximum from 720px to 820px on screens at least 1280px wide. Each desktop project card grows from 336px to 386px. Updated thumbnail sizes and removed the stale sidebar reference from error recovery. TypeScript, production build and 20 targeted Chrome tests passed.
+
+- [Sticky header navigation](../feature-specs/15-sticky-header-navigation.md) — Replaced the public rail and mobile drawer with four text buttons that send the original presets and preserve drafts. Moved Reset chat and the conditional admin shortcut beside the social links. Admin routes retain their sidebar. TypeScript, production build, 208 unit tests and 37 Chrome tests passed, including a separate About check with a mock stream. Verified header sizing and overflow from 320px to 1280px.
 
 - PR #39 review — Removed direct contact details from public data and the assistant profile. The header, metadata and About copy use the same professional title. Moved preview data out of the grid. AI questions now load the Code Atlas tutor overview and the AI skills section. Specific experience questions use grounded answers while list requests still show the timeline. The mobile drawer uses a focus-managed dialog. TypeScript, production build, 208 unit tests and 33 Chrome tests passed. Verified the homepage HTML and loaded scripts in production and development contain neither previous contact value.
 
@@ -180,7 +196,11 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Next Up
 
-- Sidebar — Align labels and secondary destinations after the portfolio intro review.
+- Chat request cancellation — Rapidly selecting About, Tech and Projects can leave a delayed Tech response under Projects. Cover consecutive interruptions in the shared chat provider even after portfolio navigation becomes local. Tracked separately from the wordmark change.
+
+- Résumé viewer — Plan a separate overlay with a React PDF viewer. Enable “View résumé ↗” below the intro summary to open the viewer. Offer Download inside the overlay.
+
+- Portfolio intro — Review the [reading order](../feature-specs/14-portfolio-intro.md) with a recruiter and an engineering manager.
 - Project details and welcome transition — Chrome checks passed for overlay restoration, questions, cancellation, turn placement and reset. A manual review of the motion and Q&A layout remains open.
 - Portfolio Chat V2 — Review the working Chat studio app on 3019; hosting/deployment can follow when requested. This original app retains its existing UI and default follow-up flag.
 - AI follow-up questions — Resolve production-check blockers with separately authorized shared-package work before broad rollout; evaluate latency and question quality during rollout.
@@ -193,7 +213,7 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Open Questions
 
-- Introduction — Should the introduction include a portrait? Where should resume and contact actions appear?
+- Introduction — Should the introduction include a portrait? Where should contact actions appear?
 
 - [TBD] Target hosting URL and analytics requirements
 - [TBD] Priority order for legacy → `features/` migration (chat-ui vs ai-chat first)

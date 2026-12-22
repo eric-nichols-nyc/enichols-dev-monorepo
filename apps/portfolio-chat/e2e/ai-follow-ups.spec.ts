@@ -72,7 +72,7 @@ for (const scenario of [
       await page.route("**/api/chat", (route) => route.continue({ url: fixture.url }));
       await page.clock.install();
       await page.goto("/");
-      await page.locator("nav[aria-label=Navigation]:visible").getByRole("button", { name: scenario.topic, exact: true }).click();
+      await page.getByRole("navigation", { name: "Portfolio" }).getByRole("button", { name: scenario.topic, exact: true }).click();
       const turn = page.getByTestId("chat-turn").last();
       if (scenario.topic === "About") {
         await expect(turn.getByText(/I build accessible React interfaces/)).toBeVisible();
@@ -94,15 +94,11 @@ for (const scenario of [
   });
 }
 
-test("content appears before delayed follow-ups and clearing chat cancels pending output", async ({ page }) => {
-  let disconnected = false;
+test("clicking the wordmark leaves a streaming reply intact", async ({ page }) => {
+  let pending!: ServerResponse;
   const fixture = await streamServer((response) => {
+    pending = response;
     text(response, "The main answer is already available.");
-    const timer = setTimeout(() => {
-      questions(response, ["How have you used React?"]);
-      finish(response);
-    }, 2_000);
-    response.on("close", () => { disconnected = true; clearTimeout(timer); });
   });
   try {
     await page.route("**/api/chat", (route) => route.continue({ url: fixture.url }));
@@ -112,10 +108,15 @@ test("content appears before delayed follow-ups and clearing chat cancels pendin
     await input.press("Enter");
     await expect(page.getByText("The main answer is already available.", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Related Questions" })).toHaveCount(0);
-    await page.getByRole("button", { name: "Clear chat and start fresh" }).click();
-    await expect(page.getByTestId("chat-welcome-message")).toBeInViewport();
-    await expect(page.getByTestId("chat-turn")).toHaveCount(0);
-    await expect.poll(() => disconnected).toBe(true);
+    await page.getByRole("banner").getByText("en.", { exact: true }).click();
+    text(pending, "The reply finished.");
+    questions(pending, ["How have you used React?"]);
+    finish(pending);
+    const turn = page.getByTestId("chat-turn");
+    await expect(turn).toHaveCount(1);
+    await expect(turn).toContainText("The main answer is already available.");
+    await expect(turn).toContainText("The reply finished.");
+    expect(fixture.requests).toEqual(["Tell me about yourself"]);
     await expect(page.getByRole("button", { name: "How have you used React?", exact: true })).toHaveCount(0);
   } finally { await fixture.close(); }
 });

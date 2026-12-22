@@ -20,7 +20,8 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 
 | Pattern | Location | Notes |
 |---------|----------|-------|
-| Collapsible sidebar | `components/collapsible-sidebar-layout.tsx` | Desktop icon rail (label under icon) + mobile drawer |
+| [Sticky header](../feature-specs/15-sticky-header-navigation.md) | `features/chat-ui/components/portfolio-header.tsx` | Four chat actions in one row with the identity on desktop and a second row on phones |
+| Admin sidebar | `components/app-sidebar-shell.tsx` | Desktop icon rail and mobile drawer on admin routes |
 | Chat column | `features/chat-ui/components/chat.tsx` | Input, messages and selected project |
 | Message stream | `features/chat-ui/components/messages/`, `features/chat-ui/components/message.tsx` | Portfolio intro, turns, tool and text parts |
 | Detail overlay | `features/project-details/components/detail-overlay.tsx` | Stable fullscreen shared Dialog; one scrollable content column and Back to chat |
@@ -37,7 +38,7 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 ## Icons
 
 - Import UI icons directly from `lucide-react`. The assistant status uses a decorative 13px `SparklesIcon` beside its text label.
-- Brand: blue EN monogram on a white circle in `features/branding/components/portfolio-mark.tsx`; existing brand wrappers reuse it for desktop and mobile
+- Brand: lowercase `en.` in Geist Black with a pale-blue period in `features/branding/components/portfolio-mark.tsx`; existing brand wrappers reuse it for desktop and mobile
 - Favicons: V2 artwork at the existing light/dark icon URLs
 
 ## Portfolio intro in Chat UI
@@ -48,7 +49,7 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 
 ## Accessibility
 
-- Semantic HTML in chat and sidebar
+- Semantic HTML in chat, header and admin sidebar
 - Keyboard: focusable controls for nav, submit, clear
 - [TBD] Full audit checklist for WCAG targets
 

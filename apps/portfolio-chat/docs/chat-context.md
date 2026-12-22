@@ -4,15 +4,15 @@ This document explains how chat state is shared across the portfolio chat applic
 
 ## Overview
 
-Chat state (messages, status, errors) lives in React Context via `PortfolioChatProvider` and is consumed through the `usePortfolioChat` hook. This allows components like the sidebar and the main chat area to share the same chat session without prop drilling.
+Chat state (messages, status, errors) lives in React Context via `PortfolioChatProvider` and is consumed through the `usePortfolioChat` hook. This allows the portfolio header and the composer to share the same chat session without prop drilling.
 
 ## Architecture
 
 ```
 PortfolioChatProvider (context)
-├── CollapsibleSidebarLayout (sidebar with GreetingButton)
-├── Chat (messages + input)
-└── Messages (renders message list)
+└── Chat (messages + input)
+    ├── PortfolioHeader (navigation presets)
+    └── Messages (renders message list)
 ```
 
 ## Chat Context API
@@ -47,23 +47,9 @@ const clearMessages = useCallback(() => {
 }, [setMessages]);
 ```
 
-### Where It's Used
+### Public header
 
-The **GreetingButton** in the sidebar header clears the chat when clicked. This gives users a quick way to start a new conversation from anywhere.
-
-In `components/collapsible-sidebar-layout.tsx`:
-
-```typescript
-const { clearMessages, sendMessage } = usePortfolioChat();
-
-// ...
-
-<GreetingButton
-  aria-label="Clear chat and start fresh"
-  className="h-8 w-8"
-  onClick={clearMessages}
-/>
-```
+The `en.` wordmark is decorative at every screen size. The public header uses `messages` and `sendMessage` for navigation. It never calls `clearMessages`.
 
 ### Using `clearMessages` Elsewhere
 
@@ -81,18 +67,6 @@ function MyComponent() {
     </button>
   );
 }
-```
-
-## GreetingButton and Props
-
-The `GreetingButton` component forwards all standard button props (including `onClick`) to the underlying `Button`, so it can be used as a regular button with custom behavior:
-
-```typescript
-// Clear chat
-<GreetingButton onClick={clearMessages} />
-
-// Custom size
-<GreetingButton className="h-8 w-8" />
 ```
 
 ## Related

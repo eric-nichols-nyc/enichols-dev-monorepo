@@ -16,6 +16,10 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 
 ## Requirements
 
+### Responsive chat width
+
+- [x] **R21** — Center messages, the portfolio intro, error alerts and the footer controls in a shared column. Cap it at 720px below the `xl` breakpoint and 820px from 1280px up. Keep the existing mobile gutters and two-column desktop project grid.
+
 ### Data & send path
 
 - [x] **R1** — `PortfolioChatProvider` (`contexts/chat-context.tsx`) exposes `messages`, `sendMessage`, `clearMessages`, `status`, `error`
@@ -62,12 +66,12 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 
 - [x] **R16** — The three fixed footer pills trigger `sendMessage` with existing preset strings. See [Portfolio intro](./14-portfolio-intro.md#suggestion-pills).
 - [x] **R17** — `PromptInput` uses a single row with an inline submit button. Longer drafts expand the text area. `Chat` owns the draft.
-- [x] **R20** — Main chat has an always-visible, dark icon-only reset button with a white foreground at its top right on desktop and mobile, with accessible name and hover title “Reset chat”. The action row blends into the chat without its own surface or bottom divider. It uses `clearMessages()` to stop/clear the session, clears the local draft, and clears the selected project. Embedded chat does not duplicate this global action.
+- [x] **R20** — Omit the standalone reset button. The decorative `en.` wordmark leaves the conversation, active request and draft intact.
 
 ### Accessibility and component imports
 
 - [ ] **R18** — Full WCAG audit (focus order, live regions for stream)
-- [x] **R19** — Import chat components and the scroll hook directly from `features/chat-ui/components/`. The sidebar layout imports `Chat` from `@/features/chat-ui/components/chat`.
+- [x] **R19** — Import chat components and the scroll hook directly from `features/chat-ui/components/`. `app/page.tsx` mounts `Chat` inside the provider. The main chat renders [PortfolioHeader](./15-sticky-header-navigation.md) above the message viewport.
 
 ## System boundaries
 
@@ -80,7 +84,7 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 
 ```
 Chat
-├── Reset chat (main chat only)
+├── PortfolioHeader → Identity, navigation and social links (main chat only)
 ├── Messages (scroll viewport)
 │   ├── PortfolioIntro (main chat only)
 │   │   ├── Introduction
@@ -104,7 +108,7 @@ Chat
 - [x] Text and all four tool types render without hydration errors
 - [x] Turn min-height behavior preserved during streaming (see reference message-layout)
 - [x] Typed follow-ups and footer pills work while Related Questions stays hidden
-- [x] Top-right reset verified with keyboard, a populated conversation/draft, and an active request on mobile (2026-10-16).
+- [x] The public header omits the standalone reset action on desktop and phone.
 - [ ] Complete the WCAG audit in R18.
 
 ## Implementation prompt

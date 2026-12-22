@@ -1,11 +1,10 @@
 "use client";
 
-import { Github, Instagram, Linkedin } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import Link from "next/link";
 
 const SOCIAL_ICONS = {
   GitHub: Github,
-  Instagram,
   LinkedIn: Linkedin,
 } as const;
 

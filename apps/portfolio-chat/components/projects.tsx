@@ -24,7 +24,7 @@ function ProjectThumbnail({ src, expandable = false }: { src: string; expandable
         alt=""
         className="object-cover object-top"
         fill
-        sizes="(min-width: 640px) 334px, calc(100vw - 36px)"
+        sizes="(min-width: 80rem) 384px, (min-width: 40rem) 334px, calc(100vw - 36px)"
         src={src}
       />
       {expandable && (

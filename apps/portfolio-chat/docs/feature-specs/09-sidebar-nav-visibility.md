@@ -1,6 +1,6 @@
 # Feature spec — Sidebar navigation visibility & contrast
 
-**Status:** In progress (P6 open)
+**Historical · [Sticky header navigation](./15-sticky-header-navigation.md) replaces the public sidebar.** The admin shell retains the rail and drawer styles. The outstanding public sidebar work is retired.
 
 **Extends:** [03-sidebar-layout.md](./03-sidebar-layout.md) (R20 active nav state)
 
