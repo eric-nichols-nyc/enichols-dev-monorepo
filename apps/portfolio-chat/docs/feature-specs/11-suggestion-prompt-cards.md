@@ -1,6 +1,6 @@
 # Feature spec — Suggestion prompt cards
 
-**Historical** · [Landing page](./14-landing-page.md#suggestion-pills) replaces these cards with three pills in the fixed chat footer.
+**Historical** · [Chat UI](./14-portfolio-intro.md#suggestion-pills) replaces these cards with three pills in the fixed chat footer.
 
 ## Goal
 

@@ -6,7 +6,7 @@ import { useCallback, useState } from "react";
 import { ChevronLeft, Menu, Plus, type LucideIcon } from "lucide-react";
 import { cn } from "@repo/design-system/lib/utils";
 import type { AdminNavLink } from "@/features/project-publisher/lib/get-admin-nav-link";
-import { introduction } from "@/data/landing-page";
+import { introduction } from "@/data/portfolio-intro";
 import { resume } from "@/data/resume";
 import { PortfolioMark } from "@/features/branding/components/portfolio-mark";
 import { GreetingButton } from "./greeting-button";

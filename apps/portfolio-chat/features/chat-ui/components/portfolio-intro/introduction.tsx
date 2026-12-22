@@ -1,4 +1,4 @@
-import { introduction } from "@/data/landing-page";
+import { introduction } from "@/data/portfolio-intro";
 
 function InlineList({ items }: { items: string[] }) {
   return items.map((item, index) => (

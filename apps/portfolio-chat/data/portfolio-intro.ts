@@ -10,7 +10,7 @@ type Summary = {
   skills: string[];
 };
 
-// Landing and chat cards share these summaries. Details use the full project data.
+// The portfolio intro and chat replies share these summaries. Details use the full project data.
 export const projectSummaries: Partial<Record<string, Summary>> = {
   trellnode: {
     contribution:

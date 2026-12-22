@@ -4,7 +4,7 @@ import { Badge } from "@repo/design-system/components/ui/badge";
 import { Maximize2, Vote } from "lucide-react";
 import Image from "next/image";
 import { useId } from "react";
-import { projectSummaries } from "@/data/landing-page";
+import { projectSummaries } from "@/data/portfolio-intro";
 import type { Project } from "@/data/projects";
 
 type ProjectsProps = {

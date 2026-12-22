@@ -38,7 +38,7 @@ As a visitor, when I ask about Eric's work, the assistant declines off-topic req
 - [x] **R9** — **About text mode** (`aboutRenderMode: "text"` in route): on first `show_about` tool chunk, suppress tool UI stream and inject word-streamed `aboutCopy` (`lib/ai/about-stream-mode.ts`)
 - [x] **R10** — Model-driven project tool results in the legacy path may stream `projectsFollowUp`; direct project-list display emits cards without extra narration or related questions
 - [x] **R11** — After `tool-output-available` with `technologies` key → stream `techStackFollowUp`
-- [x] **R12** — Experience requests return the landing page timeline without follow-up narration.
+- [x] **R12** — Experience requests return the portfolio intro timeline without follow-up narration.
 - [x] **R13** — `streamCopy` splits on words/spaces, ~20ms per token, emits `text-start` / `text-delta` / `text-end`
 
 - Project and experience list requests emit their tool payloads directly from local data, even with `CHAT_MOCK_STREAM=true`. Neither list requires a model request.

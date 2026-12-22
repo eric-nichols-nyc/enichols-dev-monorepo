@@ -25,7 +25,7 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 | Message stream | `components/messages/`, `components/message.tsx` | Tool vs text parts |
 | Detail overlay | `features/project-details/components/detail-overlay.tsx` | Stable fullscreen shared Dialog; one scrollable content column and Back to chat |
 | Project questions | `features/project-details/components/project-questions.tsx` | Initially collapsed below the overview; independent inline Q&A with shared message/composer primitives |
-| Project cards | `components/projects.tsx` | Landing and chat share a responsive grid with full-bleed previews. External links live in project details. |
+| Project cards | `components/projects.tsx` | The portfolio intro and chat replies share a responsive grid with full-bleed previews. External links live in project details. |
 | Min-height streaming UX | See `docs/message-layout.md` (reference) | Active assistant message min-height |
 
 ## Motion
@@ -40,11 +40,11 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 - Brand: blue EN monogram on a white circle in `features/branding/components/portfolio-mark.tsx`; existing brand wrappers reuse it for desktop and mobile
 - Favicons: V2 artwork at the existing light/dark icon URLs
 
-## Landing page
+## Portfolio intro in Chat UI
 
-- The [landing page](../feature-specs/14-landing-page.md) opens with a fixed introduction, a grid of published projects, and a chronological list of roles with the latest first. The page uses one scroll area with the conversation.
+- The [Chat UI](../feature-specs/02-chat-ui.md) opens with the [portfolio intro](../feature-specs/14-portfolio-intro.md). The sticky header keeps Eric’s name and role visible. The introduction, project grid, work experience timeline and conversation share one scroll area.
 - The fixed chat footer holds three suggestion pills above a compact, growing text area. Use a single row on desktop and phones. The pills are disabled while chat is busy. A focused detail view keeps the underlying page mounted.
-- [UI registry](../../ui-registry.md) records the landing page, brand and transition patterns.
+- [UI registry](../../ui-registry.md) records the portfolio intro, brand and transition patterns.
 
 ## Accessibility
 

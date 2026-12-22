@@ -18,11 +18,13 @@
 ```
 Browser
   └── PortfolioChatProvider (useChat → POST /api/chat)
-        ├── CollapsibleSidebarLayout
-        │     ├── Sidebar (nav → sendMessage presets)
-        │     └── Chat → Messages → MessagePartRenderer
-        └── DetailOverlay (fullscreen project / experience details)
-              └── ProjectQuestions (independent useChat → POST /api/chat + projectId)
+        └── CollapsibleSidebarLayout → AppSidebarShell (header and navigation)
+              └── Chat
+                    ├── Messages
+                    │     ├── WelcomeMessage → PortfolioIntro → Introduction, Projects, Experience
+                    │     └── Turns → ChatMessage → MessagePartRenderer
+                    ├── Sticky footer → Suggestions + PromptInput
+                    └── DetailOverlay → ProjectQuestions (independent chat with projectId)
 
 app/api/chat/route.ts → features/ai-chat/api/post-chat.ts
   ├── features/ai-chat/tools/ (portfolio tools)
@@ -36,7 +38,8 @@ app/api/chat/route.ts → features/ai-chat/api/post-chat.ts
 |------|------|
 | `app/` | Routes only (`page.tsx`, `api/chat/route.ts`, layout, styles) |
 | `features/<name>/` | **New** domain code (`components/`, `hooks/`, `utils/`) |
-| `components/` | Legacy UI — chat, messages, artifacts, layout |
+| `features/chat-ui/components/portfolio-intro/` | [Chat UI welcome view](../feature-specs/14-portfolio-intro.md) built from local data, outside AI message history |
+| `components/` | Shared `Projects` and `Experience` views for the welcome and chat replies, layout, artifacts and legacy exports |
 | `contexts/` | App-wide React context (`chat-context.tsx`) |
 | `lib/` | App helpers (`project-preview-sentence`); AI in `features/ai-chat/` |
 | `data/` | Static portfolio content (source of truth for tools) |

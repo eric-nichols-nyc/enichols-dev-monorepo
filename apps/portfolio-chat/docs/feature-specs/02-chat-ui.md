@@ -4,7 +4,11 @@
 
 ## Goal
 
-Present the chat column: persistent welcome, turn-grouped messages, streaming loaders, per-part rendering (text and tools), scroll UX, and input—all driven by `usePortfolioChat`.
+Let visitors browse the portfolio on arrival and ask questions in the same scroll area. Chat UI owns the [portfolio intro](./14-portfolio-intro.md), conversation turns, streaming feedback, scrolling and composer.
+
+### Portfolio intro
+
+`WelcomeMessage` renders [PortfolioIntro](../../features/chat-ui/components/portfolio-intro/portfolio-intro.tsx) from local data before the first turn. The [portfolio intro requirements](./14-portfolio-intro.md) cover reading order, content, project selection and footer prompts. The shared `Projects` and `Experience` components also render tool results in the conversation.
 
 ## User story
 
@@ -20,7 +24,7 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 
 ### Message list (`components/messages/`)
 
-- [x] **R4** — `WelcomeMessage` renders the [landing page](./14-landing-page.md) as the first visual item in the main message scroll area. It stays above later turns and is excluded from AI history; focused details do not duplicate the main chat. See [12-chat-welcome-transition](./12-chat-welcome-transition.md) and [13-project-detail-overlay](./13-project-detail-overlay.md).
+- [x] **R4** — `WelcomeMessage` renders the [portfolio intro](./14-portfolio-intro.md) as the first visual item in the main message scroll area. It stays above later turns and is excluded from AI history; focused details do not duplicate the main chat. See [12-chat-welcome-transition](./12-chat-welcome-transition.md) and [13-project-detail-overlay](./13-project-detail-overlay.md).
 - [x] **R5** — Messages grouped into **turns** (user message + following assistant messages until next user) via `groupMessagesByUserTurn`
 - [x] **R6** — Active turn min-height from scroll container (`use-chat-messages-scroll`, `ACTIVE_TURN_MIN_HEIGHT_OFFSET_PX`) so streaming content appears below a stable viewport
 - [x] **R7** — Thinking header on active assistant turn: shimmer while waiting, **Thought** pinned at top once content starts (not inline per tool)
@@ -34,10 +38,10 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 | `text` | — | `MessageResponse` |
 | `data-related` | — | Hidden while Related Questions is paused |
 | `tool-show_projects` / `tool-showProjects` | input-* | (loader at top of message only) |
-| | output-available | `<Projects />` at the same width as the landing grid, with the same summaries and detail buttons |
+| | output-available | `<Projects />` at the same width as the project grid in the portfolio intro, with the same summaries and detail buttons |
 | | output-error | Error text |
 | `tool-show_experience` / `tool-showExperience` | input-* | (loader at top of message only) |
-| | output-available | `<Experience />` at the same width as the landing timeline, with no nested scrolling |
+| | output-available | `<Experience />` at the same width as the timeline in the portfolio intro, with no nested scrolling |
 | `tool-show_about` / `tool-showAbout` | input-* | (loader at top of message only) |
 | | output-available | `<About />` (+ preliminary hint if `preliminary`) |
 | | output-error | Error text |
@@ -56,7 +60,7 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 
 ### Suggestions & input
 
-- [x] **R16** — The three fixed footer pills trigger `sendMessage` with existing preset strings. See [Landing page](./14-landing-page.md#suggestion-pills).
+- [x] **R16** — The three fixed footer pills trigger `sendMessage` with existing preset strings. See [Portfolio intro](./14-portfolio-intro.md#suggestion-pills).
 - [x] **R17** — `PromptInput` uses a single row with an inline submit button. Longer drafts expand the text area. `Chat` owns the draft.
 - [x] **R20** — Main chat has an always-visible, dark icon-only reset button with a white foreground at its top right on desktop and mobile, with accessible name and hover title “Reset chat”. The action row blends into the chat without its own surface or bottom divider. It uses `clearMessages()` to stop/clear the session, clears the local draft, and closes any selected artifact. Embedded chat does not duplicate this global action.
 
@@ -76,13 +80,15 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 
 ```
 Chat
-├── Reset chat (main chat only; fixed above message scroll)
-├── Messages (scroll, persistent WelcomeMessage, turns, ChatMessage)
-├── PromptInput
-└── DetailOverlay (05-artifacts / 13-project-detail-overlay; independent project Q&A)
-
-ChatMessage
-└── MessagePartRenderer (per part)
+├── Reset chat (main chat only)
+├── Messages (scroll viewport)
+│   ├── WelcomeMessage → PortfolioIntro (main chat only)
+│   │   ├── Introduction
+│   │   ├── Projects
+│   │   └── Experience
+│   └── Turns → ChatMessage → MessagePartRenderer
+├── Sticky footer → Suggestions (main chat only) + PromptInput
+└── DetailOverlay (05-artifacts / 13-project-detail-overlay)
 ```
 
 ## Invariants
@@ -93,10 +99,11 @@ ChatMessage
 
 ## Acceptance criteria
 
+- [x] A visitor can scroll through the introduction, projects and experience before sending a message. The first request excludes the portfolio intro.
 - [x] Text and all four tool types render without hydration errors
 - [x] Turn min-height behavior preserved during streaming (see reference message-layout)
 - [x] Typed follow-ups and footer pills work while Related Questions stays hidden
-- [x] Top-right reset verified with keyboard, a populated conversation/draft, and an active request on mobile (2026-10-16). Typecheck/build retain the existing shared Label `radix-ui` dependency blocker.
+- [x] Top-right reset verified with keyboard, a populated conversation/draft, and an active request on mobile (2026-10-16).
 - [ ] R18–R19 when scheduled in tracker
 
 ## Implementation prompt

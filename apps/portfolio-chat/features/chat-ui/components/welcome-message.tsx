@@ -1,7 +1,7 @@
 "use client";
 
 import type { Project } from "@/data/projects";
-import { LandingPage } from "@/features/landing-page/components/landing-page";
+import { PortfolioIntro } from "./portfolio-intro/portfolio-intro";
 
 type WelcomeMessageProps = {
   onProjectSelect: (project: Project) => void;
@@ -15,7 +15,7 @@ export function WelcomeMessage({ onProjectSelect }: WelcomeMessageProps) {
       className="w-full"
       data-testid="chat-welcome-message"
     >
-      <LandingPage onProjectSelect={onProjectSelect} />
+      <PortfolioIntro onProjectSelect={onProjectSelect} />
     </section>
   );
 }

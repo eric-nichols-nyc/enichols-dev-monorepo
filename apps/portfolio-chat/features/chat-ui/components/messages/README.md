@@ -9,7 +9,7 @@ Import `Messages` from `@/features/chat-ui/components/messages` or the legacy `@
 - The content column (`contentRef`) contains one persistent `WelcomeMessage`, followed by real message turns. This column receives the temporary turn transform; the welcome has no entrance animation.
 - The error alert sits outside the scroll viewport so it remains visible above the composer.
 
-The welcome contains the greeting and topic cards, displays immediately, stays mounted across sends, and never enters AI message history. There is no entrance animation or fade. Cards are disabled while busy and reusable when ready. Embedded artifact chat sets `showWelcome={false}`.
+`WelcomeMessage` renders [PortfolioIntro](../portfolio-intro/portfolio-intro.tsx) from local data. The introduction, projects and work experience stay mounted above the turns and never enter AI message history. `Chat` keeps the suggestion pills in the main footer and disables them while busy. Embedded chat sets `showWelcome={false}`.
 
 ## New-turn placement
 
@@ -31,4 +31,4 @@ A `ResizeObserver` measures the parent `.chat-messages-container` from `Chat`. O
 
 The viewport scroll listener and `ResizeObserver` on both viewport and content update `isAtBottom` using `NEAR_BOTTOM_THRESHOLD`. Content growth can therefore expose the jump control without moving a visitor reading older content. The control appears only when real messages exist, the viewport is away from the bottom, and no transition is running. It explicitly places the viewport at the content end, using the same modality and motion rules.
 
-The controller has seven unit cases covering continuity, immediate placement, bounds, reset, interruption in both directions, and rapid retargeting. Browser regression cases are in `e2e/welcome-transition.spec.ts`; they were added but left unrun at the user's request for code checks only.
+The controller has seven unit cases covering continuity, immediate placement, bounds, reset, interruption in both directions, and rapid retargeting. Browser tests cover [turn placement](../../../../e2e/welcome-transition.spec.ts) and [portfolio intro interactions](../../../../e2e/portfolio-intro.spec.ts).

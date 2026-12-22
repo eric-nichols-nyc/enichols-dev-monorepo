@@ -1,10 +1,12 @@
-# Feature spec — Landing page
+# Chat UI subfeature — Portfolio intro
+
+**Parent feature** [Chat UI](./02-chat-ui.md)
 
 **Status** Implemented · [UX roadmap](../portfolio-ux-refresh/roadmap.md) · [Progress tracker](../context/progress-tracker.md)
 
 ## Goal
 
-A visitor who only scrolls can tell who Eric Nichols is, what he built, and where he worked. The page opens with Eric’s introduction, followed by projects and then work experience. Chat stays available for questions that come up while reading.
+A visitor who only scrolls can tell who Eric Nichols is, what he built, and where he worked. The main chat opens with Eric’s introduction, followed by projects and then work experience. Chat stays available for questions that come up while reading.
 
 ## User stories
 
@@ -26,7 +28,7 @@ Keep Eric’s name as the page heading and his role directly beneath it in the s
 
 ### 2. Projects
 
-Temporarily follow the published projects with four noninteractive “Coming soon” cards on both the landing page and chat. Keep the previews outside the published project catalog.
+Temporarily follow the published projects with four noninteractive “Coming soon” cards in both the portfolio intro and chat replies. Keep the previews outside the published project catalog.
 
 Show the published projects in portfolio order. Each preview should answer three questions before anyone opens it. What does the product do? What did Eric build? Which technologies did he use? Use a full-bleed 16:9 thumbnail flush with the top and sides of the card. Overlay the expand icon in the top right. Use 16px between cards and 16px padding around the text only. Use an 18px Projects heading. Set the card title in 16px semibold with balanced wrapping, the description in 13px with a 20px line height and a two-line limit, and each technology in a pill matching Work experience. Let the description use the available width before wrapping. The whole card opens project details. Omit live and GitHub links from these previews.
 
@@ -39,7 +41,7 @@ Make the AI contribution explicit in the visible summary. A visitor should be ab
 
 ### 3. Work experience
 
-The landing page, “My experience” pill and sidebar Experience action use the same [Experience component](../../components/experience.tsx) and entries. Show the full timeline at the width of the reading column, with no inner scroll area. Connect the date markers with a vertical line from the first dot to the last. Place dates beside the entry on desktop and above it on phones. Show roles in reverse chronological order with a title, company, concise contribution and technology badges. Use a verified outcome where one exists.
+The portfolio intro, “My experience” pill and sidebar Experience action use the same [Experience component](../../components/experience.tsx) and entries. Show the full timeline at the width of the reading column, with no inner scroll area. Connect the date markers with a vertical line from the first dot to the last. Place dates beside the entry on desktop and above it on phones. Show roles in reverse chronological order with a title, company, concise contribution and technology badges. Use a verified outcome where one exists.
 
 **Example entry**
 
@@ -50,7 +52,7 @@ The landing page, “My experience” pill and sidebar Experience action use the
 >
 > React · TypeScript · Playwright · GitHub Actions
 
-The [landing page copy](../../data/landing-page.ts) keeps the summaries short. The [portfolio data](./07-portfolio-data.md) supplies the project order, role titles and dates.
+The [shared copy](../../data/portfolio-intro.ts) keeps project summaries short. The [portfolio data](./07-portfolio-data.md) supplies the project order, role titles and dates.
 
 ## Interaction requirements
 
@@ -58,7 +60,7 @@ The [landing page copy](../../data/landing-page.ts) keeps the summaries short. T
 - [x] R2 — Use a single vertical reading path on phone and desktop. Keep the introduction, project summaries, and role summaries readable without nested scrolling, horizontal swiping, or text hidden behind the composer.
 - [x] R3 — Remove the [four welcome cards](./11-suggestion-prompt-cards.md). Keep the free-form chat input available throughout the page.
 - [x] R4 — A project can open the existing [detail view](./13-project-detail-overlay.md) directly. Closing it restores focus, reading position, and any unsent chat draft. The thumbnail and expand icon share the same action and keyboard focus target.
-- [x] R5 — Keep the landing content above real conversation turns and outside message history. Preserve [turn placement and reset](./12-chat-welcome-transition.md). Reset returns to the introduction.
+- [x] R5 — Keep the portfolio intro above real conversation turns and outside message history. Preserve [turn placement and reset](./12-chat-welcome-transition.md). Reset returns to the introduction.
 - [x] R6 — Use one page heading, section headings for Projects and Work experience, and descriptive headings for the entries. Preserve visible keyboard focus, logical tab order, contrast, zoom support, and reduced-motion behavior.
 
 ## Suggestion pills
@@ -67,19 +69,19 @@ Keep three suggestion pills in the fixed main chat footer, above the text area. 
 
 ## System boundaries and components
 
-Keep `app/page.tsx` as the entry point for `/`. Compose the landing page in the existing welcome position in `features/chat-ui/components/messages/`. Place new presentation components under `features/landing-page/components/`.
+The portfolio intro is the welcome view of the main chat at `/`. [Messages](../../features/chat-ui/components/messages/index.tsx) renders [WelcomeMessage](../../features/chat-ui/components/welcome-message.tsx) above the conversation turns. Keep `PortfolioIntro` and `Introduction` in [features/chat-ui/components/portfolio-intro/](../../features/chat-ui/components/portfolio-intro/). The parent `Chat` owns the footer, draft and project selection.
 
 | Component | Responsibility | Source |
 | --- | --- | --- |
-| `LandingPage` | Arrange the three sections and connect project selection to the existing overlay. | Existing chat layout and selection handler |
-| `AppSidebarShell` | Keep Eric’s name and title visible while scrolling. | [Resume name](../../data/resume.ts) and [landing page title](../../data/landing-page.ts) |
-| `Introduction` | Show focus areas and summary. | [Landing page copy](../../data/landing-page.ts) |
-| `Projects` | Show the same grid for the landing page, “Explore my work”, sidebar and typed project requests. | [Published projects](../../data/projects.ts) and [card summaries](../../data/landing-page.ts) |
+| `PortfolioIntro` | Arrange the three sections and connect project selection to the existing overlay. | Existing chat layout and selection handler |
+| `AppSidebarShell` | Keep Eric’s name and title visible while scrolling. | [Resume name](../../data/resume.ts) and [portfolio intro title](../../data/portfolio-intro.ts) |
+| `Introduction` | Show focus areas and summary. | [Portfolio intro copy](../../data/portfolio-intro.ts) |
+| `Projects` | Show the same grid for the portfolio intro, “Explore my work”, sidebar and typed project requests. | [Published projects](../../data/projects.ts) and [card summaries](../../data/portfolio-intro.ts) |
 | `Experience` | Render the same connected timeline in the welcome and chat. | [Shared entries](../../data/experience.ts) with [resume roles and dates](../../data/resume.ts) |
 
 Use the existing theme and shared primitives. Keep approved copy in app data. If a new entry lacks a summary, use the project description or first resume highlight and existing technologies.
 
-**API** — No new endpoint. The existing `POST /api/chat` handles explicit questions and chat prompts only. Do not send the landing content as synthetic messages or trigger portfolio tools on page load.
+**API** — No new endpoint. The existing `POST /api/chat` handles explicit questions and chat prompts only. Do not send the portfolio intro as synthetic messages or trigger portfolio tools on page load.
 
 **Out of scope** — Sidebar redesign, new project detail layouts, changes to model behavior, and a separate skills section. The introduction, project summaries, and roles should demonstrate skills in context.
 
@@ -94,6 +96,6 @@ Use the existing theme and shared primitives. Keep approved copy in app data. If
 
 ## Verification
 
-[Landing page checks](../../e2e/landing-page.spec.ts) cover desktop, phone and a 640 × 450 viewport equivalent to a 1280 × 900 window at 200% zoom. They exercise browsing with chat blocked, full-width project thumbnails, focus and draft restoration, viewport resizing, reset, footer placement, multiline input and all three prompts. Project navigation tests scope chat results to real turns. The phone overlay test opens a project directly from the landing page.
+[Portfolio intro checks](../../e2e/portfolio-intro.spec.ts) cover desktop, phone and a 640 × 450 viewport equivalent to a 1280 × 900 window at 200% zoom. They exercise browsing with chat blocked, full-width project thumbnails, focus and draft restoration, viewport resizing, reset, footer placement, multiline input and all three prompts. Project navigation tests scope chat results to real turns. The phone overlay test opens a project directly from the portfolio intro.
 
 The two audience tasks above remain useful for a review with recruiters and engineering managers.

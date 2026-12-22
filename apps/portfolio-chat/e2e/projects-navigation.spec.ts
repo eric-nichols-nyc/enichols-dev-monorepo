@@ -20,7 +20,7 @@ for (const [entry, width] of [
   ["sidebar", 1280], ["suggestion", 1280], ["typed", 1280],
   ["sidebar", 390], ["suggestion", 375],
 ] as const) {
-  test(`${entry} matches the landing project cards at ${width}px`, async ({ page }) => {
+  test(`${entry} matches the project cards in the portfolio intro at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);

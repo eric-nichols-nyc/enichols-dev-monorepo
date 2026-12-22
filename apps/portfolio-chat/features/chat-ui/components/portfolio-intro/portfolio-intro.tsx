@@ -4,7 +4,7 @@ import { experience } from "@/data/experience";
 import projects, { type Project } from "@/data/projects";
 import { Introduction } from "./introduction";
 
-export function LandingPage({ onProjectSelect }: {
+export function PortfolioIntro({ onProjectSelect }: {
   onProjectSelect: (project: Project) => void;
 }) {
   return (

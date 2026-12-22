@@ -1,6 +1,6 @@
 # Feature spec — Welcome conversation transition
 
-**Implemented** · Chrome checks passed with the [landing page](./14-landing-page.md).
+**Implemented** · Chrome checks passed with the [portfolio intro](./14-portfolio-intro.md).
 
 ## Goal
 
@@ -12,7 +12,7 @@ As a visitor, I want choosing a topic to flow into a conversation, with the port
 
 ## Requirements
 
-- [x] R1 — Keep one stable welcome at the start of the main chat, including the landing page. It is UI only: do not insert a synthetic message into model history or tool context.
+- [x] R1 — Keep one stable welcome at the start of the main chat, including the portfolio intro. It is UI only: do not insert a synthetic message into model history or tool context.
 - [x] R2 — Each new user turn scrolls to its beginning once, including fast local project replies. Streaming chunks do not restart motion or pull someone away from older content.
 - [x] R3 — Pointer-triggered turn changes use a 240ms WAAPI transform transition with `cubic-bezier(0.23, 1, 0.32, 1)`. Scroll position is assigned once; animate only the content transform. Keyboard actions and reduced motion use immediate placement.
 - [x] R4 — Wheel, touch, pointer, keyboard, reset, and unmount interrupt motion safely. Preserve the visible position when the visitor takes over scrolling. A newer turn retargets from the currently visible position.
@@ -48,7 +48,7 @@ features/chat-ui/
 
 | Component | Responsibility |
 | --- | --- |
-| WelcomeMessage | Render the landing page immediately as one persistent visual item |
+| WelcomeMessage | Render the portfolio intro immediately as one persistent visual item |
 | Messages | Compose welcome and turns, preserve existing renderers |
 | Scroll hook | Measure, place latest turns, animate and interrupt, reset viewport |
 | Turn transition controller | Clamp placement, preserve visual position on cancellation, ignore stale completion |

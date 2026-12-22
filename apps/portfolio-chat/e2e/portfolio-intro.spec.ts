@@ -1,5 +1,5 @@
 import { expect, test, type Locator } from "@playwright/test";
-import { introduction } from "../data/landing-page";
+import { introduction } from "../data/portfolio-intro";
 import projects from "../data/projects";
 import { resume } from "../data/resume";
 
@@ -138,7 +138,7 @@ test("keyboard project details preserve focus, draft and reading position", asyn
   await expect(page.getByTestId("chat-turn")).toHaveCount(0);
 });
 
-test("landing cards open details from the thumbnail without external links", async ({ page }) => {
+test("portfolio intro cards open details from the thumbnail without external links", async ({ page }) => {
   await page.goto("/");
   const welcome = page.getByTestId("chat-welcome-message");
   for (const project of projects) {

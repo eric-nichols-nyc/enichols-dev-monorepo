@@ -1,6 +1,6 @@
 # Feature spec — V2 theme and brand alignment
 
-**Implemented** · The landing page refresh updates the original system typography.
+**Implemented** · The portfolio intro uses the updated typography.
 
 ## Goal
 

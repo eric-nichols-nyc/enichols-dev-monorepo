@@ -4,17 +4,17 @@
 
 ## Current Phase
 
-[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · Landing page implemented
+[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · Chat UI portfolio intro implemented
 
 ## Current Goal
 
-Review the [landing page](../feature-specs/14-landing-page.md) reading order before the sidebar refresh.
+Review the [portfolio intro](../feature-specs/14-portfolio-intro.md) reading order before the sidebar refresh.
 
 ## Refresh status · 2026-12-21
 
 | Area | Status | Next checkpoint |
 | --- | --- | --- |
-| Landing page | Implemented | Review the copy with a recruiter and an engineering manager |
+| Portfolio intro | Implemented | Review the copy with a recruiter and an engineering manager |
 | Sidebar | Queued | Agree on shared labels and secondary destinations |
 | Project discovery | Shared grid implemented | Compare stacked and wider previews |
 | Project details | Queued | Review Q&A placement after the passing overlay checks |
@@ -25,6 +25,8 @@ Review the [landing page](../feature-specs/14-landing-page.md) reading order bef
 These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- Chat UI — Moved `PortfolioIntro` and `Introduction` into [the chat components](../../features/chat-ui/components/portfolio-intro/). The [portfolio intro spec](../feature-specs/14-portfolio-intro.md) now belongs to [Chat UI](../feature-specs/02-chat-ui.md). The shared project grid, experience timeline and interaction behavior are unchanged. Typecheck, the production build, 195 unit tests and 31 Chrome tests passed with the renamed components.
 
 - Landing typography — Reduced the focus line to 16px on phones and 18px on wider screens. The shared Projects heading is 18px and all six card titles are 16px.
 
@@ -66,7 +68,7 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 - Landing introduction — The introduction ends with the one-sentence summary of 12 years spanning IBM and AI-powered products. Removed the separate skills line and kept technologies with each project and role. Resume and chat content stay unchanged.
 
-- [Landing page](../feature-specs/14-landing-page.md) — The introduction leads to published projects and a four-role timeline. Three pills stay above the compact, auto-growing message field in the fixed footer. Scrolling needs no chat requests. Typecheck, build, 193 unit tests and 27 Chrome tests passed, including seven landing cases. About used a separate mock-stream server. The build reported package externalization, middleware and browser-data warnings.
+- [Portfolio intro](../feature-specs/14-portfolio-intro.md) — The introduction leads to published projects and a four-role timeline. Three pills stay above the compact, auto-growing message field in the fixed footer. Scrolling needs no chat requests. Typecheck, build, 193 unit tests and 27 Chrome tests passed, including seven landing cases. About used a separate mock-stream server. The build reported package externalization, middleware and browser-data warnings.
 
 - UX planning — Reviewed the desktop recording and mapped six changes plus a final audit. No UI changes or new browser checks in this planning pass.
 
@@ -170,7 +172,7 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Next Up
 
-- Sidebar — Align labels and secondary destinations after the landing review.
+- Sidebar — Align labels and secondary destinations after the portfolio intro review.
 - Project details and welcome transition — Chrome checks passed for overlay restoration, questions, cancellation, turn placement and reset. A manual review of the motion and Q&A layout remains open.
 - Portfolio Chat V2 — Review the working Chat studio app on 3019; hosting/deployment can follow when requested. This original app retains its existing UI and default follow-up flag.
 - AI follow-up questions — Resolve production-check blockers with separately authorized shared-package work before broad rollout; evaluate latency and question quality during rollout.

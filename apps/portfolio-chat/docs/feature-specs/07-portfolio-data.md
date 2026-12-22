@@ -18,7 +18,8 @@ As Eric, I update facts in one place so chat tools and components stay aligned; 
 |------|--------|-----------|
 | `data/resume.ts` | `resume` — name, title, summary, skills, raw experience bullets | `data/about.ts` (source facts) |
 | `data/about.ts` | `about` — title, `paragraphs[]` (first-person narrative) | `show_about` tool, mock stream, `About` UI |
-| `data/experience.ts` | `ExperienceEntry[]` combining resume roles and dates with short summaries and technologies | Landing page, `show_experience` tool, `Experience` / artifact |
+| `data/portfolio-intro.ts` | `introduction` and `projectSummaries` | `AppSidebarShell`, `Introduction` and the shared `Projects` grid |
+| `data/experience.ts` | `ExperienceEntry[]` combining resume roles and dates with short summaries and technologies | Portfolio intro, `show_experience` tool, `Experience` / artifact |
 | `data/projects.ts` | `Project[]` (sorted, filtered `published`) | `show_projects` tool, `Projects` / `FeaturedProject` |
 | `data/tech.json` | Categories → tech entries | `show_tech_stack` tool, `TechStack` UI |
 
