@@ -14,7 +14,7 @@ The portfolio chat is **fully functional** as a streaming tool-calling assistant
 | API | `POST /api/chat` streams model + tool output (`features/ai-chat/api/post-chat.ts`) |
 | Tools | Four portfolio tools: `show_about`, `show_projects`, `show_experience`, `show_tech_stack` |
 | Structured UI | Tool outputs render as React components — `Projects`, `Experience`, `About`, `TechStack` (`features/chat-ui/components/message.tsx`) |
-| About mode | Word-streamed about copy; About card suppressed; `data-related` suggestions injected (`lib/ai/about-stream-mode.ts`) |
+| About mode | Word-streamed about copy; About card suppressed; `data-related` suggestions injected (`features/ai-chat/lib/about-stream-mode.ts`) |
 | Follow-up narration | Server injects hard-coded follow-up text after projects and tech-stack tool output |
 | Artifacts | Clicking a project card opens the artifact panel with `FeaturedProject` |
 | Off-topic guard | System prompt declines unrelated questions |
@@ -112,7 +112,7 @@ POST /api/chat
 2. `streamText` with `models.chat`, `portfolioChatTools`, system prompt, `stopWhen: stepCountIs(1)`
 3. Stream chunks forwarded to client with special handling for about mode and post-tool follow-up text
 
-Legacy shims at `@/lib/ai/*` re-export from `features/ai-chat/` and `lib/ai/tools/`.
+The stream handler imports tools from `lib/ai/tools/` and About mode from `features/ai-chat/lib/about-stream-mode.ts`.
 
 ---
 

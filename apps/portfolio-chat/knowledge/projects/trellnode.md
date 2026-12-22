@@ -2,7 +2,7 @@
 id: trellnode
 title: Trellix
 tags: [fullstack, kanban, nosql]
-categories: [ai]
+categories: [web]
 ---
 
 # Trellix

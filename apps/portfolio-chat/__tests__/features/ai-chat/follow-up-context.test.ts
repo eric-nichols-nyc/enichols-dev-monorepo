@@ -94,10 +94,10 @@ describe("buildFollowUpContext", () => {
   });
 
   it("retains additional sections from a loaded project for follow-ups beyond its overview", () => {
-    const project = file("projects/codedrill.md", "Overview", "CodeDrill helps developers practice.");
+    const project = file("projects/codedrill.md", "Overview", "Code Atlas helps developers practice.");
     project.rawContent += "\n\n## Challenges\nKeeping tutor feedback relevant was challenging.";
     const result = buildFollowUpContext({
-      routingResult: routeIntent("What is CodeDrill?"), loadedContext: knowledge(project),
+      routingResult: routeIntent("What is Code Atlas?"), loadedContext: knowledge(project),
     });
     expect(result.input.sources).toEqual(expect.arrayContaining([
       expect.objectContaining({ section: "Challenges", projectSlug: "codedrill" }),

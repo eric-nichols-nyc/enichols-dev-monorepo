@@ -4,27 +4,79 @@
 
 ## Current Phase
 
-[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · Landing page design review
+[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · Chat UI portfolio intro implemented
 
 ## Current Goal
 
-Compare two welcome layouts with identical copy. Show My Work and My Experience in both, then add My Tech Stack in the second. Check whether a visitor can find technical skills without typing. Record the choice in the [landing page spec](../feature-specs/14-landing-page.md) before changing [the welcome card spec](../feature-specs/11-suggestion-prompt-cards.md).
+Review the [portfolio intro](../feature-specs/14-portfolio-intro.md) reading order before the sidebar refresh.
 
 ## Refresh status · 2026-12-21
 
 | Area | Status | Next checkpoint |
 | --- | --- | --- |
-| Landing page | Planning | Compare desktop and phone mockups |
+| Portfolio intro | Implemented | Review the copy with a recruiter and an engineering manager |
 | Sidebar | Queued | Agree on shared labels and secondary destinations |
-| Project discovery | Queued | Compare stacked and wider previews |
-| Project details | Queued | Run deferred overlay checks before changing Q&A placement |
-| Work experience | Queued | Verify role descriptions and outcomes |
+| Project discovery | Shared grid implemented | Compare stacked and wider previews |
+| Project details | Queued | Review Q&A placement after the passing overlay checks |
+| Work experience | Timeline implemented | Verify role descriptions and outcomes |
 | Chat interactions | Queued | Review feedback, interruption and reset |
 | Final audit | Pending | Repeat the full journey across devices and input methods |
 
 These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- PR #39 review — Removed direct contact details from public data and the assistant profile. The header, metadata and About copy use the same professional title. Moved preview data out of the grid. AI questions now load the Code Atlas tutor overview and the AI skills section. Specific experience questions use grounded answers while list requests still show the timeline. The mobile drawer uses a focus-managed dialog. TypeScript, production build, 208 unit tests and 33 Chrome tests passed. Verified the homepage HTML and loaded scripts in production and development contain neither previous contact value.
+
+- Pre-merge cleanup — Removed two unused hooks, four AI re-export files and ten unreferenced images. Moved the About mode test alongside the other AI chat tests. Kept the Playwright report and Obsidian vault local. Consolidated Project Agent requirements in the [Project Publisher PRD](../feature-specs/project-publisher/PRD.md), preserving the current REST and typed pipeline decisions. TypeScript, production build, 195 unit tests and 32 Chrome tests passed.
+
+- Chat UI cleanup, second pass — Replaced the local icon collection with a direct Lucide import for the assistant status. Removed unused experience expansion callbacks, the detail view for roles and the empty overlay placeholder. Project selection now controls the overlay. TypeScript, production build, 195 unit tests and 32 Chrome tests passed, including sidebar and footer timeline checks. Local development returned HTTP 200.
+
+- Chat UI cleanup — `Messages` renders `PortfolioIntro` directly and hides it in embedded chat. Preserved the Welcome region and test ID. Removed unused components, randomized greetings, legacy re-exports and the unused Chat UI index. TypeScript, the production build, 195 unit tests and 31 Chrome tests passed. The development server returned HTTP 200 on port 3018.
+
+- Chat UI — Moved `PortfolioIntro` and `Introduction` into [the chat components](../../features/chat-ui/components/portfolio-intro/). The [portfolio intro spec](../feature-specs/14-portfolio-intro.md) now belongs to [Chat UI](../feature-specs/02-chat-ui.md). The shared project grid, experience timeline and interaction behavior are unchanged. Typecheck, the production build, 195 unit tests and 31 Chrome tests passed with the renamed components.
+
+- Landing typography — Reduced the focus line to 16px on phones and 18px on wider screens. The shared Projects heading is 18px and all six card titles are 16px.
+
+- Project previews — Added Deep-Dive Product & Review Fact-Checker as the sixth card in the shared grid, with `image_7585c848.jpg` as its thumbnail and a Coming soon label.
+
+- VoteMate — Added a fifth card to the landing page and chat with a ballot icon and a Coming soon label. The existing work experience entry stays unchanged.
+
+- Project titles — Reduced all four card titles to 18px semibold with balanced wrapping and aligned the Coming soon labels. Both long names fit in at most two lines down to 320px.
+
+- Project previews — Added `spec-studio.jpg` and `repo-manager.jpg` to the two Coming soon cards. All four cards now share the same 16:9 thumbnail layout.
+
+- Project name — Renamed CodeDrill to Code Atlas across the project cards, details and chat knowledge. Kept the existing project ID, image and GitHub links.
+
+- Project placeholders — Named the last two cards “Technical Architecture & Spec Generator” and “GitHub Portfolio & Repo Manager”. Both remain noninteractive Coming soon cards on the landing page and in chat.
+
+- Persistent header — Moved Eric’s name and role beside a blue EN monogram on a white circle. The scrolling intro starts with the focus areas and summary. Checked the 64px header across desktop and phone sizes down to 320px and verified keyboard reset.
+
+- Project typography — Switched technologies to the same pills as Work experience. Replaced balanced wrapping with 13px descriptions that fit one line at 1280px and 375px and wrap at narrower card widths.
+
+- Project placeholders — Added two temporary “Coming soon” cards after Trellix and CodeDrill in both grids. They have no links or detail actions and stay out of the published project data.
+
+- Project cards — The landing page, “Explore my work”, sidebar and typed project requests share one grid and detail action. Live and GitHub links remain in details. Verified matching copy, images, layout and keyboard access in desktop and phone Chrome checks.
+
+- Work experience copy — Shortened each role to one sentence in 13px type with 20px line height. Verified that each description fits one line at 1280px and two at 375px in Chrome.
+
+- Work experience — The landing page, “My experience” pill and sidebar now use one full-width timeline with connected dots, complete date ranges, summaries and badges. Added desktop and phone tests comparing the initial view with the chat result. Typecheck, production build, 195 unit tests and 29 Chrome tests passed. Experience and projects use local data even with the model stream mocked.
+
+- Related Questions — Paused generation and display in main chat via [one switch](../../features/ai-chat/related-questions.ts). Typed messages, footer pills and scoped project Q&A still work. Typecheck, production build, 195 unit tests and 27 Chrome checks passed. About used the mock stream.
+
+- Shell header — Aligned the sticky header, desktop brand and mobile drawer with a 36px content row and 14px vertical and 20px horizontal padding. Verified the 64px total height on desktop and phone.
+
+- App typography — Loaded Manrope for headings and Geist for body text and controls with `next/font/google`. Chrome confirmed both fonts render from local assets in development and production. Checked the landing layout at 320, 375, 640 and 1280px. Typecheck and production build passed.
+
+- Landing project cards — Full-bleed 16:9 thumbnails with an expand icon, two-line summaries, muted technologies and no link footer. Kept 16px padding around text and 16px gaps. Typecheck and 15 Chrome checks passed.
+
+- Landing typography — Reduced the role heading to 26px on larger screens and 24px on phones. Set the introduction paragraph to 16px, section headings to 20px and company names to 18px.
+
+- Footer — Removed “Inside my toolkit” and kept the three remaining prompts in a single row. Tech remains available from the sidebar.
+
+- Landing introduction — The introduction ends with the one-sentence summary of 12 years spanning IBM and AI-powered products. Removed the separate skills line and kept technologies with each project and role. Resume and chat content stay unchanged.
+
+- [Portfolio intro](../feature-specs/14-portfolio-intro.md) — The introduction leads to published projects and a four-role timeline. Three pills stay above the compact, auto-growing message field in the fixed footer. Scrolling needs no chat requests. Typecheck, build, 193 unit tests and 27 Chrome tests passed, including seven landing cases. About used a separate mock-stream server. The build reported package externalization, middleware and browser-data warnings.
 
 - UX planning — Reviewed the desktop recording and mapped six changes plus a final audit. No UI changes or new browser checks in this planning pass.
 
@@ -118,20 +170,18 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 - agent-docs — Spec-driven doc system (AGENTS chain, context/, feature-specs/, reference/, Cursor rules, .cursorignore)
 - chat-core — Streaming chat UI with `useChat`, message parts, suggestions (`components/chat.tsx`, `messages/`, `message.tsx`)
 - chat-api — POST `/api/chat` with tools: about, projects, experience, tech stack
-- about-stream — Word-by-word about stream mode (`lib/ai/about-stream-mode.ts`, e2e spec)
+- about-stream — Word-by-word about stream mode (`features/ai-chat/lib/about-stream-mode.ts`, e2e spec)
 - layout — Collapsible sidebar + artifact panel for featured project/experience
 - data-layer — Typed portfolio content in `data/*`
 
 ## In Progress
 
-- Landing page — Spec skeleton created. Requirements and design are pending.
-
-- AI follow-up release checks — Implementation verified locally; production checks are blocked by the existing shared dependency/font-fetch issues. Default flag remains off ([spec](../feature-specs/knowledge-assistant/09-ai-follow-up-questions.md#verification-and-release)).
+- AI follow-up release checks are paused while Related Questions is off in main chat.
 
 ## Next Up
 
-- Focused project overlay — When browser review is requested, run the new project-overlay cases and inspect desktop/mobile focus, main-scroll/draft restoration, streamed answers, and close cancellation. Code verification is complete; no live model or visual verification is claimed.
-- Welcome-message transition — Review the implemented motion in the browser when the user chooses. Check welcome reuse, later/instant turns, streaming/manual interruption, keyboard/reduced motion, phone layout, and reset. Browser access was denied and the user explicitly selected code checks only for this implementation.
+- Sidebar — Align labels and secondary destinations after the portfolio intro review.
+- Project details and welcome transition — Chrome checks passed for overlay restoration, questions, cancellation, turn placement and reset. A manual review of the motion and Q&A layout remains open.
 - Portfolio Chat V2 — Review the working Chat studio app on 3019; hosting/deployment can follow when requested. This original app retains its existing UI and default follow-up flag.
 - AI follow-up questions — Resolve production-check blockers with separately authorized shared-package work before broad rollout; evaluate latency and question quality during rollout.
 - Project Publisher Stages 3–16 — schema → admin UI → pipeline → publish ([implementation](../feature-specs/project-publisher/implementation.md))
@@ -143,8 +193,7 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Open Questions
 
-- Welcome screen — Two cards or three? Should “Meet the person” leave the welcome screen, and should About remain in the sidebar?
-- Introduction — Which headline and evidence of experience should appear before the cards? Where should resume and contact actions appear?
+- Introduction — Should the introduction include a portrait? Where should resume and contact actions appear?
 
 - [TBD] Target hosting URL and analytics requirements
 - [TBD] Priority order for legacy → `features/` migration (chat-ui vs ai-chat first)

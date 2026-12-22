@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AppSidebarShell } from "@/components/app-sidebar-shell";
-import { Chat } from "@/components/chat";
 import { NAV_ITEMS, type NavItemId } from "@/components/constants";
 import { usePortfolioChat } from "@/contexts/chat-context";
+import { Chat } from "@/features/chat-ui/components/chat";
 import { useActiveNavSection } from "@/hooks/use-active-nav-section";
 import type { AdminNavLink } from "@/features/project-publisher/lib/get-admin-nav-link";
 

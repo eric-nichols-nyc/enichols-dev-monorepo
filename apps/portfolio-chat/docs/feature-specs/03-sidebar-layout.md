@@ -14,15 +14,15 @@ As a visitor, I want quick section prompts from the sidebar and social links in 
 
 ### Layout shell
 
-- [x] **R1** — Root layout: `h-dvh` flex row — sidebar + main column (`collapsible-sidebar-layout.tsx`)
-- [x] **R2** — Main column: sticky header + flex child containing `<Chat />`
+- [x] **R1** — The full-height grid in `app-sidebar-shell.tsx` places the header above the sidebar and main column.
+- [x] **R2** — Keep the name and role visible above the scrolling chat. The sticky header has a 36px row with 14px vertical and 20px horizontal padding (64px total height). Below 360px, use 8px horizontal padding.
 - [x] **R3** — Page wiring: `app/page.tsx` wraps `PortfolioChatProvider` → `CollapsibleSidebarLayout`
 
 ### Desktop sidebar (`md:flex`)
 
 - [x] **R4** — Fixed rail width `5.5rem` (`SIDEBAR_WIDTH` in `constants.ts`); no expand/collapse toggle
 - [x] **R5** — Nav items show icon with label text stacked below
-- [x] **R6** — Brand row is logo-only (name + subtitle remain in the mobile drawer)
+- [x] **R6** — The desktop rail begins below the header. The mobile drawer retains its own brand row.
 - [x] **R7** — Nav list from `NAV_ITEMS` — each item sends a preset via `sendMessage({ text: message, files: [] })`
 
 | id | Label | Preset message |
@@ -32,21 +32,21 @@ As a visitor, I want quick section prompts from the sidebar and social links in 
 | experience | Experience | "Show my work experience" |
 | tech | Tech | "Tech stack" |
 
-- [x] **R8** — Projects uses the same direct project-list response as the chat suggestion, including clickable detail cards and external links; API billing failures do not block this local content.
+- [x] **R8** — Projects shows the same cards as the portfolio intro and “Explore my work”. The list uses local data and each card opens details with project links.
 
 - [x] **R9** — `nav` with `aria-label="Navigation"`
 
 ### Mobile (`md:hidden`)
 
-- [x] **R10** — Hamburger in header opens fixed `w-64` drawer (`translateX` animation)
-- [x] **R11** — Backdrop overlay closes drawer on click
-- [x] **R12** — Close button in drawer; nav click calls `handleNavClick` and sets `mobileOpen` false
+- [x] **R10** — The header menu button opens a `w-64` drawer using the shared Dialog. Closed drawer controls stay out of the tab order.
+- [x] **R11** — Focus stays inside the open drawer. Escape, the backdrop and Close menu dismiss it and restore focus to Open menu.
+- [x] **R12** — Choosing a destination closes the drawer. Switching to the desktop layout also dismisses it.
 
 ### Brand & clear chat
 
-- [x] **R13** — `SidebarBrand`: logo (`GreetingButton`); desktop rail is logo-only; click/keyboard triggers `onClear` → `clearMessages()`
+- [x] **R13** — The desktop header uses `SidebarBrand` for the monogram. Clicking it or using the keyboard clears the conversation.
 - [x] **R14** — `aria-label="Clear chat and start fresh"`
-- [x] **R15** — Mobile drawer header uses the shared `PortfolioMark` via `GreetingButton` + "Eric Nichols" (clear via brand only on desktop sidebar)
+- [x] **R15** — Mobile drawer header uses the shared `PortfolioMark` via `GreetingButton` + "Eric Nichols" (clear via brand only in the desktop header)
 
 ### Header social links
 
@@ -66,7 +66,7 @@ As a visitor, I want quick section prompts from the sidebar and social links in 
 
 | In scope | Out of scope |
 |----------|----------------|
-| `collapsible-sidebar-layout.tsx`, `sidebar-brand.tsx`, `sidebar-logo.tsx`, `constants.ts` (nav/social) | Message rendering, artifact panel, API |
+| `collapsible-sidebar-layout.tsx`, `sidebar-brand.tsx`, `greeting-button.tsx`, `constants.ts` (nav/social) | Message rendering, artifact panel, API |
 | Target: `features/sidebar-layout/` | `packages/design-system` edits |
 
 ## File structure
@@ -75,7 +75,7 @@ As a visitor, I want quick section prompts from the sidebar and social links in 
 components/
   collapsible-sidebar-layout.tsx   # Shell
   sidebar-brand.tsx
-  sidebar-logo.tsx
+  greeting-button.tsx              # Shared brand control
   constants.ts                     # NAV_ITEMS, widths, socialLinks
 app/page.tsx                       # Provider + layout mount
 ```
@@ -83,7 +83,7 @@ app/page.tsx                       # Provider + layout mount
 ## Acceptance criteria
 
 - [x] Desktop rail shows icon + label stacked; nav sends correct presets
-- [x] Mobile menu opens/closes; nav closes drawer after click
+- [x] [Mobile keyboard tests](../../e2e/portfolio-intro.spec.ts) check tab order, focus containment, dismissal, focus restoration and resizing to desktop.
 - [x] Brand control clears chat session
 - [x] Social links open correct external profiles
 - [ ] R19 when migration scheduled

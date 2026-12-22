@@ -2,7 +2,7 @@
 
 import { Shimmer } from "@repo/design-system/components/ai-elements/shimmer";
 import { cn } from "@repo/design-system/lib/utils";
-import { SparklesIcon } from "@/components/icons";
+import { SparklesIcon } from "lucide-react";
 
 export type ThinkingMessageProps = {
   /** active = shimmer while waiting; complete = pinned header after content starts */
@@ -21,7 +21,7 @@ export function ThinkingMessage({ variant = "active" }: ThinkingMessageProps) {
       <div className="flex items-start gap-3">
         <div className="flex h-[calc(13px*1.65)] shrink-0 items-center">
           <div className="flex size-7 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-border/50">
-            <SparklesIcon size={13} />
+            <SparklesIcon aria-hidden="true" size={13} />
           </div>
         </div>
 

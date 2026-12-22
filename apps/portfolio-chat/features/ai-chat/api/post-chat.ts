@@ -12,7 +12,7 @@ import { selectAboutIntro } from "@/features/ai-chat/utils/select-about-intro";
 import { streamCopy } from "@/features/ai-chat/lib/stream-copy";
 import { toSimpleModelMessages } from "@/features/ai-chat/lib/to-simple-model-messages";
 import { extractLatestUserText } from "@/features/ai-chat/utils/extract-latest-user-text";
-import { routeIntent } from "@/features/ai-chat/utils/intent-router";
+import { isLocalDisplayIntent, routeIntent } from "@/features/ai-chat/utils/intent-router";
 import { loadKnowledgeContext } from "@/features/ai-chat/utils/load-knowledge-context";
 import { shouldUseAboutStreamLegacy } from "@/features/ai-chat/utils/should-use-about-stream-legacy";
 import { getPublishedProject, parseProjectMessages, projectRouting, withProjectFacts } from "@/features/project-details/lib/project-context";
@@ -44,8 +44,10 @@ export async function POST(request: Request) {
     }
 
     const modelMessages = toSimpleModelMessages(messages);
+    const userText = extractLatestUserText(messages) ?? "";
+    const routing = project ? projectRouting(project, userText) : routeIntent(userText);
 
-    if (isMockStreamEnabled) {
+    if (isMockStreamEnabled && !isLocalDisplayIntent(routing.intent)) {
       const stream = createUIMessageStream({
         originalMessages: messages,
         execute: async ({ writer }) => {
@@ -70,8 +72,6 @@ export async function POST(request: Request) {
       return createUIMessageStreamResponse({ stream });
     }
 
-    const userText = extractLatestUserText(messages) ?? "";
-    const routing = project ? projectRouting(project, userText) : routeIntent(userText);
     const loadedContext = await loadKnowledgeContext(routing);
     const knowledgeContext = project ? withProjectFacts(loadedContext, project) : loadedContext;
     const useLegacyAboutStream =

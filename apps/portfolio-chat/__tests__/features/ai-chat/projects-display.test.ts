@@ -22,6 +22,7 @@ describe("direct project list", () => {
       knowledgeContext,
       userText: "Show projects",
       useLegacyAboutStream: !dynamicSuggestionsEnabled,
+      relatedQuestionsEnabled: true,
       dynamicSuggestionsEnabled,
       aiFollowUpsEnabled: true,
     });
@@ -34,7 +35,7 @@ describe("direct project list", () => {
     expect(chunks[1].toolName).toBe("show_projects");
     expect(chunks[2].toolCallId).toBe(chunks[1].toolCallId);
     expect(chunks[2].output).toEqual({ projectCount: 2, projects });
-    expect(chunks[2].output.projects.map((project: { title: string }) => project.title)).toEqual(["Trellix", "CodeDrill"]);
+    expect(chunks[2].output.projects.map((project: { title: string }) => project.title)).toEqual(["Trellix", "Code Atlas"]);
     expect(chunks[3].data.suggestions.length).toBeGreaterThan(0);
   });
 

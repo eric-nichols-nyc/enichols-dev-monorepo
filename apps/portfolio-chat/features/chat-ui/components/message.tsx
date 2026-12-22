@@ -8,31 +8,29 @@ import {
 import { cn } from "@repo/design-system/lib/utils";
 import type { UIMessage } from "ai";
 import { About } from "@/components/about";
-import type { ExperienceBoundingBox } from "@/components/experience";
 import { Experience } from "@/components/experience";
-import type { BoundingBox } from "@/components/projects";
 import { Projects } from "@/components/projects";
+import type { ExperienceEntry } from "@/data/experience";
 import type { Project } from "@/data/projects";
 import { Related } from "@/components/related";
 import { TechStack, TechStackSkeleton } from "@/components/tech-stack";
+import { MAIN_CHAT_RELATED_QUESTIONS_ENABLED } from "@/features/ai-chat/related-questions";
 import { ThinkingMessage } from "@/features/chat-ui/components/thinking-message";
 import { getAssistantThinkingVariant } from "@/features/chat-ui/lib/assistant-thinking";
 
-type ExpEntry = {
-  duration: string;
-  company: string;
-  titles: string[];
-  description: string;
-  technologies: string[];
-  links?: Array<{ name: string; url: string }>;
-};
+function isProjectsPart(type: string) {
+  return type === "tool-show_projects" || type === "tool-showProjects";
+}
+
+function isExperiencePart(type: string) {
+  return type === "tool-show_experience" || type === "tool-showExperience";
+}
 
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: presentational switch over many part types
 function MessagePartRenderer({
   part,
   msgId,
   i,
-  onExperienceExpand,
   onProjectSelect,
   onSuggestionClick,
 }: {
@@ -47,18 +45,14 @@ function MessagePartRenderer({
   };
   msgId: string;
   i: number;
-  onExperienceExpand?: (
-    experience: import("@/data/experience").ExperienceEntry[],
-    boundingBox?: ExperienceBoundingBox
-  ) => void;
-  onProjectSelect?: (project: Project, boundingBox?: BoundingBox) => void;
+  onProjectSelect: (project: Project) => void;
   onSuggestionClick: (s: string) => void;
 }) {
   if (part.type === "text") {
     return <MessageResponse key={`${msgId}-${i}`}>{part.text}</MessageResponse>;
   }
 
-  if (part.type === "data-related") {
+  if (MAIN_CHAT_RELATED_QUESTIONS_ENABLED && part.type === "data-related") {
     const suggestions =
       part.data &&
       typeof part.data === "object" &&
@@ -79,38 +73,27 @@ function MessagePartRenderer({
     }
   }
 
-  if (part.type === "tool-show_projects" || part.type === "tool-showProjects") {
+  if (isProjectsPart(part.type)) {
     if (part.state === "input-available" || part.state === "input-streaming") {
       return null;
     }
     if (part.state === "output-available") {
-      const output = part.output as {
-        projectCount: number;
-        projects: import("@/data/projects").Project[];
-        related?: string[];
-      };
-      return (
-        <div className="w-full" key={`${msgId}-${i}`}>
-          <Projects {...output} onProjectSelect={onProjectSelect} />
-        </div>
-      );
+      const { projects } = part.output as { projects: Project[] };
+      return <Projects projects={projects} onProjectSelect={onProjectSelect} />;
     }
     if (part.state === "output-error") {
       return <div key={`${msgId}-${i}`}>Error: {part.errorText}</div>;
     }
   }
 
-  if (
-    part.type === "tool-show_experience" ||
-    part.type === "tool-showExperience"
-  ) {
+  if (isExperiencePart(part.type)) {
     if (part.state === "input-available" || part.state === "input-streaming") {
       return null;
     }
     if (part.state === "output-available") {
       const output = part.output as
-        | ExpEntry[]
-        | { experience: ExpEntry[]; copy?: string; related?: string[] };
+        | ExperienceEntry[]
+        | { experience: ExperienceEntry[]; copy?: string; related?: string[] };
       const experienceList = Array.isArray(output) ? output : output.experience;
       const copy = Array.isArray(output) ? null : output.copy;
       const related = Array.isArray(output)
@@ -118,14 +101,11 @@ function MessagePartRenderer({
         : (output as { related?: string[] }).related;
       return (
         <div className="w-full space-y-4" key={`${msgId}-${i}`}>
-          <Experience
-            experience={experienceList}
-            onExpand={onExperienceExpand}
-          />
+          <Experience experience={experienceList} />
           {copy ? (
             <p className="text-muted-foreground text-sm">{copy}</p>
           ) : null}
-          {(related?.length ?? 0) > 0 ? (
+          {MAIN_CHAT_RELATED_QUESTIONS_ENABLED && (related?.length ?? 0) > 0 ? (
             <Related
               onSuggestionClick={onSuggestionClick}
               suggestions={related ?? []}
@@ -160,7 +140,7 @@ function MessagePartRenderer({
           {part.preliminary ? (
             <p className="text-muted-foreground text-xs">Streaming about...</p>
           ) : null}
-          {(output.related?.length ?? 0) > 0 ? (
+          {MAIN_CHAT_RELATED_QUESTIONS_ENABLED && (output.related?.length ?? 0) > 0 ? (
             <Related
               onSuggestionClick={onSuggestionClick}
               suggestions={output.related ?? []}
@@ -222,7 +202,7 @@ function getRelatedForMessage(msg: {
 
   const projectsPart = msg.parts.find(
     (p) =>
-      (p.type === "tool-show_projects" || p.type === "tool-showProjects") &&
+      isProjectsPart(p.type) &&
       p.state === "output-available" &&
       p.output &&
       typeof p.output === "object" &&
@@ -248,11 +228,7 @@ export type ChatMessageProps = {
   /** Active assistant in the latest turn (shows pinned thinking header) */
   isActiveAssistant?: boolean;
   chatStatus?: "streaming" | "submitted" | "ready" | "error";
-  onExperienceExpand?: (
-    experience: import("@/data/experience").ExperienceEntry[],
-    boundingBox?: ExperienceBoundingBox
-  ) => void;
-  onProjectSelect?: (project: Project, boundingBox?: BoundingBox) => void;
+  onProjectSelect: (project: Project) => void;
   onSuggestionClick: (suggestion: string) => void;
 };
 
@@ -260,11 +236,13 @@ export function ChatMessage({
   msg,
   isActiveAssistant = false,
   chatStatus = "ready",
-  onExperienceExpand,
   onProjectSelect,
   onSuggestionClick,
 }: ChatMessageProps) {
-  const related = getRelatedForMessage(msg);
+  const fullWidth = msg.parts.some(
+    (part) => isExperiencePart(part.type) || isProjectsPart(part.type)
+  );
+  const related = MAIN_CHAT_RELATED_QUESTIONS_ENABLED ? getRelatedForMessage(msg) : null;
   const thinkingVariant =
     msg.role === "assistant"
       ? getAssistantThinkingVariant({
@@ -277,14 +255,10 @@ export function ChatMessage({
   return (
     <div className="min-w-0 flex-1">
       <Message
-        className={cn(
-          "min-w-0 flex-1",
-          msg.role === "user",
-          msg.role === "assistant"
-        )}
+        className={cn("min-w-0 flex-1", fullWidth && "max-w-full")}
         from={msg.role}
       >
-        <MessageContent className="text-base">
+        <MessageContent className={cn("text-base", fullWidth && "w-full")}>
           {thinkingVariant ? (
             <ThinkingMessage variant={thinkingVariant} />
           ) : null}
@@ -293,7 +267,6 @@ export function ChatMessage({
               i={i}
               key={`${msg.id}-${i}`}
               msgId={msg.id}
-              onExperienceExpand={onExperienceExpand}
               onProjectSelect={onProjectSelect}
               onSuggestionClick={onSuggestionClick}
               part={part}

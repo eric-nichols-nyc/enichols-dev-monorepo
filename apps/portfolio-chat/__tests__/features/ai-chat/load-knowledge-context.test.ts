@@ -4,6 +4,7 @@ import {
   formatKnowledgeForPrompt,
   loadKnowledgeContext,
 } from "@/features/ai-chat/utils/load-knowledge-context";
+import { routeIntent } from "@/features/ai-chat/utils/intent-router";
 import { parseMarkdown } from "@/features/ai-chat/utils/parse-markdown-sections";
 import type { RoutingResult } from "@/features/ai-chat/types/routing-result";
 
@@ -33,6 +34,24 @@ Architecture copy.
 });
 
 describe("loadKnowledgeContext", () => {
+  it("grounds AI project questions in the Code Atlas tutor overview", async () => {
+    const routing = routeIntent("What AI projects have you built?");
+    expect(routing.knowledgePaths).toContain("projects/codedrill.md");
+    expect(routing.knowledgePaths).not.toContain("projects/trellnode.md");
+    const context = await loadKnowledgeContext(routing, { knowledgeRoot });
+    const atlas = context.files.find((file) => file.path === "projects/codedrill.md");
+    expect(atlas?.sections.map(({ name }) => name)).toEqual(["Overview"]);
+    expect(atlas?.sections[0]?.content).toMatch(/Eric integrated an AI tutor.*hints/);
+  });
+
+  it.each([
+    ["What's your experience with the Vercel AI SDK?", "Vercel AI SDK"],
+    ["What's your experience with design systems at IBM?", "IBM Design System"],
+  ])("includes evidence for %s", async (question, evidence) => {
+    const context = await loadKnowledgeContext(routeIntent(question), { knowledgeRoot });
+    expect(formatKnowledgeForPrompt(context)).toContain(evidence);
+  });
+
   it("returns empty context when no paths are provided", async () => {
     const routing: RoutingResult = {
       intent: "show_projects",

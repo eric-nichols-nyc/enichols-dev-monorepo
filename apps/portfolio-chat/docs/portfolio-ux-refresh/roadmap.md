@@ -1,6 +1,6 @@
 # Portfolio UX refresh
 
-Help a recruiter identify Eric’s role and experience at a glance. Let an engineering manager open a project, inspect the decisions behind it and ask a follow-up. Both visitors should be able to find the essentials without typing.
+Help a recruiter identify Eric’s role, scan his projects, and review his work history by scrolling. Give an engineering manager a concrete example of an AI feature Eric built and the skills he used. Project details and chat are available for follow-up questions.
 
 This plan covers the original Portfolio Chat app. Keep the conversational interface. The [live tracker](../context/progress-tracker.md) records decisions and the next task. The [feature registry](../feature-specs/00-index.md) links to existing requirements. Update the relevant spec when a change is agreed.
 
@@ -10,8 +10,8 @@ Each row is independently reviewable. Priorities and design options are proposal
 
 | Order | Area | What to change or evaluate | How to check the result |
 | --- | --- | --- | --- |
-| 1 · P0 | [Landing page](../feature-specs/11-suggestion-prompt-cards.md) | Lead with Eric’s role and relevant experience. Compare two cards with three. Keep free-form chat visible. | A first-time visitor can identify Eric’s role and open work or experience without typing. Each preset sends one intended request. |
-| 2 · P0 | [Sidebar](../feature-specs/03-sidebar-layout.md) | Once landing labels are settled, align shared destinations and decide which secondary links belong in navigation. | Matching links reach the same content. Keyboard users can open and close mobile navigation and return to the trigger. |
+| 1 · P0 | [Chat UI](../feature-specs/02-chat-ui.md) · [Portfolio intro](../feature-specs/14-portfolio-intro.md) | Show introduction, projects, then work experience. Keep the three chat prompts in the fixed footer above a compact text area. | A visitor can identify Eric’s role, find an AI contribution, and scan recent positions using only scrolling. |
+| 2 · P0 | [Sidebar](../feature-specs/03-sidebar-layout.md) | Once portfolio intro labels are settled, align shared destinations and decide which secondary links belong in navigation. | Matching links reach the same content. Keyboard users can open and close mobile navigation and return to the trigger. |
 | 3 · P1 | Project discovery | Compare the current stacked previews with a wider layout. Show enough context to choose a project before opening it. | Visitors can compare two projects by purpose and technology. Available demo and source links work independently of opening details. |
 | 4 · P1 | [Project details](../feature-specs/13-project-detail-overlay.md) | Review the existing fullscreen view and collapsed Q&A first. Make the problem, solution and technical decisions easy to scan. | Ask a project question, close details and verify that the main conversation, draft, scroll position and focus are preserved. |
 | 5 · P1 | Work experience | Surface role, dates and a verified outcome for each position. Can proceed independently once typography is settled. | Visitors can find the latest role and describe one contribution without expanding a paragraph. Check every metric against portfolio data. |
@@ -19,7 +19,7 @@ Each row is independently reviewable. Priorities and design options are proposal
 
 ## First design review
 
-Use the same introduction and input in both mockups. Compare **My Work / My Experience** with the same pair plus **My Tech Stack**. Ask a reviewer to find evidence of React and TypeScript experience without typing. Record their first click and any backtracking. Keep two cards if skills are easy to find through work or navigation. Add the third if the shortcut resolves confusion.
+Review the page on desktop and phone. Ask a recruiter to find Eric’s latest role and a project. Ask an engineering manager to explain what Eric built with AI and how someone uses it. Observe where each person pauses or needs a click to continue. Then evaluate whether the three suggestion pills in the footer help visitors ask a useful follow-up.
 
 ## Checks for every change
 

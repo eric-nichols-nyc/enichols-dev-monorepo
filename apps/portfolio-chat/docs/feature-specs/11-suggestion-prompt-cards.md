@@ -1,6 +1,6 @@
 # Feature spec — Suggestion prompt cards
 
-**Status:** Implemented; local UI verified (existing shared dependency blocks build)
+**Historical** · [Chat UI](./14-portfolio-intro.md#suggestion-pills) replaces these cards with three pills in the fixed chat footer.
 
 ## Goal
 

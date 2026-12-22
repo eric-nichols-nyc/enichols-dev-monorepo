@@ -1,10 +1,10 @@
-# Feature spec — Artifacts
+# Feature spec — Portfolio sections and project selection
 
-**Status:** Focused overlay implemented; browser review deferred
+**Status** Implemented · [Project detail overlay](./13-project-detail-overlay.md) · [Portfolio intro](./14-portfolio-intro.md)
 
 ## Goal
 
-Full-window project or experience details, with an independent contextual Q&A section for projects. The main conversation stays mounted behind the overlay. See [13-project-detail-overlay](./13-project-detail-overlay.md) for the current interaction and verification.
+Visitors can scan projects and work experience inline. Selecting a published project opens its details and independent Q&A while the main conversation stays mounted.
 
 ## User story
 
@@ -14,15 +14,15 @@ As a visitor, I want to read project details, ask about that project in place, a
 
 ### State ownership (`chat.tsx`)
 
-- [x] **R1** — `artifactOpen`, `selectedProject`, and `selectedExperience` live in `Chat` (not global context)
-- [x] **R2** — `handleExperienceExpand(experience)` sets experience, clears project, and opens the overlay
-- [x] **R3** — `handleClose` — resets all artifact state
+- [x] **R1** — `Chat` owns a single `selectedProject` value. The overlay is open when this value is non-null.
+- [x] **R2** — Project cards in the intro and in chat replies share the same selection handler.
+- [x] **R3** — Closing the overlay or resetting chat clears the selection.
 - [x] **R4** — Selected local content renders immediately; no artificial loading timer
 
 ### Content selection
 
-- [x] **R5** — `artifactContent` memo: `ProjectDetail` (existing `FeaturedProject` plus Q&A) if a project is selected, else `FeaturedExperience` or `ArtifactEmptyState`
-- [x] **R6** — `onExperienceExpand` passed to `Messages` (default: internal handler; overridable via `Chat` prop)
+- [x] **R5** — Render `ProjectDetail` with `FeaturedProject` and project Q&A only while a project is selected.
+- [x] **R6** — The portfolio intro, Experience sidebar action and My experience pill show the same inline timeline.
 
 ### Focused modal (`features/project-details/components/detail-overlay.tsx`)
 
@@ -35,23 +35,22 @@ As a visitor, I want to read project details, ask about that project in place, a
 - [x] **R13** — Stable fullscreen dimensions, without card expansion or content entrance animation
 - [x] **R14** — CSS viewport sizing, without a window-measurement hook
 
-### In-thread section components (tool output, not modal-only)
+### Portfolio components
 
 | Component | Used when |
 |-----------|-----------|
-| `Projects` / `ProjectCard` | `tool-show_projects` in message |
-| `Experience` | `tool-show_experience` — `onExpand` → artifact |
+| `Projects` | Portfolio intro and `tool-show_projects` in chat |
+| `Experience` | Portfolio intro and `tool-show_experience` in chat |
 | `About` | `tool-show_about` (when card mode) |
 | `TechStack` | `tool-show_tech_stack` |
 | `ProjectDetail` / `FeaturedProject` | Focused project content with collapsed Q&A below the overview |
-| `FeaturedExperience` | Focused experience content |
 
-- [x] **R15** — Legacy section callbacks may still supply a bounding box; the stable overlay does not consume it
+- [x] **R15** — Project selection passes the project directly. The overlay uses viewport dimensions and requires no card measurements.
 
 ### Props note
 
 - [x] **R16** — Project cards call `onProjectSelect` → `Chat` selects the project and opens the focused overlay. Selectable cards show a persistent top-right expand icon over the preview, using the card's existing click/keyboard action.
-- [x] **R21** — Project cards use one vertical column at every viewport width: full-width 16:9 preview, readable details underneath, then a horizontal link footer with a top divider. Loading skeletons match this layout.
+- [x] **R21** — Use the [project grid in the portfolio intro](./14-portfolio-intro.md#2-projects) for all project lists. Keep live and GitHub links in project details.
 
 ### Project questions
 
@@ -60,7 +59,7 @@ As a visitor, I want to read project details, ask about that project in place, a
 ### Not yet implemented
 
 - [ ] **R18** — PRD P7b: per-project detail chat routes or deep links
-- [ ] **R19** — Persist artifact selection across `clearMessages`
+- [ ] **R19** — Persist project selection across `clearMessages`
 - [ ] **R20** — Migrate remaining legacy rich-content components; overlay/Q&A ownership is now `features/project-details/`
 
 ## System boundaries
@@ -68,22 +67,15 @@ As a visitor, I want to read project details, ask about that project in place, a
 | In scope | Out of scope |
 |----------|----------------|
 | `Chat` selection state, `features/project-details/`, legacy rich content and section components | Sidebar, shared package source |
-| `components/artifact.tsx` is a legacy export shim | |
 
 ## Acceptance criteria
 
-- [ ] Project/experience details, keyboard/focus, and mobile layout verified in browser (deferred; code-only checks requested)
+- [x] Project details support keyboard dismissal, focus restoration and a full-window mobile view.
 - [x] Close restores body scroll and clears selection state
-- [x] Empty artifact shows `ArtifactEmptyState` when no selection
-- [x] Project card → artifact flow wired (R16)
+- [x] The inline timeline remains readable without opening a dialog.
+- [x] The same project opens from either grid (R16).
 - [ ] R20 migration when scheduled
 
-## Implementation prompt
+## Verification
 
-Use the shared focused overlay for detail expansion. Keep the main conversation mounted and project Q&A independent. Follow spec 13 for scope and verification.
-
-## Project card layout refinement — 2026-10-16
-
-Removed desktop horizontal-card rules and fixed thumbnail widths from both cards and loading skeletons. Cards retain selection/bounding-box handlers and external links. This addresses the user's screenshot of cramped copy beside the preview in embedded chat. Verification is code-only; desktop/mobile browser review remains deferred. Typecheck/build retain the existing shared `radix-ui` dependency blocker.
-
-Spec 13 subsequently removes the embedded chat and the loading/expansion sequence. Existing section/card callbacks remain compatible.
+[Portfolio intro checks](../../e2e/portfolio-intro.spec.ts) compare the initial timeline with the sidebar and footer results. [Project detail checks](../../e2e/project-detail-overlay.spec.ts) cover keyboard and mobile interactions, draft and scroll restoration, independent questions, request cancellation and retry.

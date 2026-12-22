@@ -1,29 +1,29 @@
 # Feature spec — V2 theme and brand alignment
 
-**Status:** Implemented; verified locally (shared dependency blocks typecheck/build)
+**Implemented** · The portfolio intro uses the updated typography.
 
 ## Goal
 
-Apply Portfolio Chat V2's navy surfaces, pale-blue accent, system typography, and `en.` wordmark to the original app on port 3018. Remove the selected greeting's animated glow and reformat its text for easier reading.
+Apply Portfolio Chat V2's navy surfaces, pale-blue accent and an EN monogram to the original app on port 3018. Keep the portfolio intro readable on desktop and mobile.
 
 ## Requirements
 
-- Use V2's existing semantic color values and system font stack. Map the original app's sidebar and signal tokens to the same palette.
-- Replace the lightning mark in the desktop sidebar, mobile drawer, and favicons with V2's `en.` brand.
+- Use V2's existing semantic color values. Use Manrope for headings and Geist for body text and controls across the app. Keep code in system monospace. Map the original app's sidebar and signal tokens to the same palette.
+- Use the blue EN monogram on a white circle in the sticky header and mobile drawer. Keep the existing favicons.
 - Retain the desktop brand's clear-chat action and accessible name.
-- Remove animated shine/glow from the greeting and brand; use an open, left-aligned greeting with a clear heading and readable body.
-- Keep the original chat, sidebar navigation, input, artifacts, and greeting variants functional.
-- Welcome copy is warm and conversational, with a two-part heading and a pale-blue second line inspired by the supplied V2 reference. Remove résumé shorthand and outdated references to suggestion pills.
+- Keep the brand and [portfolio intro](./14-portfolio-intro.md) free of animated borders and glow.
+- Preserve chat, sidebar navigation, the composer and project details.
+- Use the fixed focus areas and summary from `data/portfolio-intro.ts`.
 - Consume shared UI packages without editing their source. Read the sibling app as the authorized visual reference only.
 
 ## Ownership and scope
 
-`features/branding/components/portfolio-mark.tsx` owns the reusable mark. Existing brand wrappers remain at their legacy paths. Greeting presentation remains in `features/chat-ui`; global tokens and typography remain in `app/styles.css`. Favicons keep their existing public URLs. No API, content grounding, workspace config, or V2 source changes.
+`features/branding/components/portfolio-mark.tsx` owns the reusable mark. The header and `GreetingButton` use that mark. Chat UI owns `PortfolioIntro`. The root layout loads Manrope and Geist with `next/font/google` and `app/styles.css` applies the typography tokens. Favicons keep their existing public URLs. No API, content grounding, workspace config, or V2 source changes.
 
 ## Acceptance and verification
 
-- [x] Original app displays V2's palette, typography, and wordmark.
-- [x] Greeting has no glow or animated border and reads clearly on desktop/mobile.
+- [x] Original app displays the EN monogram and V2 palette with Manrope headings and Geist body text.
+- [x] The portfolio intro has no glow or animated border and reads clearly on desktop/mobile.
 - [x] Brand reset, local project browsing, and mobile navigation still work.
 - [x] Typecheck/build results and visual checks are recorded; existing external blockers are identified without expanding scope.
 - [x] Feature registry, context, progress, and UI patterns reflect the result.

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { resume } from "@/data/resume";
 import {
   MAX_ABOUT_INTRO_WORDS,
   selectAboutIntro,
@@ -31,7 +32,7 @@ describe("selectAboutIntro", () => {
       const { copy, variant } = selectAboutIntro(message);
       const words = copy.trim().split(/\s+/).length;
       expect(words).toBeLessThanOrEqual(MAX_ABOUT_INTRO_WORDS);
-      expect(copy.length).toBeGreaterThan(0);
+      expect(copy).toContain(resume.title);
       expect(variant).toBeTruthy();
     }
   });

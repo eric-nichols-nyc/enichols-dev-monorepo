@@ -39,7 +39,7 @@ export function SidebarBrand({ name, onClear, showText = true }: SidebarBrandPro
       tabIndex={0}
       type="button"
     >
-      <GreetingButton as="div" className="h-8 w-8 shrink-0" />
+      <GreetingButton as="div" className="size-9 shrink-0" />
       {showText ? <SidebarBrandText name={name} /> : null}
     </button>
   );

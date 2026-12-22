@@ -32,20 +32,22 @@ As a visitor, when I ask about Eric's work, the assistant declines off-topic req
 |------|---------------|------------------|---------------------|
 | `show_about` | none | `title`, `paragraphs`, `socialLinks`, `related` | `tool-show_about` / `tool-showAbout` (often suppressed — see R9) |
 | `show_projects` | 1500ms | `projectCount`, `projects`, `related` | `tool-show_projects` / `tool-showProjects` |
-| `show_experience` | 1500ms | `experience`, `copy`, `related` | `tool-show_experience` / `tool-showExperience` |
+| `show_experience` | none | `experience`, `related` | `tool-show_experience` / `tool-showExperience` |
 | `show_tech_stack` | none | `technologies`, `tech`, `related` | `tool-show_tech_stack` / `tool-showTechStack` |
 
-- [x] **R9** — **About text mode** (`aboutRenderMode: "text"` in route): on first `show_about` tool chunk, suppress tool UI stream and inject word-streamed `aboutCopy` + `data-related` with `aboutRelated` suggestions (`lib/ai/about-stream-mode.ts`)
-- [x] **R10** — Model-driven project tool results in the legacy path may stream `projectsFollowUp`; direct project-list display emits cards + related suggestions without extra narration
+- [x] **R9** — **About text mode** (`aboutRenderMode: "text"` in route): on first `show_about` tool chunk, suppress tool UI stream and inject word-streamed `aboutCopy` (`features/ai-chat/lib/about-stream-mode.ts`)
+- [x] **R10** — Model-driven project tool results in the legacy path may stream `projectsFollowUp`; direct project-list display emits cards without extra narration or related questions
 - [x] **R11** — After `tool-output-available` with `technologies` key → stream `techStackFollowUp`
-- [x] **R12** — Experience follow-up copy lives in tool result `copy` field (not server `streamCopy` injection)
+- [x] **R12** — Standalone timeline requests return the portfolio intro timeline without follow-up narration. Questions about experience with a specific employer, technology or discipline use grounded answers. See the [routing rules](./knowledge-assistant/03-intent-router.md).
 - [x] **R13** — `streamCopy` splits on words/spaces, ~20ms per token, emits `text-start` / `text-delta` / `text-end`
 
-- **Project list display:** `show_projects` requests (including sidebar “Show projects” and chat “Show me some projects”) emit the existing project tool payload directly from local data, without an LLM request. Cards, links, detail expansion, and related suggestions retain the existing UI behavior. Other intents keep the AI path.
+- Project and experience list requests emit their tool payloads directly from local data, even with `CHAT_MOCK_STREAM=true`. Neither list requires a model request.
 
 - Stream failures send a generic error to the client and stop follow-up suggestions. Provider details remain server-side.
 
-- **Optional AI follow-ups:** `AI_FOLLOW_UP_QUESTIONS_ENABLED=true` enables one bounded structured call after successful response content, with evidence/routing checks and template fallback ([spec](./knowledge-assistant/09-ai-follow-up-questions.md)). Request cancellation is forwarded to main and supplementary work; suggestions precede the finish event. Project lists retain zero model calls.
+- Related Questions is paused for main chat. Strip static `related` fields, omit `data-related` and skip suggestion generation. Set `MAIN_CHAT_RELATED_QUESTIONS_ENABLED` in [related-questions.ts](../../features/ai-chat/related-questions.ts) to true to restore the existing behavior. Scoped project Q&A is independent.
+
+- **Optional AI follow-ups when questions are enabled** — `AI_FOLLOW_UP_QUESTIONS_ENABLED=true` enables one bounded structured call after successful response content, with evidence/routing checks and template fallback ([spec](./knowledge-assistant/09-ai-follow-up-questions.md)). Request cancellation is forwarded to main and supplementary work; suggestions precede the finish event. Project lists retain zero model calls.
 
 - **Project Q&A:** A supplied `projectId` must resolve to a published server-side project (`404` otherwise). Validate bounded user/assistant text history (`400` on invalid data), load only that project's full knowledge and published facts, force the grounded response path without display tools, and bind follow-ups/pronouns to it. This path stays grounded even if the legacy assistant mode is configured; the AI follow-up flag is unchanged. See [13-project-detail-overlay](./13-project-detail-overlay.md).
 
@@ -85,15 +87,16 @@ Body: { messages: UIMessage[], projectId?: string }
 
 | File | Role |
 |------|------|
-| `app/api/chat/route.ts` | Re-exports `POST` from `features/ai-chat` |
-| `features/ai-chat/api/post-chat.ts` | Stream pipe, follow-up injection |
-| `features/ai-chat/tools/portfolio-tools.ts` | Tool registry |
-| `features/ai-chat/tools/about.ts` | `showAboutTool`, `aboutCopy`, `aboutRelated` |
-| `features/ai-chat/prompts/portfolio-assistant.ts` | System prompt |
+| `app/api/chat/route.ts` | Re-exports `POST` from `features/ai-chat/api/post-chat` |
+| `features/ai-chat/api/post-chat.ts` | Validate requests, route intent and load context |
+| `features/ai-chat/api/run-chat-stream.ts` | Stream the reply and handle tool output |
+| `lib/ai/tools/portfolio-tools.ts` | Tool registry |
+| `lib/ai/tools/about.ts` | `showAboutTool`, `aboutCopy`, `aboutRelated` |
+| `lib/ai/prompts/portfolio-assistant.ts` | System prompt |
 | `features/ai-chat/lib/about-stream-mode.ts` | About text mode |
 | `features/ai-chat/lib/stream-copy.ts` | Word-stream helper |
 
-Legacy shims: `@/lib/ai/*` re-export from `features/ai-chat/`.
+Use direct imports from the modules above. The [About mode tests](../../__tests__/features/ai-chat/about-stream-mode.test.ts) exercise the same module as the stream handler.
 
 ## Invariants
 

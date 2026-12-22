@@ -37,19 +37,19 @@ describe("generateSuggestions", () => {
       suggestions.some(
         (suggestion) =>
           suggestion.includes("Trellix") ||
-          suggestion.includes("CodeDrill")
+          suggestion.includes("Code Atlas")
       )
     ).toBe(true);
     expect(suggestions).not.toContain("Tell me about a specific project");
   });
 
   it("suggests architecture and challenges after project overview", async () => {
-    const suggestions = await suggestionsFor("Tell me about CodeDrill");
+    const suggestions = await suggestionsFor("Tell me about Code Atlas");
 
     expect(suggestions).toEqual(
       expect.arrayContaining([
-        "How does CodeDrill collect data?",
-        "What was the hardest part of CodeDrill?",
+        "How does Code Atlas collect data?",
+        "What was the hardest part of Code Atlas?",
         "Show me your other projects",
       ])
     );
@@ -57,22 +57,22 @@ describe("generateSuggestions", () => {
 
   it("suggests architecture follow-ups after project architecture intent", async () => {
     const suggestions = await suggestionsFor(
-      "How does CodeDrill collect data?"
+      "How does Code Atlas collect data?"
     );
 
-    expect(suggestions.some((s) => s.includes("hardest part of CodeDrill"))).toBe(
+    expect(suggestions.some((s) => s.includes("hardest part of Code Atlas"))).toBe(
       true
     );
-    expect(suggestions.some((s) => s.includes("What is CodeDrill"))).toBe(true);
+    expect(suggestions.some((s) => s.includes("What is Code Atlas"))).toBe(true);
   });
 
   it("suggests architecture after project challenges intent", async () => {
     const suggestions = await suggestionsFor(
-      "What was the hardest part of CodeDrill?"
+      "What was the hardest part of Code Atlas?"
     );
 
     expect(suggestions.some((s) => s.includes("collect data"))).toBe(true);
-    expect(suggestions.some((s) => s.includes("What is CodeDrill"))).toBe(true);
+    expect(suggestions.some((s) => s.includes("What is Code Atlas"))).toBe(true);
   });
 
   it("suggests tech usage after show_tech_stack", async () => {

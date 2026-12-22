@@ -53,6 +53,29 @@ describe("routeIntent", () => {
     }
   );
 
+  it.each([
+    "Experience", "Show my work experience", "What's your experience?",
+    "Show me your experience", "Could you please show me your career timeline?",
+  ])("keeps %s on the local timeline path", (message) => {
+    expect(routeIntent(message)).toMatchObject({
+      intent: "show_experience", responseType: "static_display", tool: "show_experience",
+    });
+  });
+
+  it.each([
+    ["What's your experience with the Vercel AI SDK?", "ai_experience"],
+    ["What's your experience with design systems at IBM?", "design_system_experience"],
+    ["What’s your experience with TypeScript?", "general_question"],
+    ["Tell me about your work experience at IBM", "general_question"],
+  ])("answers %s from knowledge instead of showing a list", (message, intent) => {
+    const result = routeIntent(message);
+    expect(result.intent).toBe(intent);
+    expect(result.responseType).toBe("context_aware_ai");
+    expect(result.tool).toBeUndefined();
+    expect(result.clarificationNeeded).toBeFalsy();
+    expect(result.knowledgePaths).toContain("candidate/experience.md");
+  });
+
   it("routes candidate overview separately from experience display", () => {
     expect(routeIntent("Tell me about yourself")).toMatchObject({
       intent: "candidate_overview",
@@ -67,7 +90,7 @@ describe("routeIntent", () => {
   });
 
   it("routes named project intents with section slices", () => {
-    const overview = routeIntent("Tell me about CodeDrill");
+    const overview = routeIntent("Tell me about Code Atlas");
     expect(overview).toMatchObject({
       intent: "project_overview",
       entities: { projectSlug: "codedrill" },
@@ -80,7 +103,7 @@ describe("routeIntent", () => {
       "Links",
     ]);
 
-    const architecture = routeIntent("How does CodeDrill collect data?");
+    const architecture = routeIntent("How does Code Atlas collect data?");
     expect(architecture).toMatchObject({
       intent: "project_architecture",
       entities: { projectSlug: "codedrill" },
@@ -91,7 +114,7 @@ describe("routeIntent", () => {
       "Tech Stack",
     ]);
 
-    const challenges = routeIntent("What was the hardest part of CodeDrill?");
+    const challenges = routeIntent("What was the hardest part of Code Atlas?");
     expect(challenges).toMatchObject({
       intent: "project_challenges",
       entities: { projectSlug: "codedrill" },
@@ -130,7 +153,7 @@ describe("routeIntent", () => {
   });
 
   it("prefers project intent over ai experience when a project is named", () => {
-    expect(routeIntent("Tell me about the AI work on CodeDrill")).toMatchObject({
+    expect(routeIntent("Tell me about the AI work on Code Atlas")).toMatchObject({
       intent: "project_overview",
       entities: { projectSlug: "codedrill" },
     });

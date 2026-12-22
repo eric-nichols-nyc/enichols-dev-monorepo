@@ -1,9 +1,9 @@
 # Project Publisher — Feature specs
 
-**Status:** Spec aligned — ready to implement  
+**Status** In progress · See the [implementation checklist](./implementation.md)
 **Registry:** [Feature index](../00-index.md)
 
-Internal admin workflow: supply a GitHub repo URL and metadata → generate `knowledge/projects/{id}.md` and a `data/projects.ts` entry → preview → publish after approval.
+The owner supplies a GitHub repository URL and project image path, reviews the generated knowledge Markdown and project entry, then approves both in one action. The [PRD](./PRD.md) incorporates the original Project Agent requirements and records the decisions that superseded its proposed MVP architecture.
 
 ## Spec documents
 
@@ -33,7 +33,7 @@ Resolve before writing code:
 7. [x] GitHub README fetch: **GitHub REST API** in `lib/read-github-readme.ts` (not Cursor MCP)
 8. [x] Code layout: `features/project-publisher/{components,hooks,utils,lib}` per [01-design-system](../01-design-system.md)
 
-**All alignment steps complete.** Begin [implementation.md](./implementation.md) Stage 1.
+The [implementation checklist](./implementation.md) tracks delivery against these decisions.
 
 ## Code layout (MVP)
 

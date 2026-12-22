@@ -266,7 +266,7 @@ Loading is **deterministic** in Stage 1: intent (+ optional entity slug) → exp
 | Tell me about AudioGraph | `project_overview` | `projects/audiograph.md` (Overview, Problem, Solution, Links) | AI text (grounded) |
 | How does AudioGraph collect data? | `project_architecture` | `projects/audiograph.md` (Architecture, Tech Stack) | AI text (grounded) |
 | What was the hardest part of AudioGraph? | `project_challenges` | `projects/audiograph.md` (Challenges, Lessons Learned) | AI text (grounded) |
-| What AI projects have you built? | `ai_experience` | All `knowledge/projects/*.md` where frontmatter/tags/categories include `ai`, **or** filter via `manifest.yaml`: `ai-taskwizard`, `trellnode`, `github-codebase-copilot` (+ optionally `audiograph` if tagged) | AI text (grounded); may also suggest `show_projects` |
+| What AI projects have you built? | `ai_experience` | Candidate experience, AI & Integration skills and the Code Atlas tutor overview (`projects/codedrill.md`) | Grounded AI text |
 | Tell me about your design system work | `design_system_experience` | `candidate/experience.md` (IBM, Havas, Imagination sections) + relevant project sections | AI text (grounded) |
 | Show my work experience | `show_experience` | `candidate/experience.md` (optional for narration) | **Tool UI** (`show_experience`) |
 
@@ -285,7 +285,7 @@ If resolution fails, do **not** load a project file; respond with a clarifying q
 | Rule | Guideline |
 |------|-----------|
 | Max files per request | 3 files (hard cap Stage 1) |
-| Max project files for multi-project intents | All matching AI projects (~3–4 today) is acceptable; trim to Overview section only if over budget |
+| Max project files for multi-project intents | For AI experience, reserve two files for candidate experience and AI skills, then include the first published AI project’s Overview. |
 | Section slicing | Prefer named sections over full file when intent is narrow |
 | List intents | Do not load all project markdown for `show_projects`—use UI tool only |
 

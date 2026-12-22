@@ -1,6 +1,6 @@
 ---
 id: codedrill
-title: CodeDrill
+title: Code Atlas
 tags:
   - coding-practice
   - leetcode-style
@@ -8,20 +8,21 @@ tags:
   - nestjs
   - monorepo
 categories:
+  - ai
   - web
   - education
 ---
 
-# CodeDrill
+# Code Atlas
 
 ## Overview
-**CodeDrill** is a modern coding practice platform designed for developers seeking to enhance their coding skills through problem discovery, coding in an interactive workspace, validating code against sample tests, and tracking progress. The platform uses Next.js for the user interface and NestJS for its backend API.
+**Code Atlas** is a modern coding practice platform designed for developers seeking to enhance their coding skills through problem discovery, coding in an interactive workspace, validating code against sample tests, and tracking progress. Eric integrated an AI tutor that gives developers hints specific to the problem they are solving as they code. The platform uses Next.js for the user interface and NestJS for its backend API.
 
 ## Problem
 Many developers struggle to find effective platforms for practicing coding problems, tracking their performance, and receiving structured feedback. Existing solutions often lack features like comprehensive problem catalogs, user authentication, and interactive coding environments.
 
 ## Solution
-Eric designed and built CodeDrill as a LeetCode-style platform that allows users to browse coding problems, engage in coding exercises, and receive real-time feedback on their code. The platform integrates an AI tutor for guided learning and features a sophisticated user authentication system.
+Eric designed and built Code Atlas as a LeetCode-style platform that allows users to browse coding problems, engage in coding exercises, and receive real-time feedback on their code. The platform integrates an AI tutor for guided learning and features a sophisticated user authentication system.
 
 ## Tech Stack
 - Next.js

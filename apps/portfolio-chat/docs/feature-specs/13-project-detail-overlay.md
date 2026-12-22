@@ -1,6 +1,6 @@
 # Feature spec — Focused project details and questions
 
-**Status:** Implemented; unit/code checks pass; browser review deferred
+**Implemented** · Unit and Chrome checks passed.
 
 ## Goal
 
@@ -14,7 +14,7 @@ As a visitor, I want to explore a project and ask about its implementation in on
 
 - [x] R1 — Use a fullscreen shared Dialog with stable dimensions, a title, Back to chat/Close controls, keyboard dismissal, focus containment, and focus restoration without scrolling the main chat.
 - [x] R2 — Remove the embedded chat column, expanding width/height animation, and artificial one-second loading delay. Keep the main chat mounted behind the overlay.
-- [x] R3 — Show existing project details immediately. Experience artifacts use the same focused shell without project questions.
+- [x] R3 — Show the selected project immediately. Work experience stays inline in the main chat.
 - [x] R4 — Put an initially collapsed “Ask about [project]” section below the project overview. Offer three grounded starter questions, a labeled composer, streamed inline answers, and contextual follow-ups. No entrance animation or separate scrolling chat column.
 - [x] R5 — Give Q&A its own in-memory conversation. Collapsing retains it; closing aborts an active response and discards that project session. Reopening or choosing another project starts fresh. Main chat messages, draft, and position are unaffected.
 - [x] R6 — Reuse `/api/chat` and the existing grounded response pipeline with an optional validated `projectId`. Resolve only published projects on the server, bind pronouns and follow-ups to that project, load its full knowledge plus public card facts, and never route a project question to a global display tool.
@@ -26,7 +26,7 @@ As a visitor, I want to explore a project and ask about its implementation in on
 | In scope | Out of scope |
 | --- | --- |
 | `features/project-details/`, integration in `Chat` and `FeaturedProject`, scoped extension to `features/ai-chat/` | Shared package source, workspace config, V2, persistence, deployment |
-| Legacy artifact shim and app docs/tests | New model provider, separate project routes, redesigning project content |
+| Project selection in `Chat`, app docs and tests | New model provider, separate project routes, redesigning project content |
 
 ## API
 
@@ -80,13 +80,11 @@ No new route. `app/api/chat/route.ts` remains a thin export.
 
 ## Acceptance criteria
 
-The requirements are implemented. Browser acceptance below remains unverified under the user’s code-only verification preference.
-
-- [ ] Project and experience details use the stable full-window shell with no embedded chat.
-- [ ] Main transcript, draft, and viewport survive opening/closing and project answers.
+- [x] Project details use the stable full-window shell with no embedded chat.
+- [x] Main transcript, draft, and viewport survive opening/closing and project answers.
 - [x] Server tests verify selected-project grounding/routing for pronoun-only and global-shaped questions, and project-only follow-ups.
-- [x] Unit tests cover unknown/unpublished IDs, invalid history, cancellation propagation, duplicate sends, and clear/unmount races. Browser error/retry/close cases are added but unrun.
-- [x] Desktop/mobile, focus/Escape, request abort, errors/retry, and isolation browser cases are added; execution remains deferred.
+- [x] Unit tests cover unknown/unpublished IDs, invalid history, cancellation propagation, duplicate sends, and clear/unmount races.
+- [x] [Chrome tests](../../e2e/project-detail-overlay.spec.ts) cover desktop and mobile layout, focus, Escape, request cancellation, retry and session isolation.
 - [x] Unit tests, typecheck/build results, tracker, registry, and UI patterns are recorded accurately.
 
 ## Implementation prompt

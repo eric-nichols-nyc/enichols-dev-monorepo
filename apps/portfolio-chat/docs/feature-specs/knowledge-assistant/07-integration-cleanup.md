@@ -1,6 +1,6 @@
 # Knowledge Assistant — Integration & Cleanup
 
-**Status:** Not started  
+**Status** In progress
 **Stage:** 6 (final)  
 **Depends on:** [05 — Response Handler](./05-response-handler.md) · [06 — Dynamic Suggestions](./06-dynamic-suggestions.md)  
 **Overview:** [01 — Knowledge Assistant](./01-knowledge-assistant.md)
@@ -27,7 +27,7 @@ As a maintainer, I want one clear pipeline (route → load → respond → sugge
 - [ ] **IC2** — Remove static `related` arrays from `lib/ai/tools/about.ts`, `show-projects.ts`, `show-experience.ts`, `show-tech-stack.ts` (or re-export from generator for typing only)
 - [ ] **IC3** — Remove `projectsFollowUp`, `techStackFollowUp` constants from `post-chat.ts`
 - [ ] **IC4** — Remove any feature flag used for M1–M4 rollout once all milestones ship
-- [ ] **IC5** — Audit `features/ai-chat/tools/` vs `lib/ai/tools/` shims — single source, no duplicate static strings
+- [x] **IC5** — Import tools directly from `lib/ai/tools/`. The API route imports its handler from `features/ai-chat/api/post-chat.ts`.
 
 ### Tests
 

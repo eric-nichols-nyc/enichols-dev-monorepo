@@ -11,7 +11,7 @@ Each message in the chat consists of an array of `parts`. Each part has a `type`
 
 ## Rendering Flow
 
-The chat component (`components/chat.tsx`) iterates through each message's parts and renders them based on their type:
+The [message list](../features/chat-ui/components/messages/index.tsx) renders the portfolio intro before the turns. [ChatMessage](../features/chat-ui/components/message.tsx) renders each conversation message by part type.
 
 ```typescript
 {msg.parts.map((part, i) => {
@@ -146,7 +146,7 @@ To add support for a new tool in the chat:
    }
    ```
 
-3. **Add handling in the chat component** (`components/chat.tsx`):
+3. **Add handling in `MessagePartRenderer`** (`features/chat-ui/components/message.tsx`):
    ```typescript
    if (part.type === "tool-my_new_tool") {
      switch (part.state) {

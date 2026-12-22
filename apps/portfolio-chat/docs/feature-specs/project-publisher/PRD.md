@@ -54,6 +54,8 @@ The MVP will NOT:
 - Automatically commit changes to GitHub
 - Automatically deploy the portfolio
 - Support updating existing projects
+- Generate blog posts or LinkedIn posts
+- Create embeddings or vector stores
 
 ---
 
@@ -71,10 +73,11 @@ allowing me to review and publish it with minimal manual work.
 
 # Inputs
 
-Administrator provides:
+The owner supplies two required fields and can add optional metadata.
 
-- GitHub Repository URL
-- Project Image Path
+- GitHub repository URL (required)
+- Project image path (required)
+- Optional gallery image paths
 - Optional Live URL
 - Optional Position
 - Optional Published flag
@@ -208,7 +211,7 @@ The generated Project object validates against the Project TypeScript schema.
 
 ## FR-7
 
-Administrator reviews generated content before publishing.
+The administrator previews both the knowledge Markdown and the validated `Project` object. One explicit approval authorizes publication of both outputs. Generating, previewing or rejecting a draft must leave both files untouched.
 
 ---
 
@@ -300,7 +303,11 @@ Human approval happens **between** API calls (`/generate` returns draft; `/publi
 - Resumable multi-step runs
 - Additional agent nodes without rewriting the linear pipeline
 
-MVP pipeline functions should be written as discrete steps so they can become graph nodes later.
+Keep each step independent so it can become a graph node. If introduced, LangGraph coordinates tool calls, generation, failure handling and draft review. The graph returns the validated draft and pauses for approval. Only the existing publisher functions may write files, in order, after approval.
+
+The proposed graph state includes `repoUrl`, `readme`, `markdown`, `project`, `imagePaths`, `liveUrl`, `validationErrors` and `approved`. The last field records the owner's decision. The MVP uses separate generate and publish requests.
+
+The original Project Agent draft (v0.1.0) proposed GitHub MCP and LangGraph for the MVP. The [architecture](./architecture.md) supersedes those choices with server-side GitHub REST access and a typed AI SDK pipeline.
 
 ---
 
@@ -371,41 +378,23 @@ END
 
 # Error Handling
 
-## README Missing
+| Failure | Required behavior |
+| --- | --- |
+| Missing README | Show `README.md not found.` and stop before generating either output. |
+| GitHub access failure | Show `Unable to access repository.` and stop generation. |
+| Invalid project | Display validation errors and block publication. |
+| File write failure | Report the write error and prevent partial publication. If the project update fails, roll back the new knowledge file. |
 
-Stop workflow.
-
-Return message.
-
----
-
-## Invalid Project Schema
-
-Stop workflow.
-
-Display validation errors.
-
----
-
-## GitHub Error
-
-Display repository access failure.
+The [publish pipeline](../../../features/project-publisher/lib/run-publish-pipeline.ts) attempts rollback on a failed project update. A rollback failure is logged and requires manual recovery. Treat the operation as failed until both outputs are consistent.
 
 ---
 
 # Success Criteria
 
-A successful run results in:
-
-✅ Markdown file created
-
-✅ Project object generated
-
-✅ Validation passes
-
-✅ Administrator approves
-
-✅ Project added to portfolio
+1. The owner supplies only a repository URL and an image path.
+2. The system retrieves the README, generates both outputs and validates the project.
+3. The owner reviews both outputs before any writes and approves them once.
+4. Publish creates `knowledge/projects/{id}.md` and adds the matching entry to `data/projects.ts`. The owner can inspect and commit both changes together.
 
 ---
 
@@ -413,19 +402,17 @@ A successful run results in:
 
 ## Phase 2 (LangGraph orchestration)
 
-- Introduce LangGraph; migrate pipeline steps to graph nodes
-- Scan `docs/`
-- Analyze `package.json`
-- Fallback README sources
-- Retry generation on validation failure
+- Migrate the pipeline steps to graph nodes for branching, retries and resumable runs.
+- Scan `docs/`, architecture documents and `package.json` as fallback sources for a missing README.
+- Retry generation on validation failure.
 
 ## Phase 3
 
-- Generate screenshots automatically
-- Crawl source code
-- Create project gallery
-- Generate LinkedIn announcement
-- Generate resume bullet points
-- Update existing projects
-- Open GitHub Pull Request
-- Deploy automatically
+- Generate screenshots and gallery images.
+- Crawl source code and analyze the project architecture automatically.
+- Generate LinkedIn announcements and project summaries for a résumé.
+- Update existing projects.
+- Open GitHub pull requests and automate deployment.
+- Publish multiple repositories in a batch, synchronize the portfolio and regenerate documentation.
+
+The original draft placed screenshots, gallery images, existing project updates, résumé summaries and LinkedIn announcements in Phase 2. The current plan schedules them for Phase 3.

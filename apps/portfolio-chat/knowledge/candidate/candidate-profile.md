@@ -2,7 +2,7 @@
 
 ## Summary
 
-Eric Nichols is a Senior Front-end / UI Developer in New York, NY. He builds React and TypeScript products with strong design consistency, AI-driven UX, and solid delivery practices (testing, CI/CD, design systems).
+Eric Nichols is a Senior Software Engineer in New York, NY. He builds React and TypeScript products with strong design consistency, AI-driven UX, and solid delivery practices (testing, CI/CD, design systems).
 
 ## Current Focus
 
@@ -21,7 +21,6 @@ Eric partners with product and design to ship intuitive UIs, documented componen
 ## Contact & Links
 
 - **Site:** [enichols.dev](https://enichols.dev)
-- **Email:** ebn646@gmail.com
 - **GitHub:** [github.com/eric-nichols-nyc](https://github.com/eric-nichols-nyc)
 - **LinkedIn:** [linkedin.com/in/eric-nichols-ab509118](https://www.linkedin.com/in/eric-nichols-ab509118/)
 

@@ -1,3 +1,5 @@
+import { resume } from "./resume";
+
 export type ExperienceEntry = {
   duration: string;
   company: string;
@@ -7,69 +9,40 @@ export type ExperienceEntry = {
   links?: Array<{ name: string; url: string }>;
 };
 
-export const experience: ExperienceEntry[] = [
-  {
-    duration: "Jun 2025",
-    company: "VoteMate",
-    titles: ["Senior Front-end Developer"],
+type RoleSummary = Pick<ExperienceEntry, "description" | "technologies">;
+
+const roleSummaries: Partial<Record<string, RoleSummary>> = {
+  VoteMate: {
     description:
-      "Led front-end development for an AI-powered civic engagement platform that matches users with local election candidates. Architected and built the core chatbot experience. Implemented Playwright end-to-end tests and GitHub Actions CI to validate critical user journeys.",
-    technologies: ["React", "TypeScript", "Tailwind", "Playwright"],
+      "I built an AI chatbot that matches voters with local candidates.",
+    technologies: ["React", "TypeScript", "Playwright", "GitHub Actions"],
   },
-  {
-    duration: "Sep 2022",
-    company: "The Imagination",
-    titles: ["Senior Full Stack Developer"],
+  "The Imagination": {
     description:
-      "Led front-end development for the Ford Auto Show registration website, achieving a 12% increase in client registrations. Built a Storybook component library with 20+ reusable components used by US and international teams. Implemented AWS infrastructure with S3, Lambda, and CloudFormation. Developed high-performance React and Angular SPAs.",
-    technologies: [
-      "React",
-      "Angular",
-      "Tailwind",
-      "CSS",
-      "JavaScript",
-      "TypeScript",
-      "Node.js",
-      "AWS Cloud",
-      "Figma",
-    ],
+      "I led the front-end rebuild that increased Ford Auto Show registrations by 12%.",
+    technologies: ["React", "Angular", "Storybook", "AWS"],
   },
-  {
-    duration: "Jun 2019",
-    company: "IBM",
-    titles: ["Senior Front-end / UI Developer"],
+  IBM: {
     description:
-      "Lead architect on a back-office platform serving 5,000+ IBM content marketers. Built SPAs with React, TypeScript, and IBM Design System. Architected IBM Cloud solutions and guided a team of 4 developers. Collaborated with product and design to translate complex workflows into intuitive UIs.",
-    technologies: [
-      "React",
-      "Next.js",
-      "CSS3",
-      "JavaScript",
-      "TypeScript",
-      "HTML5",
-      "Node.js",
-      "IBM Cloud",
-    ],
+      "I was lead architect for a platform serving 5,000+ IBM content marketers.",
+    technologies: ["React", "TypeScript", "IBM Design System", "IBM Cloud"],
   },
-  {
-    duration: "Jan 2014",
-    company: "Havas Worldwide",
-    titles: ["Senior Front-end Developer"],
+  "Havas Worldwide": {
     description:
-      "Led front-end architecture for high-impact, high-visibility projects. Transformed Figma designs into reusable Storybook component libraries. Built ADA-compliant React SPAs with clean state patterns. Mentored junior developers through code reviews and pair programming.",
-    technologies: [
-      "React",
-      "Angular",
-      "Vue",
-      ".NET",
-      "jQuery",
-      "CSS3",
-      "JavaScript",
-      "HTML5",
-      "Node.js",
-      "IBM Cloud",
-    ],
+      "I built accessible React apps and mentored junior developers.",
+    technologies: ["React", "Figma", "Storybook", "Accessibility"],
   },
-];
+};
+
+export const experience: ExperienceEntry[] = resume.experience.map((role) => {
+  const summary = roleSummaries[role.company];
+  return {
+    company: role.company,
+    duration: role.dates.replace(" - ", " – "),
+    titles: [role.title],
+    description: summary?.description ?? role.highlights[0] ?? "",
+    technologies: summary?.technologies ?? role.tech.split(", "),
+  };
+});
 
 export default experience;

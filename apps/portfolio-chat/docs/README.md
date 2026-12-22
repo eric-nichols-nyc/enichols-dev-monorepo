@@ -8,6 +8,10 @@
 
 Requirements live in **`feature-specs/`** and **`context/`**. Narrative deep-dives are **reference** only (see [reference/README.md](./reference/README.md)).
 
+## Local files
+
+Keep tracked product requirements under `docs/feature-specs/`. The [Project Publisher PRD](./feature-specs/project-publisher/PRD.md) is the single source for the original Project Agent proposal and the current requirements. The Obsidian vault at `docs/Portfolio-chat/` and the Playwright HTML report at `playwright-report/` stay local and are ignored by Git.
+
 ## Product
 
 - **[prd.md](./prd.md)** — living product requirements

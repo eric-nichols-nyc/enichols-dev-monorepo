@@ -255,13 +255,17 @@ export function useChatMessagesScroll({
   }, [updateScrollState]);
 
   useLayoutEffect(() => {
-    if (latestTurnKey === null) {
+    // Only reset for an empty conversation update. Resizing the viewport (for
+    // example, opening the phone keyboard) must preserve the reading position.
+    if (messages.length === 0) {
       lastPlacedTurnRef.current = null;
       cancelTransition();
       if (scrollRef.current) scrollRef.current.scrollTop = 0;
       updateScrollState();
-      return;
     }
+  }, [messages, cancelTransition, updateScrollState]);
+
+  useLayoutEffect(() => {
     if (latestTurnKey === lastPlacedTurnRef.current || activeTurnMinHeightPx === null) return;
     lastPlacedTurnRef.current = latestTurnKey;
     placeLatestTurn("start");

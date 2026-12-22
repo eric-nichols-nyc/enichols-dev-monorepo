@@ -23,7 +23,7 @@ describe("validateFollowUpQuestions", () => {
     ["What's your tech stack?", "candidate/tech-stack.md", "Frontend", "How have you used React?", "React powers production interfaces."],
     ["Show my work experience", "candidate/experience.md", "IBM", "What did you build at IBM?", "At IBM, Eric built React interfaces for content marketers."],
     ["Who is Eric?", "candidate/candidate-profile.md", "Working Style", "How do you collaborate with product and design?", "Eric partners with product and design to ship intuitive UIs."],
-    ["What is CodeDrill?", "projects/codedrill.md", "Challenges", "What was the hardest part of CodeDrill?", "Keeping tutor feedback relevant was challenging."],
+    ["What is Code Atlas?", "projects/codedrill.md", "Challenges", "What was the hardest part of Code Atlas?", "Keeping tutor feedback relevant was challenging."],
   ])("accepts a supported and correctly routed follow-up after %s", (current, path, section, question, content) => {
     const ctx = context(current, path, section, content);
     const result = validateFollowUpQuestions({ questions: [candidate(ctx, question)] }, ctx);
@@ -63,10 +63,10 @@ describe("validateFollowUpQuestions", () => {
 
   it.each([
     "What was the hardest part?", "What was the hardest part of Trellix?",
-    "What was the hardest part of AudioGraph?", "What was the hardest part of CodeDrillExtra?",
-    "How does CodeDrill use TypeScript?",
+    "What was the hardest part of AudioGraph?", "What was the hardest part of Code AtlasExtra?",
+    "How does Code Atlas use TypeScript?",
   ])("rejects a project question with the wrong subject or section: %s", (question) => {
-    const ctx = context("What is CodeDrill?", "projects/codedrill.md", "Challenges");
+    const ctx = context("What is Code Atlas?", "projects/codedrill.md", "Challenges");
     const result = validateFollowUpQuestions({ questions: [candidate(ctx, question)] }, ctx);
     expect(result.suggestions).toEqual([]);
     expect(result.rejections).toEqual(["wrong-route"]);

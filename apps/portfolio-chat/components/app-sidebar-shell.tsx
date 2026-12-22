@@ -2,10 +2,18 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, Menu, Plus, type LucideIcon } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@repo/design-system/components/ui/dialog";
 import { cn } from "@repo/design-system/lib/utils";
 import type { AdminNavLink } from "@/features/project-publisher/lib/get-admin-nav-link";
+import { resume } from "@/data/resume";
+import { PortfolioMark } from "@/features/branding/components/portfolio-mark";
 import { GreetingButton } from "./greeting-button";
 import { NAV_ITEMS, type NavItemId, SIDEBAR_WIDTH, socialLinks } from "./constants";
 import { SidebarBrand, SidebarBrandText } from "./sidebar-brand";
@@ -28,7 +36,8 @@ const NAV_SECTION_LABEL_CLASS =
 
 const SIDEBAR_ASIDE_CLASS = "bg-sidebar border-sidebar-r flex shrink-0 flex-col";
 
-const SHELL_HEADER_CLASS = "flex h-[4.5rem] shrink-0 items-center border-border border-b px-3";
+const SHELL_HEADER_CLASS =
+  "flex box-content h-9 shrink-0 items-center px-5 py-3.5 shadow-[inset_0_-1px_0_var(--border)]";
 
 const SOCIAL_ICON_CLASS = "size-[1.125rem]";
 
@@ -61,6 +70,7 @@ type SidebarNavListProps = {
   layout: SidebarNavLayout;
   navMode: AppSidebarNavMode;
   onExploreNavClick: (message: string) => void;
+  onNavigate?: () => void;
   adminNavLink?: AdminNavLink | null;
 };
 
@@ -70,6 +80,7 @@ function SidebarNavList({
   layout,
   navMode,
   onExploreNavClick,
+  onNavigate,
   adminNavLink = null,
 }: SidebarNavListProps) {
   const isAdminLinkActive = adminNavLink !== null && activeAdminPath === adminNavLink.href;
@@ -90,7 +101,7 @@ function SidebarNavList({
             return (
               <li key={id}>
                 {navMode === "link" ? (
-                  <Link className={itemClassName} href="/">
+                  <Link className={itemClassName} href="/" onClick={onNavigate}>
                     <SidebarNavItemVisual icon={icon} label={label} layout={layout} />
                   </Link>
                 ) : (
@@ -121,6 +132,7 @@ function SidebarNavList({
                   isAdminLinkActive ? NAV_ITEM_ACTIVE_CLASS : NAV_ITEM_INACTIVE_CLASS,
                 )}
                 href={adminNavLink.href}
+                onClick={onNavigate}
               >
                 <SidebarNavItemVisual icon={Plus} label={adminNavLink.label} layout={layout} />
               </Link>
@@ -153,6 +165,16 @@ export function AppSidebarShell({
 }: AppSidebarShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [mobileOpen]);
+
   const handleExploreNavClick = useCallback(
     (message: string) => {
       onExploreNavClick(message);
@@ -161,26 +183,106 @@ export function AppSidebarShell({
     [onExploreNavClick],
   );
 
-  const sidebarHeaderBrand =
+  const Name = navMode === "chat" ? "h1" : "span";
+  const desktopBrand =
     navMode === "link" ? (
       <Link
-        aria-label="Eric Nichols — home"
+        aria-label={`${resume.name} — home`}
         className="flex items-center justify-center"
         href="/"
         onClick={() => setMobileOpen(false)}
       >
-        <GreetingButton as="div" className="h-8 w-8 shrink-0" />
+        <GreetingButton as="div" className="size-9 shrink-0" />
       </Link>
     ) : (
-      <SidebarBrand name="Eric Nichols" onClear={onBrandClick} showText={false} />
+      <SidebarBrand name={resume.name} onClear={onBrandClick} showText={false} />
     );
 
   return (
-    <div className="flex h-dvh">
+    <div className="grid h-dvh grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]">
+      <header
+        className={cn(
+          SHELL_HEADER_CLASS,
+          "sticky top-0 z-10 col-span-full gap-2 bg-background max-[360px]:gap-1.5 max-[360px]:px-2",
+        )}
+      >
+        <Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
+          <DialogTrigger asChild>
+            <button
+              aria-label="Open menu"
+              className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground md:hidden"
+              type="button"
+            >
+              <Menu aria-hidden="true" className="size-5" />
+            </button>
+          </DialogTrigger>
+          <DialogContent
+            aria-describedby={undefined}
+            className="top-0! left-0! flex! h-dvh w-64! translate-x-0! translate-y-0! flex-col gap-0! rounded-none! border-0! border-r! bg-sidebar! p-0! data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left motion-reduce:animate-none!"
+            showCloseButton={false}
+          >
+            <DialogTitle className="sr-only">Navigation menu</DialogTitle>
+            <div className="flex h-full flex-col">
+              <div className={cn(SHELL_HEADER_CLASS, "justify-between gap-2")}>
+                <Link
+                  className="flex min-w-0 items-center gap-2"
+                  href="/"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <GreetingButton as="div" className="size-9 shrink-0" />
+                  <SidebarBrandText name={resume.name} />
+                </Link>
+                <button
+                  aria-label="Close menu"
+                  className="rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
+                  onClick={() => setMobileOpen(false)}
+                  type="button"
+                >
+                  <ChevronLeft className="size-4" />
+                </button>
+              </div>
+              <SidebarNavList
+                activeAdminPath={activeAdminPath}
+                activeNavId={activeNavId}
+                adminNavLink={adminNavLink}
+                layout="drawer"
+                onNavigate={() => setMobileOpen(false)}
+                navMode={navMode}
+                onExploreNavClick={handleExploreNavClick}
+              />
+            </div>
+          </DialogContent>
+        </Dialog>
+        <div className="hidden md:flex">{desktopBrand}</div>
+        <div className="flex md:hidden">
+          <PortfolioMark />
+        </div>
+        <div className="min-w-0">
+          <Name className="block font-heading text-[15px]/5 font-semibold tracking-tight sm:text-base/5">
+            {resume.name}
+          </Name>
+          <span className="block text-xs/4 text-muted-foreground sm:text-[13px]/4">
+            {resume.title}
+          </span>
+        </div>
+        <nav aria-label="Social links" className="ml-auto flex shrink-0 items-center gap-2">
+          {socialLinks.map(({ href, icon: Icon, label }) => (
+            <Link
+              aria-label={label}
+              className="flex h-9 items-center text-muted-foreground transition-colors hover:text-foreground"
+              href={href}
+              key={label}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <Icon className={SOCIAL_ICON_CLASS} />
+            </Link>
+          ))}
+        </nav>
+      </header>
+
       <aside className={cn(SIDEBAR_ASIDE_CLASS, "hidden md:flex")} style={{ width: SIDEBAR_WIDTH }}>
         <div className="flex h-full flex-col overflow-hidden">
-          <div className={cn(SHELL_HEADER_CLASS, "justify-center")}>{sidebarHeaderBrand}</div>
-
           <SidebarNavList
             activeAdminPath={activeAdminPath}
             activeNavId={activeNavId}
@@ -192,85 +294,8 @@ export function AppSidebarShell({
         </div>
       </aside>
 
-      {mobileOpen ? (
-        <button
-          aria-label="Close menu"
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
-          onClick={() => setMobileOpen(false)}
-          type="button"
-        />
-      ) : null}
-      <aside
-        className={cn(
-          SIDEBAR_ASIDE_CLASS,
-          "fixed inset-y-0 left-0 z-50 w-64 transition-transform duration-200 md:hidden",
-        )}
-        style={{
-          transform: mobileOpen ? "translateX(0)" : "translateX(-100%)",
-        }}
-      >
-        <div className="flex h-full flex-col">
-          <div className={cn(SHELL_HEADER_CLASS, "justify-between gap-2")}>
-            <Link
-              className="flex min-w-0 items-center gap-2"
-              href="/"
-              onClick={() => setMobileOpen(false)}
-            >
-              <GreetingButton as="div" className="h-8 w-8 shrink-0" />
-              <SidebarBrandText name="Eric Nichols" />
-            </Link>
-            <button
-              aria-label="Close menu"
-              className="rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-              onClick={() => setMobileOpen(false)}
-              type="button"
-            >
-              <ChevronLeft className="size-4" />
-            </button>
-          </div>
-          <SidebarNavList
-            activeAdminPath={activeAdminPath}
-            activeNavId={activeNavId}
-            adminNavLink={adminNavLink}
-            layout="drawer"
-            navMode={navMode}
-            onExploreNavClick={handleExploreNavClick}
-          />
-        </div>
-      </aside>
-
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <header
-          className={cn(
-            SHELL_HEADER_CLASS,
-            "sticky top-0 z-10 justify-between bg-background px-4 md:justify-end",
-          )}
-        >
-          <button
-            aria-expanded={mobileOpen}
-            aria-label="Open menu"
-            className="rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground md:hidden"
-            onClick={() => setMobileOpen(true)}
-            type="button"
-          >
-            <Menu className="size-5" />
-          </button>
-          <nav aria-label="Social links" className="flex items-center gap-2 md:ml-0">
-            {socialLinks.map(({ href, icon: Icon, label }) => (
-              <Link
-                aria-label={label}
-                className="text-muted-foreground transition-colors hover:text-foreground"
-                href={href}
-                key={label}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <Icon className={SOCIAL_ICON_CLASS} />
-              </Link>
-            ))}
-          </nav>
-        </header>
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</div>
+      <div className="col-span-full flex min-h-0 min-w-0 flex-col overflow-y-auto md:col-span-1">
+        {children}
       </div>
     </div>
   );
