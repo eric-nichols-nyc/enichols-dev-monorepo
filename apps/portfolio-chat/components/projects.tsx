@@ -21,7 +21,7 @@ const placeholders = [
 ];
 
 const cardClass = "relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card";
-const cardTitleClass = "text-balance text-lg leading-6 font-semibold";
+const cardTitleClass = "text-balance text-base font-semibold";
 
 function ProjectThumbnail({ src, expandable = false }: { src: string; expandable?: boolean }) {
   return (
@@ -50,7 +50,7 @@ export function Projects({ projects, onProjectSelect }: ProjectsProps) {
 
   return (
     <section aria-labelledby={headingId} className="w-full">
-      <h2 className="mb-4 text-xl font-semibold tracking-tight" id={headingId}>
+      <h2 className="mb-4 text-lg font-semibold tracking-tight" id={headingId}>
         Projects
       </h2>
       <div className="grid gap-4 sm:grid-cols-2">

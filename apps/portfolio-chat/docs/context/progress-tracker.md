@@ -26,6 +26,8 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Completed
 
+- Landing typography — Reduced the focus line to 16px on phones and 18px on wider screens. The shared Projects heading is 18px and all six card titles are 16px.
+
 - Project previews — Added Deep-Dive Product & Review Fact-Checker as the sixth card in the shared grid, with `image_7585c848.jpg` as its thumbnail and a Coming soon label.
 
 - VoteMate — Added a fifth card to the landing page and chat with a ballot icon and a Coming soon label. The existing work experience entry stays unchanged.
