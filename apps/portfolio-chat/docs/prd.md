@@ -13,9 +13,9 @@ Eric Nichols' AI portfolio: a single-page chat experience where visitors explore
 
 1. **Browse** → read the [portfolio intro](./feature-specs/14-portfolio-intro.md), projects and experience in the main chat. Footer pills and sidebar actions send preset prompts.
 2. **Chat** → user message → streamed assistant reply via `/api/chat`.
-3. **Tools** → model calls `show_about`, `show_projects`, `show_experience`, `show_tech_stack` → inline UI in message stream + artifact panel for detail.
+3. **Tools** → model calls `show_about`, `show_projects`, `show_experience`, `show_tech_stack` → inline sections in the message stream.
 4. **Clear** → sidebar logo clears session (`clearMessages`).
-5. **Details** → selecting a project/experience opens a focused fullscreen view. Projects offer a collapsed contextual Q&A section below their overview, with an independent temporary session. Closing returns to the main conversation.
+5. **Details** → work experience stays inline. Selecting a project opens a fullscreen overview with a collapsed Q&A section and an independent temporary session. Closing returns to the main conversation.
 
 ### Internal (owner only)
 
@@ -32,7 +32,7 @@ Eric Nichols' AI portfolio: a single-page chat experience where visitors explore
 | P5 | Suggestion pills for common prompts | Shipped |
 | P5b | AI follow-up questions reflecting the current response and recent conversation | V1 implemented; release checks blocked — [spec](./feature-specs/knowledge-assistant/09-ai-follow-up-questions.md) |
 | P6 | E2E coverage for about streaming (`e2e/about-streaming.spec.ts`) | Shipped |
-| P7 | Focused project details with in-place contextual questions (click project card in chat) | Implemented; browser review deferred — [spec](./feature-specs/13-project-detail-overlay.md) |
+| P7 | Focused project details with in-place contextual questions (click project card in chat) | Chrome checks passed · [spec](./feature-specs/13-project-detail-overlay.md) |
 | P7b | Multi-route detail chats per project/role | [TBD] |
 | P8 | Rate limiting / abuse protection on `/api/chat` | Not implemented |
 | P9 | Project Publisher — AI-assisted project authoring (internal admin) | Not started — [spec](./feature-specs/project-publisher/00-index.md) |

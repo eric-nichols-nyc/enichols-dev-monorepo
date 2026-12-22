@@ -39,7 +39,7 @@ The header and `GreetingButton` reuse this mark. No lightning icon, animated shi
 
 - `features/chat-ui/components/portfolio-intro/introduction.tsx` starts with the focus areas in 16px semibold blue type, growing to 18px on wider screens. The summary uses 16px type with 26px line height. The Projects heading uses 18px and Work experience uses 20px.
 - `components/projects.tsx` renders the same grid in the portfolio intro and in chat replies. Use one column on phones and two from the small breakpoint. The 16:9 image fills the top of the card. Place the expand icon in its upper right and use one native button for the whole card. Use 16px gaps and 16px padding around text only. Pair the 16px semibold title (24px line height, balanced wrapping) with a 13px description with 20px line height and a two-line limit. Use wrapping secondary badges for technologies, matching Work experience. Give each Projects heading a unique ID. Keep live and GitHub links in project details.
-- `components/experience.tsx` renders the same full-width timeline in the portfolio intro and in chat replies. Connected dots mark the date ranges. Each role and company share a heading, followed by a one-sentence contribution in 13px type with 20px line height, then technology badges. The timeline scrolls with the conversation.
+- `components/experience.tsx` renders the same full-width timeline in the portfolio intro and in chat replies. Connected dots mark the date ranges. Each role and company share a heading, followed by a one-sentence contribution in 13px type with 20px line height, then technology badges. The timeline scrolls with the conversation and has no expand action.
 
 ## Sidebar navigation
 
@@ -75,6 +75,10 @@ Files: `features/chat-ui/components/messages/use-chat-messages-scroll.ts`, `mess
 | Reset | Cancel motion and return to the welcome immediately |
 
 The viewport owns scrolling and the content column owns the turn transform. Keep existing surface, type, border, and card feedback patterns. The welcome is UI only; focused details do not duplicate the main chat. Chrome tests cover placement, reduced motion, keyboard input and reset.
+
+## Assistant status
+
+[ThinkingMessage](features/chat-ui/components/thinking-message.tsx) uses the decorative 13px `SparklesIcon` from `lucide-react` in a 28px square. The adjacent Thinking or Thought label conveys the status.
 
 ## Chat reset button
 

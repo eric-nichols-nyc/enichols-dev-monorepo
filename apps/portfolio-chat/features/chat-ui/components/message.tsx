@@ -8,7 +8,6 @@ import {
 import { cn } from "@repo/design-system/lib/utils";
 import type { UIMessage } from "ai";
 import { About } from "@/components/about";
-import type { ExperienceBoundingBox } from "@/components/experience";
 import { Experience } from "@/components/experience";
 import { Projects } from "@/components/projects";
 import type { ExperienceEntry } from "@/data/experience";
@@ -32,7 +31,6 @@ function MessagePartRenderer({
   part,
   msgId,
   i,
-  onExperienceExpand,
   onProjectSelect,
   onSuggestionClick,
 }: {
@@ -47,10 +45,6 @@ function MessagePartRenderer({
   };
   msgId: string;
   i: number;
-  onExperienceExpand?: (
-    experience: ExperienceEntry[],
-    boundingBox?: ExperienceBoundingBox
-  ) => void;
   onProjectSelect: (project: Project) => void;
   onSuggestionClick: (s: string) => void;
 }) {
@@ -107,10 +101,7 @@ function MessagePartRenderer({
         : (output as { related?: string[] }).related;
       return (
         <div className="w-full space-y-4" key={`${msgId}-${i}`}>
-          <Experience
-            experience={experienceList}
-            onExpand={onExperienceExpand}
-          />
+          <Experience experience={experienceList} />
           {copy ? (
             <p className="text-muted-foreground text-sm">{copy}</p>
           ) : null}
@@ -237,10 +228,6 @@ export type ChatMessageProps = {
   /** Active assistant in the latest turn (shows pinned thinking header) */
   isActiveAssistant?: boolean;
   chatStatus?: "streaming" | "submitted" | "ready" | "error";
-  onExperienceExpand?: (
-    experience: ExperienceEntry[],
-    boundingBox?: ExperienceBoundingBox
-  ) => void;
   onProjectSelect: (project: Project) => void;
   onSuggestionClick: (suggestion: string) => void;
 };
@@ -249,7 +236,6 @@ export function ChatMessage({
   msg,
   isActiveAssistant = false,
   chatStatus = "ready",
-  onExperienceExpand,
   onProjectSelect,
   onSuggestionClick,
 }: ChatMessageProps) {
@@ -281,7 +267,6 @@ export function ChatMessage({
               i={i}
               key={`${msg.id}-${i}`}
               msgId={msg.id}
-              onExperienceExpand={onExperienceExpand}
               onProjectSelect={onProjectSelect}
               onSuggestionClick={onSuggestionClick}
               part={part}

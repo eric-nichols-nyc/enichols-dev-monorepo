@@ -21,7 +21,7 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 | Pattern | Location | Notes |
 |---------|----------|-------|
 | Collapsible sidebar | `components/collapsible-sidebar-layout.tsx` | Desktop icon rail (label under icon) + mobile drawer |
-| Chat column | `features/chat-ui/components/chat.tsx` | Input, messages, artifact slot |
+| Chat column | `features/chat-ui/components/chat.tsx` | Input, messages and selected project |
 | Message stream | `features/chat-ui/components/messages/`, `features/chat-ui/components/message.tsx` | Portfolio intro, turns, tool and text parts |
 | Detail overlay | `features/project-details/components/detail-overlay.tsx` | Stable fullscreen shared Dialog; one scrollable content column and Back to chat |
 | Project questions | `features/project-details/components/project-questions.tsx` | Initially collapsed below the overview; independent inline Q&A with shared message/composer primitives |
@@ -36,14 +36,14 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 
 ## Icons
 
-- `lucide-react` for sidebar and controls
+- Import UI icons directly from `lucide-react`. The assistant status uses a decorative 13px `SparklesIcon` beside its text label.
 - Brand: blue EN monogram on a white circle in `features/branding/components/portfolio-mark.tsx`; existing brand wrappers reuse it for desktop and mobile
 - Favicons: V2 artwork at the existing light/dark icon URLs
 
 ## Portfolio intro in Chat UI
 
 - The [Chat UI](../feature-specs/02-chat-ui.md) opens with the [portfolio intro](../feature-specs/14-portfolio-intro.md). The sticky header keeps Eric’s name and role visible. The introduction, project grid, work experience timeline and conversation share one scroll area.
-- The fixed chat footer holds three suggestion pills above a compact, growing text area. Use a single row on desktop and phones. The pills are disabled while chat is busy. A focused detail view keeps the underlying page mounted.
+- The fixed chat footer holds three suggestion pills above a compact, growing text area. Use a single row on desktop and phones. The pills are disabled while chat is busy. Selecting a project keeps the chat mounted beneath its details. Work experience stays in the scroll area.
 - [UI registry](../../ui-registry.md) records the portfolio intro, brand and transition patterns.
 
 ## Accessibility

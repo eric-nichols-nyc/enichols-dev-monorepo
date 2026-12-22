@@ -26,6 +26,8 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Completed
 
+- Chat UI cleanup, second pass — Replaced the local icon collection with a direct Lucide import for the assistant status. Removed unused experience expansion callbacks, the detail view for roles and the empty overlay placeholder. Project selection now controls the overlay. TypeScript, production build, 195 unit tests and 32 Chrome tests passed, including sidebar and footer timeline checks. Local development returned HTTP 200.
+
 - Chat UI cleanup — `Messages` renders `PortfolioIntro` directly and hides it in embedded chat. Preserved the Welcome region and test ID. Removed unused components, randomized greetings, legacy re-exports and the unused Chat UI index. TypeScript, the production build, 195 unit tests and 31 Chrome tests passed. The development server returned HTTP 200 on port 3018.
 
 - Chat UI — Moved `PortfolioIntro` and `Introduction` into [the chat components](../../features/chat-ui/components/portfolio-intro/). The [portfolio intro spec](../feature-specs/14-portfolio-intro.md) now belongs to [Chat UI](../feature-specs/02-chat-ui.md). The shared project grid, experience timeline and interaction behavior are unchanged. Typecheck, the production build, 195 unit tests and 31 Chrome tests passed with the renamed components.

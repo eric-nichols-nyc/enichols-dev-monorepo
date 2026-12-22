@@ -24,7 +24,7 @@ Browser
                     │     ├── PortfolioIntro → Introduction, Projects, Experience
                     │     └── Turns → ChatMessage → MessagePartRenderer
                     ├── Sticky footer → Suggestions + PromptInput
-                    └── DetailOverlay → ProjectQuestions (independent chat with projectId)
+                    └── DetailOverlay → ProjectDetail → ProjectQuestions (scoped by projectId)
 
 app/api/chat/route.ts → features/ai-chat/api/post-chat.ts
   ├── features/ai-chat/tools/ (portfolio tools)
@@ -39,7 +39,7 @@ app/api/chat/route.ts → features/ai-chat/api/post-chat.ts
 | `app/` | Routes only (`page.tsx`, `api/chat/route.ts`, layout, styles) |
 | `features/<name>/` | **New** domain code (`components/`, `hooks/`, `utils/`) |
 | `features/chat-ui/components/portfolio-intro/` | [Chat UI welcome view](../feature-specs/14-portfolio-intro.md) built from local data, outside AI message history |
-| `components/` | Shared `Projects` and `Experience` views for the welcome and chat replies, layout and artifact content |
+| `components/` | Shared `Projects` and `Experience` views for the welcome and chat replies, layout and project detail content |
 | `contexts/` | App-wide React context (`chat-context.tsx`) |
 | `lib/` | App helpers (`project-preview-sentence`); AI in `features/ai-chat/` |
 | `data/` | Static portfolio content (source of truth for tools) |
@@ -70,6 +70,7 @@ For conversations with suggestions enabled, when `AI_FOLLOW_UP_QUESTIONS_ENABLED
 
 - Chat state is client-only (no DB); clearing chat = `setMessages([])`.
 - `Messages` renders `PortfolioIntro` once above the main chat turns. This content stays outside `messages` and model context. Detail views do not duplicate the main chat or welcome.
+- `Chat` opens the project overlay when `selectedProject` holds a project. Close and reset clear that value. Experience stays inline and shares the same timeline across entry points.
 - The fullscreen detail Dialog has stable viewport dimensions, immediately renders local details, and owns its content scroll. The main chat stays mounted beneath it; focus restoration uses `preventScroll`. There is no loading timer or bounding-box expansion.
 - The message viewport owns scrolling. New user-turn keys trigger placement once; streamed chunks only update content and near-bottom detection. The interruptible visual bridge lives in `features/chat-ui/lib/turn-transition.ts`.
 - Tool part types must stay in sync with `features/chat-ui/components/message.tsx` handlers.

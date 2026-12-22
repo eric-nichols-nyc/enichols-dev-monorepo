@@ -20,7 +20,7 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 
 - [x] **R1** — `PortfolioChatProvider` (`contexts/chat-context.tsx`) exposes `messages`, `sendMessage`, `clearMessages`, `status`, `error`
 - [x] **R2** — Transport: `DefaultChatTransport({ api: "/api/chat" })`
-- [x] **R3** — `Chat` composes `Messages`, a fixed footer with `Suggestions` and `PromptInput`, and artifact state (see 05-artifacts)
+- [x] **R3** — `Chat` composes `Messages`, a fixed footer with `Suggestions` and `PromptInput`, and [project selection](./05-artifacts.md)
 
 ### Message list (`features/chat-ui/components/messages/`)
 
@@ -50,7 +50,7 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 
 - [x] **R10** — Support **both** snake_case and camelCase tool part type strings (SDK/version tolerance)
 - [x] **R11** — Keep Related Questions off in the main chat, including legacy tool output and streamed suggestions. The [shared switch](../../features/ai-chat/related-questions.ts) controls both rendering and generation.
-- [x] **R12** — `onExperienceExpand` passed through for artifact panel integration
+- [x] **R12** — Render the full work experience timeline inline in both the portfolio intro and chat replies. Only project cards open the detail overlay.
 - [x] **R13** — `onSuggestionClick` sends preset user messages from the footer pills
 
 ### About UX (pairs with 06-ai-chat R9)
@@ -62,7 +62,7 @@ As a visitor, I want streamed replies and portfolio sections embedded in the thr
 
 - [x] **R16** — The three fixed footer pills trigger `sendMessage` with existing preset strings. See [Portfolio intro](./14-portfolio-intro.md#suggestion-pills).
 - [x] **R17** — `PromptInput` uses a single row with an inline submit button. Longer drafts expand the text area. `Chat` owns the draft.
-- [x] **R20** — Main chat has an always-visible, dark icon-only reset button with a white foreground at its top right on desktop and mobile, with accessible name and hover title “Reset chat”. The action row blends into the chat without its own surface or bottom divider. It uses `clearMessages()` to stop/clear the session, clears the local draft, and closes any selected artifact. Embedded chat does not duplicate this global action.
+- [x] **R20** — Main chat has an always-visible, dark icon-only reset button with a white foreground at its top right on desktop and mobile, with accessible name and hover title “Reset chat”. The action row blends into the chat without its own surface or bottom divider. It uses `clearMessages()` to stop/clear the session, clears the local draft, and clears the selected project. Embedded chat does not duplicate this global action.
 
 ### Accessibility and component imports
 
@@ -88,12 +88,13 @@ Chat
 │   │   └── Experience
 │   └── Turns → ChatMessage → MessagePartRenderer
 ├── Sticky footer → Suggestions (main chat only) + PromptInput
-└── DetailOverlay (05-artifacts / 13-project-detail-overlay)
+└── DetailOverlay → ProjectDetail (when a project is selected)
 ```
 
 ## Invariants
 
 - Any new server tool **must** add matching branches in `MessagePartRenderer` (both naming conventions if applicable).
+- Chat controls use icons from `lucide-react`. The decorative 13px `SparklesIcon` accompanies the Thinking and Thought labels.
 - Tool loading UI is always `ThinkingMessage` for `input-available` / `input-streaming`.
 - User messages align right; assistant left (`Message` from design-system).
 

@@ -6,19 +6,8 @@ import Link from "next/link";
 import { useId } from "react";
 import type { ExperienceEntry } from "@/data/experience";
 
-export type ExperienceBoundingBox = {
-  top: number;
-  left: number;
-  width: number;
-  height: number;
-};
-
 type ExperienceProps = {
   experience: ExperienceEntry[];
-  onExpand?: (
-    experience: ExperienceEntry[],
-    boundingBox?: ExperienceBoundingBox
-  ) => void;
 };
 
 export function Experience({ experience }: ExperienceProps) {

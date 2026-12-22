@@ -26,7 +26,7 @@ See [prd.md](../prd.md).
 
 - Chat feels responsive (streaming text + tool UI without full page reload)
 - Tool output matches `data/*` content
-- Mobile layout usable (collapsible sidebar, artifact panel)
+- Mobile layout usable (collapsible sidebar, inline timeline, project details)
 
 ## Out of scope (for agents unless spec says otherwise)
 

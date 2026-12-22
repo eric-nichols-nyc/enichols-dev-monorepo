@@ -103,18 +103,24 @@ async function timelineLayout(section: Locator) {
   }));
 }
 
-for (const width of [375, 1280]) {
-  test(`My experience matches the initial timeline at ${width}px`, async ({ page }) => {
+for (const [action, width] of [
+  ["My experience", 375],
+  ["My experience", 1280],
+  ["Experience", 1280],
+] as const) {
+  test(`${action} matches the inline timeline at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 812 });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     const timeline = page.getByRole("region", { name: "Work experience", exact: true });
     const initial = await timelineLayout(timeline);
-    await page.getByRole("button", { name: "My experience", exact: true }).click();
+    await page.getByRole("button", { name: action, exact: true }).click();
     const turn = page.getByTestId("chat-turn").last();
     const result = turn.getByRole("region", { name: "Work experience", exact: true });
     await expect(result).toBeInViewport();
     await expect(timeline).toHaveCount(2);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(timeline.getByRole("button", { name: /expand|details/i })).toHaveCount(0);
     expect(await timelineLayout(result)).toEqual(initial);
     await expect(turn).not.toContainText("Click the expand button");
   });

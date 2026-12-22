@@ -10,7 +10,7 @@ The separate [Portfolio Chat V2 app](../../../portfolio-chat-v2/README.md) uses 
 | Chat UI | [02-chat-ui.md](./02-chat-ui.md) · [Portfolio intro](./14-portfolio-intro.md) | `features/chat-ui/` including `components/portfolio-intro/` | Local portfolio data on load, POST `/api/chat` for conversation | Shipped · portfolio intro verified locally |
 | Sidebar & layout | [03-sidebar-layout.md](./03-sidebar-layout.md) | `components/collapsible-sidebar-layout.tsx` → `features/sidebar-layout/` | — | Shipped |
 | Chat context | [04-chat-context.md](./04-chat-context.md) | `contexts/chat-context.tsx` → `features/chat-context/` | — | Shipped |
-| Artifacts | [05-artifacts.md](./05-artifacts.md) | `features/project-details/` shell + legacy rich content | — | Focused overlay implemented · Chrome checks passed |
+| Portfolio sections and project selection | [05-artifacts.md](./05-artifacts.md) | `components/` for inline content, `features/chat-ui/` for project selection | — | Implemented · Chrome checks passed |
 | AI chat API & tools | [06-ai-chat.md](./06-ai-chat.md) | `features/ai-chat/` (thin `app/api/chat/route.ts`) | POST `/api/chat` | Shipped |
 | Portfolio data | [07-portfolio-data.md](./07-portfolio-data.md) | `data/*` (stays at app root) | Tools read data | Shipped |
 | Tech stack table UI | [08-tech-stack-table.md](./08-tech-stack-table.md) | `components/tech-stack.tsx` | `show_tech_stack` (display only) | Shipped |

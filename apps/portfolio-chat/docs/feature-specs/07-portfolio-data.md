@@ -19,7 +19,7 @@ As Eric, I update facts in one place so chat tools and components stay aligned; 
 | `data/resume.ts` | `resume` — name, title, summary, skills, raw experience bullets | `data/about.ts` (source facts) |
 | `data/about.ts` | `about` — title, `paragraphs[]` (first-person narrative) | `show_about` tool, mock stream, `About` UI |
 | `data/portfolio-intro.ts` | `introduction` and `projectSummaries` | `AppSidebarShell`, `Introduction` and the shared `Projects` grid |
-| `data/experience.ts` | `ExperienceEntry[]` combining resume roles and dates with short summaries and technologies | Portfolio intro, `show_experience` tool, `Experience` / artifact |
+| `data/experience.ts` | `ExperienceEntry[]` combining resume roles and dates with short summaries and technologies | Portfolio intro, `show_experience` tool, `Experience` timeline |
 | `data/projects.ts` | `Project[]` (sorted, filtered `published`) | `show_projects` tool, `Projects` / `FeaturedProject` |
 | `data/tech.json` | Categories → tech entries | `show_tech_stack` tool, `TechStack` UI |
 
@@ -64,7 +64,7 @@ Current published portfolio: **Trellix** and **Code Atlas**. Other entries are u
 ## Invariants
 
 - Do not duplicate project lists inside components—always import from `data/projects`.
-- Changing `ExperienceEntry` shape requires updates to tool execute, `message.tsx`, and artifact components.
+- When changing `ExperienceEntry`, verify the `show_experience` output, `message.tsx` and shared `Experience` timeline.
 - Images live under `public/images/`; paths in `Project.image` / `gallery`.
 
 ## Acceptance criteria
