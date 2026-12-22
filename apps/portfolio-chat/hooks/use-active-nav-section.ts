@@ -13,7 +13,7 @@ const TOOL_TYPE_TO_NAV_ID: Record<string, NavItemId> = {
   "tool-showTechStack": "tech",
 };
 
-/** Common suggestion / pill phrasing that maps to sidebar sections (not nav presets). */
+/** Common suggestion / pill phrasing that maps to portfolio sections (not nav presets). */
 const USER_TEXT_TO_NAV_ID: Array<{ id: NavItemId; phrases: string[] }> = [
   {
     id: "projects",
@@ -86,7 +86,7 @@ function navIdFromUserText(text: string): NavItemId | null {
 }
 
 /**
- * Derives the active sidebar section from chat history (newest signal wins).
+ * Derives the active portfolio section from chat history (newest signal wins).
  * Tools beat older user text; does not react to suggestion UI re-renders.
  */
 export function getActiveNavSection(messages: UIMessage[]): NavItemId | null {

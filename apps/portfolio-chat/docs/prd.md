@@ -11,10 +11,10 @@ Eric Nichols' AI portfolio: a single-page chat experience where visitors explore
 
 ## Core flows
 
-1. **Browse** → read the [portfolio intro](./feature-specs/14-portfolio-intro.md), projects and experience in the main chat. Footer pills and sidebar actions send preset prompts.
+1. **Browse** → read the [portfolio intro](./feature-specs/14-portfolio-intro.md), projects and experience in the main chat. Footer pills and [sticky header actions](./feature-specs/15-sticky-header-navigation.md) send preset prompts.
 2. **Chat** → user message → streamed assistant reply via `/api/chat`.
 3. **Tools** → model calls `show_about`, `show_projects`, `show_experience`, `show_tech_stack` → inline sections in the message stream.
-4. **Clear** → sidebar logo clears session (`clearMessages`).
+4. **Clear** → The desktop EN mark clears the conversation and preserves the draft.
 5. **Details** → work experience stays inline. Selecting a project opens a fullscreen overview with a collapsed Q&A section and an independent temporary session. Closing returns to the main conversation.
 
 ### Internal (owner only)
@@ -28,7 +28,7 @@ Eric Nichols' AI portfolio: a single-page chat experience where visitors explore
 | P1 | Stream text and tool results in one message thread | Shipped |
 | P2 | Portfolio tools backed by `data/*` (no live CMS) | Shipped |
 | P3 | About tool with optional word-by-word stream mode | Shipped |
-| P4 | Responsive collapsible sidebar + mobile menu | Shipped |
+| P4 | Responsive sticky header with four chat actions | Shipped |
 | P5 | Suggestion pills for common prompts | Shipped |
 | P5b | AI follow-up questions reflecting the current response and recent conversation | V1 implemented; release checks blocked — [spec](./feature-specs/knowledge-assistant/09-ai-follow-up-questions.md) |
 | P6 | E2E coverage for about streaming (`e2e/about-streaming.spec.ts`) | Shipped |

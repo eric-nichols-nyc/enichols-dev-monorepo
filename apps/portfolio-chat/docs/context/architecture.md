@@ -18,13 +18,15 @@
 ```
 Browser
   └── PortfolioChatProvider (useChat → POST /api/chat)
-        └── CollapsibleSidebarLayout → AppSidebarShell (header and navigation)
-              └── Chat
-                    ├── Messages
-                    │     ├── PortfolioIntro → Introduction, Projects, Experience
-                    │     └── Turns → ChatMessage → MessagePartRenderer
-                    ├── Sticky footer → Suggestions + PromptInput
-                    └── DetailOverlay → ProjectDetail → ProjectQuestions (scoped by projectId)
+        └── Chat
+              ├── PortfolioHeader → Identity, portfolio presets and social links
+              ├── Messages
+              │     ├── PortfolioIntro → Introduction, Projects, Experience
+              │     └── Turns → ChatMessage → MessagePartRenderer
+              ├── Sticky footer → Suggestions + PromptInput
+              └── DetailOverlay → ProjectDetail → ProjectQuestions (scoped by projectId)
+
+Admin routes → AdminSidebarLayout → AppSidebarShell
 
 app/api/chat/route.ts → features/ai-chat/api/post-chat.ts
   ├── features/ai-chat/api/run-chat-stream.ts
@@ -44,7 +46,7 @@ app/api/chat/route.ts → features/ai-chat/api/post-chat.ts
 | `contexts/` | App-wide React context (`chat-context.tsx`) |
 | `lib/` | Portfolio tools and prompt definitions in `lib/ai/` |
 | `data/` | Public portfolio content used in browser bundles and tools. Keep personal contact details out of these files. |
-| `hooks/` | Active sidebar section tracking in `use-active-nav-section.ts` |
+| `hooks/` | Active portfolio section tracking in `use-active-nav-section.ts` |
 
 ## API
 
@@ -52,7 +54,7 @@ app/api/chat/route.ts → features/ai-chat/api/post-chat.ts
 
 The focused project Q&A uses the same endpoint with `projectId`. The server resolves a published project, validates bounded user/assistant text history, and loads only its full knowledge plus published facts. Project questions always use grounded text answers without portfolio display tools; pronouns and follow-up questions stay bound to the selected project. This independent in-memory session is aborted/discarded on detail-view close and does not mutate the main provider.
 
-Questions about experience with a particular technology or employer use knowledge-backed answers. Project and experience list requests emit `show_projects` and `show_experience` directly from local portfolio data. Sidebar, footer and typed requests share this path. Both lists work without a model call, including when the model stream is mocked.
+Questions about experience with a particular technology or employer use knowledge-backed answers. Project and experience list requests emit `show_projects` and `show_experience` directly from local portfolio data. Header, footer and typed requests share this path. Both lists work without a model call, including when the model stream is mocked.
 
 The [Related Questions switch](../../features/ai-chat/related-questions.ts) pauses generation and display in the main conversation. It leaves the separate project Q&A and footer prompts intact.
 
@@ -71,7 +73,7 @@ For conversations with suggestions enabled, when `AI_FOLLOW_UP_QUESTIONS_ENABLED
 
 - Chat state is client-only (no DB); clearing chat = `setMessages([])`.
 - `Messages` renders `PortfolioIntro` once above the main chat turns. This content stays outside `messages` and model context. Detail views do not duplicate the main chat or welcome.
-- `Chat` opens the project overlay when `selectedProject` holds a project. Close and reset clear that value. Experience stays inline and shares the same timeline across entry points.
+- `Chat` opens the project overlay when `selectedProject` holds a project. Closing the overlay clears that value. Experience stays inline and shares the same timeline across entry points.
 - The fullscreen detail Dialog has stable viewport dimensions, immediately renders local details, and owns its content scroll. The main chat stays mounted beneath it; focus restoration uses `preventScroll`. There is no loading timer or bounding-box expansion.
 - The message viewport owns scrolling. New user-turn keys trigger placement once; streamed chunks only update content and near-bottom detection. The interruptible visual bridge lives in `features/chat-ui/lib/turn-transition.ts`.
 - Tool part types must stay in sync with `features/chat-ui/components/message.tsx` handlers.

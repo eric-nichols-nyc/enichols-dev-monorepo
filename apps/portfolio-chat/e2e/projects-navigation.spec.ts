@@ -1,6 +1,22 @@
 import { expect, test, type Locator } from "@playwright/test";
 import projects from "../data/projects";
 
+test("the project grid and composer widen together on large screens", async ({ page }) => {
+  await page.goto("/");
+  const grid = page.getByRole("region", { name: "Projects", exact: true });
+  const composer = page.locator("footer form").filter({ has: page.getByPlaceholder(/type a message/i) });
+
+  for (const [width, maxWidth, cardWidth] of [
+    [1279, 720, 336],
+    [1280, 820, 386],
+    [1920, 820, 386],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(composer).toHaveCSS("width", `${maxWidth}px`);
+    await expect(grid.getByRole("article").first()).toHaveCSS("width", `${cardWidth}px`);
+  }
+});
+
 function projectLayout(section: Locator) {
   return section.evaluate((node: HTMLElement) => ({
     text: node.innerText,
@@ -17,8 +33,8 @@ function projectLayout(section: Locator) {
 }
 
 for (const [entry, width] of [
-  ["sidebar", 1280], ["suggestion", 1280], ["typed", 1280],
-  ["sidebar", 390], ["suggestion", 375],
+  ["header", 1280], ["suggestion", 1280], ["typed", 1280],
+  ["header", 390], ["suggestion", 375],
 ] as const) {
   test(`${entry} matches the project cards in the portfolio intro at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
@@ -27,11 +43,9 @@ for (const [entry, width] of [
     const sections = page.getByRole("region", { name: "Projects", exact: true });
     const initial = await projectLayout(sections);
     const response = page.waitForResponse("**/api/chat");
-    if (entry === "sidebar") {
-      const menu = page.getByRole("button", { name: "Open menu" });
-      if (width === 390) await menu.click();
-      await page.locator("nav[aria-label=Navigation]:visible").getByRole("button", { name: "Projects", exact: true }).click();
-      if (width === 390) await expect(menu).toHaveAttribute("aria-expanded", "false");
+    if (entry === "header") {
+      await page.getByRole("navigation", { name: "Portfolio" })
+        .getByRole("button", { name: "Projects", exact: true }).click();
     } else if (entry === "suggestion") {
       await page.getByRole("button", { name: "Explore my work", exact: true }).click();
     } else {

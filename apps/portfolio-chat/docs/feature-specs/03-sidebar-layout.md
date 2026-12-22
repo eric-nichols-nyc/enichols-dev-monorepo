@@ -1,6 +1,10 @@
 # Feature spec — Sidebar & layout
 
-**Status:** Shipped
+**Admin routes only · Public navigation superseded by [spec 15](./15-sticky-header-navigation.md)**
+
+The admin layout keeps the desktop rail and mobile drawer in [AppSidebarShell](../../components/app-sidebar-shell.tsx). Its four portfolio links return to `/`. The conditional admin link uses the existing server-side access checks.
+
+The original public layout requirements below are historical. The chat now renders its own header and sends presets directly.
 
 ## Goal
 
@@ -50,7 +54,7 @@ As a visitor, I want quick section prompts from the sidebar and social links in 
 
 ### Header social links
 
-- [x] **R16** — `socialLinks` in `constants.ts`: GitHub, Instagram, LinkedIn — external `Link` with `rel="noopener noreferrer"`, `target="_blank"`, `aria-label`
+- [x] **R16** — `socialLinks` in `constants.ts`: GitHub and LinkedIn — external `Link` with `rel="noopener noreferrer"`, `target="_blank"`, `aria-label`
 - [x] **R17** — Same URLs as about tool social links in `lib/ai/tools/about.ts` (keep in sync when changing)
 
 ### Dependencies

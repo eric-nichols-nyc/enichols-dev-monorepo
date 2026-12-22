@@ -48,7 +48,7 @@ export function Messages({
   return (
     <div className="relative flex h-full min-h-0 flex-1 flex-col">
       <div className="flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none]" ref={scrollRef} role="log">
-        <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8 p-4" ref={contentRef}>
+        <div className="chat-column flex flex-col gap-8 p-4" ref={contentRef}>
           {showPortfolioIntro && (
             <PortfolioIntro onProjectSelect={onProjectSelect} />
           )}
@@ -115,10 +115,10 @@ export function Messages({
         </div>
       </div>
       {(error != null || status === "error") && (
-        <div className="mx-auto w-full max-w-[720px] px-4 pb-3" role="alert">
+        <div className="chat-column px-4 pb-3" role="alert">
           <div className="rounded-md border border-destructive/50 bg-destructive/10 px-3 py-2 text-destructive text-sm">
             <p className="font-medium">The chat assistant couldn’t respond.</p>
-            <p>Please try again later. You can still explore the portfolio using the sidebar.</p>
+            <p>Please try again later. You can still scroll up to explore the portfolio.</p>
           </div>
         </div>
       )}

@@ -12,8 +12,8 @@ Apply Portfolio Chat V2's navy surfaces, pale-blue accent and an EN monogram to 
 - Use the blue EN monogram on a white circle in the sticky header and mobile drawer. Keep the existing favicons.
 - Retain the desktop brand's clear-chat action and accessible name.
 - Keep the brand and [portfolio intro](./14-portfolio-intro.md) free of animated borders and glow.
-- Preserve chat, sidebar navigation, the composer and project details.
-- Use the fixed focus areas and summary from `data/portfolio-intro.ts`.
+- Preserve chat, header navigation, the composer and project details.
+- Use the headline and summary from `data/portfolio-intro.ts`.
 - Consume shared UI packages without editing their source. Read the sibling app as the authorized visual reference only.
 
 ## Ownership and scope

@@ -1,5 +1,5 @@
 export const introduction = {
-  focus: ["Frontend Architecture", "AI Applications", "Product Development"],
+  headline: "Frontend architecture & AI application",
   summary:
     "I build accessible, scalable web applications with 12 years of experience spanning enterprise platforms at IBM and AI-powered products.",
 };

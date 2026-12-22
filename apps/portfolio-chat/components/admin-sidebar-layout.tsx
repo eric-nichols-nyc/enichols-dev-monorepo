@@ -20,9 +20,6 @@ export function AdminSidebarLayout({
     <AppSidebarShell
       activeAdminPath={pathname}
       adminNavLink={adminNavLink}
-      navMode="link"
-      onBrandClick={() => undefined}
-      onExploreNavClick={() => undefined}
     >
       {children}
     </AppSidebarShell>

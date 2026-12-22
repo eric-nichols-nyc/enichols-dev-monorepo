@@ -20,13 +20,13 @@ See [prd.md](../prd.md).
 2. Ask or click suggestion → streamed reply
 3. Request "show projects" (or similar) → tool renders `<Projects />` (etc.) in the thread
 4. Open a project card → fullscreen details; expand contextual project questions to ask in place, then return to the same main conversation
-5. Clear chat from sidebar logo → fresh session
+5. Use the desktop EN mark → clear the conversation and keep the draft
 
 ## Success criteria
 
 - Chat feels responsive (streaming text + tool UI without full page reload)
 - Tool output matches `data/*` content
-- Mobile layout usable (collapsible sidebar, inline timeline, project details)
+- Mobile layout usable (two-row header, inline timeline, project details)
 
 ## Out of scope (for agents unless spec says otherwise)
 

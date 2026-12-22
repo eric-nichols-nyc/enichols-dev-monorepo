@@ -72,7 +72,7 @@ for (const scenario of [
       await page.route("**/api/chat", (route) => route.continue({ url: fixture.url }));
       await page.clock.install();
       await page.goto("/");
-      await page.locator("nav[aria-label=Navigation]:visible").getByRole("button", { name: scenario.topic, exact: true }).click();
+      await page.getByRole("navigation", { name: "Portfolio" }).getByRole("button", { name: scenario.topic, exact: true }).click();
       const turn = page.getByTestId("chat-turn").last();
       if (scenario.topic === "About") {
         await expect(turn.getByText(/I build accessible React interfaces/)).toBeVisible();

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, Menu, Plus, type LucideIcon } from "lucide-react";
 import {
   Dialog,
@@ -15,8 +15,8 @@ import type { AdminNavLink } from "@/features/project-publisher/lib/get-admin-na
 import { resume } from "@/data/resume";
 import { PortfolioMark } from "@/features/branding/components/portfolio-mark";
 import { GreetingButton } from "./greeting-button";
-import { NAV_ITEMS, type NavItemId, SIDEBAR_WIDTH, socialLinks } from "./constants";
-import { SidebarBrand, SidebarBrandText } from "./sidebar-brand";
+import { NAV_ITEMS, SIDEBAR_WIDTH, socialLinks } from "./constants";
+import { SidebarBrandText } from "./sidebar-brand";
 
 type SidebarNavLayout = "rail" | "drawer";
 
@@ -41,8 +41,6 @@ const SHELL_HEADER_CLASS =
 
 const SOCIAL_ICON_CLASS = "size-[1.125rem]";
 
-export type AppSidebarNavMode = "chat" | "link";
-
 function SidebarNavItemVisual({
   icon: Icon,
   label,
@@ -65,21 +63,15 @@ function SidebarNavItemVisual({
 }
 
 type SidebarNavListProps = {
-  activeNavId?: NavItemId | null;
   activeAdminPath?: string | null;
   layout: SidebarNavLayout;
-  navMode: AppSidebarNavMode;
-  onExploreNavClick: (message: string) => void;
   onNavigate?: () => void;
   adminNavLink?: AdminNavLink | null;
 };
 
 function SidebarNavList({
-  activeNavId = null,
   activeAdminPath = null,
   layout,
-  navMode,
-  onExploreNavClick,
   onNavigate,
   adminNavLink = null,
 }: SidebarNavListProps) {
@@ -91,32 +83,17 @@ function SidebarNavList({
       <div className="flex-1">
         {layout === "drawer" ? <p className={NAV_SECTION_LABEL_CLASS}>Explore</p> : null}
         <ul className="flex flex-col gap-1">
-          {NAV_ITEMS.map(({ id, label, icon, message }) => {
-            const isActive = navMode === "chat" && activeNavId === id;
-            const itemClassName = cn(
-              itemBaseClass,
-              isActive ? NAV_ITEM_ACTIVE_CLASS : NAV_ITEM_INACTIVE_CLASS,
-            );
-
-            return (
-              <li key={id}>
-                {navMode === "link" ? (
-                  <Link className={itemClassName} href="/" onClick={onNavigate}>
-                    <SidebarNavItemVisual icon={icon} label={label} layout={layout} />
-                  </Link>
-                ) : (
-                  <button
-                    aria-current={isActive ? "page" : undefined}
-                    className={itemClassName}
-                    onClick={() => onExploreNavClick(message)}
-                    type="button"
-                  >
-                    <SidebarNavItemVisual icon={icon} label={label} layout={layout} />
-                  </button>
-                )}
-              </li>
-            );
-          })}
+          {NAV_ITEMS.map(({ id, label, icon }) => (
+            <li key={id}>
+              <Link
+                className={cn(itemBaseClass, NAV_ITEM_INACTIVE_CLASS)}
+                href="/"
+                onClick={onNavigate}
+              >
+                <SidebarNavItemVisual icon={icon} label={label} layout={layout} />
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
 
@@ -146,22 +123,14 @@ function SidebarNavList({
 
 type AppSidebarShellProps = {
   activeAdminPath?: string | null;
-  activeNavId?: NavItemId | null;
   children: ReactNode;
-  navMode: AppSidebarNavMode;
-  onBrandClick: () => void;
-  onExploreNavClick: (message: string) => void;
   adminNavLink?: AdminNavLink | null;
 };
 
 export function AppSidebarShell({
   activeAdminPath = null,
-  activeNavId = null,
   adminNavLink = null,
   children,
-  navMode,
-  onBrandClick,
-  onExploreNavClick,
 }: AppSidebarShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -174,29 +143,6 @@ export function AppSidebarShell({
     desktop.addEventListener("change", closeOnDesktop);
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, [mobileOpen]);
-
-  const handleExploreNavClick = useCallback(
-    (message: string) => {
-      onExploreNavClick(message);
-      setMobileOpen(false);
-    },
-    [onExploreNavClick],
-  );
-
-  const Name = navMode === "chat" ? "h1" : "span";
-  const desktopBrand =
-    navMode === "link" ? (
-      <Link
-        aria-label={`${resume.name} — home`}
-        className="flex items-center justify-center"
-        href="/"
-        onClick={() => setMobileOpen(false)}
-      >
-        <GreetingButton as="div" className="size-9 shrink-0" />
-      </Link>
-    ) : (
-      <SidebarBrand name={resume.name} onClear={onBrandClick} showText={false} />
-    );
 
   return (
     <div className="grid h-dvh grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]">
@@ -243,24 +189,28 @@ export function AppSidebarShell({
               </div>
               <SidebarNavList
                 activeAdminPath={activeAdminPath}
-                activeNavId={activeNavId}
                 adminNavLink={adminNavLink}
                 layout="drawer"
                 onNavigate={() => setMobileOpen(false)}
-                navMode={navMode}
-                onExploreNavClick={handleExploreNavClick}
               />
             </div>
           </DialogContent>
         </Dialog>
-        <div className="hidden md:flex">{desktopBrand}</div>
+        <Link
+          aria-label={`${resume.name} — home`}
+          className="hidden items-center justify-center md:flex"
+          href="/"
+          onClick={() => setMobileOpen(false)}
+        >
+          <GreetingButton as="div" className="size-9 shrink-0" />
+        </Link>
         <div className="flex md:hidden">
           <PortfolioMark />
         </div>
         <div className="min-w-0">
-          <Name className="block font-heading text-[15px]/5 font-semibold tracking-tight sm:text-base/5">
+          <span className="block font-heading text-[15px]/5 font-semibold tracking-tight sm:text-base/5">
             {resume.name}
-          </Name>
+          </span>
           <span className="block text-xs/4 text-muted-foreground sm:text-[13px]/4">
             {resume.title}
           </span>
@@ -285,11 +235,8 @@ export function AppSidebarShell({
         <div className="flex h-full flex-col overflow-hidden">
           <SidebarNavList
             activeAdminPath={activeAdminPath}
-            activeNavId={activeNavId}
             layout="rail"
-            navMode={navMode}
             adminNavLink={adminNavLink}
-            onExploreNavClick={handleExploreNavClick}
           />
         </div>
       </aside>

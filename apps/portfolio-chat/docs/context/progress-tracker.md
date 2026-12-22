@@ -4,19 +4,19 @@
 
 ## Current Phase
 
-[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · Chat UI portfolio intro implemented
+[Portfolio UX refresh](../portfolio-ux-refresh/roadmap.md) · Sticky header navigation
 
 ## Current Goal
 
-Review the [portfolio intro](../feature-specs/14-portfolio-intro.md) reading order before the sidebar refresh.
+Review the intro and wider project previews on desktop and phone.
 
-## Refresh status · 2026-12-21
+## Refresh status · 2026-12-22
 
 | Area | Status | Next checkpoint |
 | --- | --- | --- |
 | Portfolio intro | Implemented | Review the copy with a recruiter and an engineering manager |
-| Sidebar | Queued | Agree on shared labels and secondary destinations |
-| Project discovery | Shared grid implemented | Compare stacked and wider previews |
+| Sticky header navigation | Implemented | Review the compact header and navigation labels |
+| Project discovery | Wider desktop grid implemented | Review the 820px chat layout at 1280px and above |
 | Project details | Queued | Review Q&A placement after the passing overlay checks |
 | Work experience | Timeline implemented | Verify role descriptions and outcomes |
 | Chat interactions | Queued | Review feedback, interruption and reset |
@@ -25,6 +25,12 @@ Review the [portfolio intro](../feature-specs/14-portfolio-intro.md) reading ord
 These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- Portfolio intro and header — Set “Frontend architecture & AI application” in extra-bold Manrope with a responsive white-to-blue gradient. Kept GitHub and LinkedIn in the header and About. Removed the standalone reset control and retained the existing desktop EN shortcut. TypeScript, production build, 208 unit tests and 38 Chrome checks passed, including the separate mock About stream.
+
+- Chat width — Raised the shared maximum from 720px to 820px on screens at least 1280px wide. Each desktop project card grows from 336px to 386px. Updated thumbnail sizes and removed the stale sidebar reference from error recovery. TypeScript, production build and 20 targeted Chrome tests passed.
+
+- [Sticky header navigation](../feature-specs/15-sticky-header-navigation.md) — Replaced the public rail and mobile drawer with four text buttons that send the original presets and preserve drafts. Moved Reset chat and the conditional admin shortcut beside the social links. Admin routes retain their sidebar. TypeScript, production build, 208 unit tests and 37 Chrome tests passed, including a separate About check with a mock stream. Verified header sizing and overflow from 320px to 1280px.
 
 - PR #39 review — Removed direct contact details from public data and the assistant profile. The header, metadata and About copy use the same professional title. Moved preview data out of the grid. AI questions now load the Code Atlas tutor overview and the AI skills section. Specific experience questions use grounded answers while list requests still show the timeline. The mobile drawer uses a focus-managed dialog. TypeScript, production build, 208 unit tests and 33 Chrome tests passed. Verified the homepage HTML and loaded scripts in production and development contain neither previous contact value.
 
@@ -176,11 +182,12 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## In Progress
 
+
 - AI follow-up release checks are paused while Related Questions is off in main chat.
 
 ## Next Up
 
-- Sidebar — Align labels and secondary destinations after the portfolio intro review.
+- Portfolio intro — Review the [reading order](../feature-specs/14-portfolio-intro.md) with a recruiter and an engineering manager.
 - Project details and welcome transition — Chrome checks passed for overlay restoration, questions, cancellation, turn placement and reset. A manual review of the motion and Q&A layout remains open.
 - Portfolio Chat V2 — Review the working Chat studio app on 3019; hosting/deployment can follow when requested. This original app retains its existing UI and default follow-up flag.
 - AI follow-up questions — Resolve production-check blockers with separately authorized shared-package work before broad rollout; evaluate latency and question quality during rollout.

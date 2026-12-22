@@ -20,7 +20,8 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 
 | Pattern | Location | Notes |
 |---------|----------|-------|
-| Collapsible sidebar | `components/collapsible-sidebar-layout.tsx` | Desktop icon rail (label under icon) + mobile drawer |
+| [Sticky header](../feature-specs/15-sticky-header-navigation.md) | `features/chat-ui/components/portfolio-header.tsx` | Four chat actions in one row with the identity on desktop and a second row on phones |
+| Admin sidebar | `components/app-sidebar-shell.tsx` | Desktop icon rail and mobile drawer on admin routes |
 | Chat column | `features/chat-ui/components/chat.tsx` | Input, messages and selected project |
 | Message stream | `features/chat-ui/components/messages/`, `features/chat-ui/components/message.tsx` | Portfolio intro, turns, tool and text parts |
 | Detail overlay | `features/project-details/components/detail-overlay.tsx` | Stable fullscreen shared Dialog; one scrollable content column and Back to chat |
@@ -48,7 +49,7 @@ Do **not** copy shadcn components into `apps/portfolio-chat`. Request package ch
 
 ## Accessibility
 
-- Semantic HTML in chat and sidebar
+- Semantic HTML in chat, header and admin sidebar
 - Keyboard: focusable controls for nav, submit, clear
 - [TBD] Full audit checklist for WCAG targets
 

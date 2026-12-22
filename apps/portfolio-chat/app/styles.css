@@ -94,6 +94,10 @@
   --sidebar-background: var(--sidebar);
 }
 
+@utility chat-column {
+  @apply mx-auto w-full max-w-[720px] xl:max-w-[820px];
+}
+
 @utility text-balance {
   text-wrap: balance;
 }
