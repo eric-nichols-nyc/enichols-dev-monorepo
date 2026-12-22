@@ -28,9 +28,12 @@ function ProjectThumbnail({ src, expandable = false }: { src: string; expandable
       {expandable && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-3 right-3 grid size-8 place-items-center rounded-lg border border-border/70 bg-background/90 text-foreground shadow-sm"
+          data-slot="project-expand"
+          className="pointer-events-none absolute top-3 right-3 size-9 overflow-hidden rounded-lg bg-muted-foreground/70 p-px shadow-md ring-1 ring-background/60 group-hover/project:project-expand-active group-has-focus-visible/project:project-expand-active"
         >
-          <Maximize2 className="size-4" />
+          <span className="relative grid size-full place-items-center rounded-[calc(var(--radius-lg)-1px)] bg-card text-foreground">
+            <Maximize2 className="size-[18px]" strokeWidth={2.25} />
+          </span>
         </span>
       )}
     </div>
@@ -50,7 +53,7 @@ export function Projects({ projects, onProjectSelect }: ProjectsProps) {
           const summary = projectSummaries[project.id];
           return (
             <article
-              className={`${cardClass} transition-colors hover:border-primary/60 focus-within:border-primary motion-reduce:transition-none`}
+              className={`${cardClass} group/project transition-colors hover:border-primary/60 focus-within:border-primary motion-reduce:transition-none`}
               key={project.id}
             >
               <ProjectThumbnail src={project.image} expandable />

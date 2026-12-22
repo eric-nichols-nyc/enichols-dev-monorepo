@@ -10,7 +10,7 @@ The separate [Portfolio Chat V2 app](../../../portfolio-chat-v2/README.md) uses 
 | Chat UI | [02-chat-ui.md](./02-chat-ui.md) · [Portfolio intro](./14-portfolio-intro.md) | `features/chat-ui/` including `components/portfolio-intro/` | Local portfolio data on load, POST `/api/chat` for conversation | Shipped · portfolio intro verified locally |
 | Admin sidebar & layout | [03-sidebar-layout.md](./03-sidebar-layout.md) | `components/app-sidebar-shell.tsx` on admin routes | — | Public navigation moved to spec 15 |
 | Sticky header navigation | [15-sticky-header-navigation.md](./15-sticky-header-navigation.md) | Public chat header in `features/chat-ui/` | Existing chat presets | Implemented · verified locally |
-| Project Discovery | [16-project-discovery.md](./16-project-discovery.md) | Shared grid in `components/projects.tsx`, media in `features/project-discovery/` | Local data and media GETs | 03a implemented · 03b and 03c planned |
+| Project Discovery | [16-project-discovery.md](./16-project-discovery.md) | Shared grid in `components/projects.tsx`, media in `features/project-discovery/` | Local data and media GETs | 03a and 03b implemented · 03c planned |
 | Chat context | [04-chat-context.md](./04-chat-context.md) | `contexts/chat-context.tsx` → `features/chat-context/` | — | Shipped |
 | Portfolio sections and project selection | [05-artifacts.md](./05-artifacts.md) | `components/` for inline content, `features/chat-ui/` for project selection | — | Implemented · Chrome checks passed |
 | AI chat API & tools | [06-ai-chat.md](./06-ai-chat.md) | `features/ai-chat/` for requests and streams, `lib/ai/` for prompts and tools | POST `/api/chat` | Shipped |

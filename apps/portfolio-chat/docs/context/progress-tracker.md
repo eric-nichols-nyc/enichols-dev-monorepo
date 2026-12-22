@@ -8,7 +8,7 @@
 
 ## Current Goal
 
-Review the [03a static cards](../feature-specs/16-project-discovery.md) before changing the expand indicator in 03b.
+Review the [03b expand indicator](../feature-specs/16-project-discovery.md#r4--expand-indicator) before adding video previews.
 
 ## Refresh status · 2026-12-22
 
@@ -16,7 +16,7 @@ Review the [03a static cards](../feature-specs/16-project-discovery.md) before c
 | --- | --- | --- |
 | Portfolio intro | Implemented | Review the IBM and AI summary and Résumé placement with a recruiter and an engineering manager |
 | Sticky header navigation | Implemented | Plan local navigation without chat requests |
-| Project discovery | 03a implemented | Review the static cards and verify a live UploadThing asset when available |
+| Project discovery | 03a and 03b implemented | Review the expand indicator and verify a live UploadThing asset when available |
 | Project details | Queued | Review Q&A placement after the passing overlay checks |
 | Work experience | Timeline implemented | Verify role descriptions and outcomes |
 | Chat interactions | Queued | Review feedback, interruption and reset |
@@ -25,6 +25,8 @@ Review the [03a static cards](../feature-specs/16-project-discovery.md) before c
 These statuses cover refresh work only. Existing functionality and deferred checks remain recorded below. Update the affected row and Current Goal at each handoff.
 
 ## Completed
+
+- Project Discovery 03b — Matched the expand icon background to the card in both grids. Its border shimmers once on hover or keyboard focus and brightens without animation for reduced motion. TypeScript, production build, 218 Vitest tests and 44 Chrome tests passed.
 
 - Project Discovery 03a — Simplified the shared cards, preserved technology data in details and experience badges, and added a stable image fallback. TypeScript, production build, 217 Vitest tests and 40 Chrome tests passed, including mock streaming and an intercepted UploadThing image response. Reviewed 320, 390, 640, 768, 1280 and 1440px layouts. Live UploadThing delivery remains unverified pending an asset URL.
 
@@ -200,7 +202,7 @@ These statuses cover refresh work only. Existing functionality and deferred chec
 
 ## Next Up
 
-- Project Discovery — Review static cards before 03b (expand indicator) and 03c (video playback).
+- Project Discovery 03c — Add optional video previews after review of the expand indicator.
 
 - Chat request cancellation — Rapidly selecting About, Tech and Projects can leave a delayed Tech response under Projects. Cover consecutive interruptions in the shared chat provider even after portfolio navigation becomes local. Tracked separately from the wordmark change.
 

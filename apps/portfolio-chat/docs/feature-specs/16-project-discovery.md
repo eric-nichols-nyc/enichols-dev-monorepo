@@ -1,6 +1,6 @@
 # Feature spec — Project Discovery
 
-**03a implemented locally** · 03b and 03c planned · [Roadmap 03](../portfolio-ux-refresh/roadmap.md) · `apps/portfolio-chat`
+**03a and 03b implemented locally** · 03c planned · [Roadmap 03](../portfolio-ux-refresh/roadmap.md) · `apps/portfolio-chat`
 
 **Dependencies** · [Portfolio intro](./14-portfolio-intro.md) and [sticky header navigation](./15-sticky-header-navigation.md)
 
@@ -28,7 +28,7 @@ Project Discovery owns the shared project cards. The [portfolio intro](./14-port
 
 ## Implementation stages
 
-Each PR is independently reviewable and deployable. Only 03a is in scope for the initial implementation.
+Each PR is independently reviewable and deployable.
 
 | PR | Scope | Ready for review when |
 | --- | --- | --- |
@@ -63,9 +63,9 @@ Each PR is independently reviewable and deployable. Only 03a is in scope for the
 
 ### R4 — Expand indicator
 
-- [ ] In 03b, keep the indicator at the top right above both image and video. Increase contrast on light and dark imagery and retain a subtle, persistent border.
-- [ ] Run one shimmer around the indicator border on hover entry or visible keyboard focus. Do not repeat it while the interaction continues. Keep a visible static focus ring on the card.
-- [ ] With reduced motion, use a static contrast change. Keep the indicator decorative, outside the tab order and absent from Coming soon cards.
+- [x] Place an 18px expand icon at the top right of the thumbnail on a 36px surface matching the card (`bg-card`). Keep a visible border on light and dark imagery. Keep the indicator above video when previews are added in 03c.
+- [x] Run one 720ms shimmer around the indicator border on hover entry or visible keyboard focus. Do not repeat it while the interaction continues. Keep a visible static focus ring on the card.
+- [x] With reduced motion, use a static contrast change. Keep the indicator decorative, outside the tab order and absent from Coming soon cards.
 
 ### R5 — Optional video previews
 
@@ -189,16 +189,21 @@ Review at **1440, 1280, 768, 390 and 320px**, plus the grid and width breakpoint
 - Checked static layouts at 320, 390, 640, 768, 1280 and 1440px. Both published contributions fit in two lines. Existing screenshots remain local.
 - TypeScript, production build, 217 unit tests and 40 browser tests passed across the app. The About stream used the app’s mock mode.
 
+## 03b verification
+
+- [Browser tests](../../e2e/projects-navigation.spec.ts) cover a single shimmer on hover, reentry, keyboard focus, reduced motion and touch selection. The indicator matches the card background at 320, 390, 768, 1280 and 1440px.
+- TypeScript, production build, 218 unit tests and 44 Chrome tests passed. The About stream used mock mode.
+
 ## Acceptance criteria
 
 - [x] Both grids preserve responsive widths, media proportions and order. No project card shows technology pills. The underlying technology data remains available in details.
 - [x] Local images and simulated UploadThing responses render. Missing assets have a stable fallback. Coming soon cards remain inactive.
 - [ ] Verify a live UploadThing image after an asset is provided.
-- [ ] Published cards have a clear expand indicator, one interaction shimmer and an accessible, full-card selection target.
+- [x] Published cards have a clear expand indicator, one interaction shimmer and an accessible, full-card selection target.
 - [ ] Video loads only on intentional hover, stops cleanly and never blocks selection. Touch and reduced-motion users receive static cards.
 - [x] Browsing and opening projects generate no chat requests. Existing details, focus restoration, draft and scroll position continue to work.
-- [x] For 03a, relevant Vitest, Playwright, `pnpm typecheck` and `pnpm build` checks pass. Record visual checks and any deferred media verification.
-- [x] For 03a, update the [tracker](../context/progress-tracker.md), [registry](./00-index.md) and affected UI specs. Repeat for later stages.
+- [x] For 03a and 03b, relevant Vitest, Playwright, `pnpm typecheck` and `pnpm build` checks pass. Record visual checks and any deferred media verification.
+- [x] For 03a and 03b, update the [tracker](../context/progress-tracker.md), [registry](./00-index.md) and affected UI specs. Repeat for 03c.
 
 ## Implementation prompt for agents
 

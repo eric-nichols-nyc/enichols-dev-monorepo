@@ -14,6 +14,12 @@ function renderGrid(items: Project[]) {
 }
 
 describe("project discovery", () => {
+  it("pairs each published card's dialog button with one decorative expand indicator", () => {
+    const grid = renderGrid(projects);
+    expect(grid.match(/aria-haspopup="dialog"/g)).toHaveLength(projects.length);
+    expect(grid.match(/data-slot="project-expand"/g)).toHaveLength(projects.length);
+  });
+
   it("keeps contributions on the cards and technology data in the details", () => {
     const grid = renderGrid(projects);
     expect(grid).not.toContain('data-slot="badge"');
@@ -33,7 +39,7 @@ describe("project discovery", () => {
   it("keeps Coming soon slots noninteractive even with no published projects", () => {
     const grid = renderGrid([]);
     expect(grid.match(/Coming soon/g)).toHaveLength(projectPreviews.length);
-    expect(grid).not.toMatch(/<button|<a |<video|lucide-maximize/);
+    expect(grid).not.toMatch(/<button|<a |<video|project-expand/);
   });
 
   it.each(["", "   ", "//invalid.test/image", "https://", "invalid"])(

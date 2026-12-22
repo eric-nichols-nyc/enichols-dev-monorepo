@@ -96,6 +96,28 @@
   @apply mx-auto w-full max-w-[720px] xl:max-w-[820px];
 }
 
+@keyframes project-expand-shimmer {
+  0% { opacity: 0; transform: rotate(0turn); }
+  15%, 85% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(1turn); }
+}
+
+@utility project-expand-active {
+  @apply bg-primary/70;
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The opaque icon surface covers the center, leaving only the rim visible. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -25%;
+      background: conic-gradient(transparent 60%, var(--primary) 86%, var(--color-white) 96%, transparent);
+      opacity: 0;
+      animation: project-expand-shimmer 720ms ease-in-out;
+    }
+  }
+}
+
 @utility text-balance {
   text-wrap: balance;
 }

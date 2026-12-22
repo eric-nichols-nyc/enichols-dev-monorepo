@@ -11,7 +11,7 @@ Apply Portfolio Chat V2's navy surfaces, pale-blue accent and a lowercase `en.` 
 - Use V2's existing semantic color values. Use Manrope for headings and Geist for body text and controls across the app. Keep code in system monospace. Map the original app's sidebar and signal tokens to the same palette.
 - Use the lowercase `en.` wordmark in 29px Geist Black with a pale-blue period and transparent background in the sticky header and admin drawer. Keep the existing favicons.
 - Keep the public header wordmark decorative and outside the tab order.
-- Keep the brand and [portfolio intro](./14-portfolio-intro.md) free of animated borders and glow. The only planned exception is [Project Discovery 03b](./16-project-discovery.md#r4--expand-indicator), which permits one border shimmer on the expand indicator on hover or keyboard focus. Never animate the full card or wordmark. Use static feedback for reduced motion.
+- Keep the brand and [portfolio intro](./14-portfolio-intro.md) free of animated borders and glow. The only exception is [Project Discovery 03b](./16-project-discovery.md#r4--expand-indicator), which permits one border shimmer on the expand indicator on hover or keyboard focus. Never animate the full card or wordmark. Use static feedback for reduced motion.
 - Preserve chat, header navigation, the composer and project details.
 - Use the headline and summary from `data/portfolio-intro.ts`.
 - Consume shared UI packages without editing their source. Read the sibling app as the authorized visual reference only.

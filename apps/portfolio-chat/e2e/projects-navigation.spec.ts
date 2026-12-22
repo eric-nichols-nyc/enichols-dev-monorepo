@@ -1,6 +1,8 @@
 import { expect, test, type Locator } from "@playwright/test";
 import projects from "../data/projects";
 
+const expandIndicator = '[data-slot="project-expand"]';
+
 test("the project grid and composer widen together on large screens", async ({ page }) => {
   await page.goto("/");
   const grid = page.getByRole("region", { name: "Projects", exact: true });
@@ -66,6 +68,8 @@ for (const [entry, width] of [
       "Deep-Dive Product & Review Fact-Checker",
     ]);
     await expect(placeholders.getByRole("button")).toHaveCount(0);
+    await expect(placeholders.locator(expandIndicator)).toHaveCount(0);
+    await expect(result.locator(expandIndicator)).toHaveCount(projects.length);
     const thumbnail = (title: string) => placeholders.filter({ hasText: title }).locator("img");
     await expect(thumbnail("Spec Generator")).toHaveAttribute("src", /spec-studio\.jpg/);
     await expect(thumbnail("Repo Manager")).toHaveAttribute("src", /repo-manager\.jpg/);
@@ -138,4 +142,83 @@ test("remote thumbnails and failed images keep the same frame and open details",
   await page.keyboard.press("Escape");
   await expect(cards.nth(1).getByRole("button")).toBeFocused();
   expect(requests).toBe(1);
+});
+
+function shimmerName(indicator: Locator) {
+  return indicator.evaluate((el) => getComputedStyle(el, "::before").animationName);
+}
+
+test("the expand border shimmers once per hover and stays still on Coming soon cards", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const grid = page.getByRole("region", { name: "Projects", exact: true });
+  const card = grid.getByRole("article").first();
+  const indicator = card.locator(expandIndicator);
+  await expect(indicator).toBeVisible();
+  await expect(indicator).toHaveAttribute("aria-hidden", "true");
+  await expect(indicator).toHaveCSS("pointer-events", "none");
+  expect(await shimmerName(indicator)).toBe("none");
+
+  const events = await indicator.evaluateHandle((el) => {
+    const starts: string[] = [];
+    el.addEventListener("animationstart", (event) => starts.push((event as AnimationEvent).animationName));
+    return starts;
+  });
+  await card.hover({ position: { x: 24, y: 24 } });
+  await expect.poll(() => events.jsonValue()).toEqual(["project-expand-shimmer"]);
+  expect(await indicator.evaluate((el) => getComputedStyle(el, "::before").animationIterationCount)).toBe("1");
+  await expect.poll(() => indicator.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await card.getByRole("button").hover();
+  expect(await events.jsonValue()).toHaveLength(1);
+
+  const placeholder = grid.getByRole("article").filter({ hasText: "Coming soon" }).first();
+  await placeholder.hover();
+  await expect(placeholder.locator(expandIndicator)).toHaveCount(0);
+  expect(await shimmerName(indicator)).toBe("none");
+  await card.hover();
+  await expect.poll(() => events.jsonValue()).toHaveLength(2);
+});
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`expand feedback and keyboard selection with motion set to ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/");
+    const grid = page.getByRole("region", { name: "Projects", exact: true });
+    const buttons = grid.getByRole("button");
+    const indicator = grid.locator(expandIndicator).first();
+    const restingColor = await indicator.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const expectedAnimation = reducedMotion === "reduce" ? "none" : "project-expand-shimmer";
+    await grid.getByRole("article").first().hover();
+    expect(await shimmerName(indicator)).toBe(expectedAnimation);
+    await expect(indicator).not.toHaveCSS("background-color", restingColor);
+    await page.mouse.move(1, 1);
+    await expect(indicator).toHaveCSS("background-color", restingColor);
+
+    await buttons.nth(1).focus();
+    await page.keyboard.press("Shift+Tab");
+    await expect(buttons.first()).toBeFocused();
+    expect(await shimmerName(indicator)).toBe(expectedAnimation);
+    await expect(indicator).not.toHaveCSS("background-color", restingColor);
+    expect(await buttons.first().evaluate((el) => getComputedStyle(el, "::after").boxShadow)).not.toBe("none");
+    await page.keyboard.press("Space");
+    await expect(page.getByRole("dialog", { name: `${projects[0]!.title} details` })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(buttons.first()).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(buttons.nth(1)).toBeFocused();
+  });
+}
+
+test.describe("touch project selection", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+
+  test("one tap on the expand indicator opens the project", async ({ page }) => {
+    await page.goto("/");
+    const indicator = page.locator(expandIndicator).first();
+    await indicator.scrollIntoViewIfNeeded();
+    const box = (await indicator.boundingBox())!;
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page.getByRole("dialog", { name: `${projects[0]!.title} details` })).toBeVisible();
+    await expect(page.getByTestId("chat-turn")).toHaveCount(0);
+  });
 });
